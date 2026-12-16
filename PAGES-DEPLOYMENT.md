@@ -1,71 +1,17 @@
-# Custom-domain deployment
+# Portfolio hosting
 
-Target: https://danielfonque.com/
+[Cloudflare Pages](https://techvortexhub.pages.dev) hosts [danielfonque.com](https://danielfonque.com/).
+GitHub is the source repository. On December 16, 2026, GitHub reported a
+successful Cloudflare Pages check on main. The legacy deploy-pages.yml
+workflow was manually disabled. Leave it disabled.
 
-## Architecture
+Before publishing, confirm the connected repository, production branch,
+automatic deployments, build command and output directory in Cloudflare.
+A successful check alone does not establish these settings. Verify the
+deployed revision and custom domain after an approved release.
 
-`.github/workflows/deploy-pages.yml` uploads **only the contents of
-`My_Website/`** as the GitHub Pages artifact root. No framework, build tool,
-iframe, or homepage redirect is involved. Repository-root files and unrelated
-workflows are not part of the published artifact. Existing files within
-`My_Website/`, including downloadable lab material, remain included.
-
-`My_Website/index.html` is the canonical homepage. `daftiel.html` remains a
-full identical compatibility copy, including its original section IDs.
-Both declare `https://danielfonque.com/` as canonical. When editing the home
-page, update `index.html` and copy it to `daftiel.html`; the deployment checks
-that the two files are identical to prevent drift.
-
-Relative asset paths are unchanged. Secondary-page Home links use `../`
-and contact links use `../#contact`, resolving to the canonical root page.
-
-Expected published paths:
-
-- `/`
-- `/daftiel.html` (compatibility, including fragment links)
-- `/Projects/projects.html`
-- `/Projects/ccie-sp-labs.html`
-- `/Blog/blog.html`
-- `/Blog/archive.html`
-- `/Blog/<existing-article>.html`
-
-## Manual activation after review
-
-The inspected setup publishes `main` from `/` using the branch-based Pages
-builder, with no custom domain. No settings have been changed by this work.
-
-1. Review these changes before committing or pushing them.
-2. Coordinate the cutover: in repository **Settings > Pages**, select
-   **GitHub Actions** as the publishing source.
-3. Set **danielfonque.com** as the custom domain in Pages settings. Domain
-   verification, DNS configuration and HTTPS readiness are owner-managed
-   prerequisites; this change does not configure them.
-4. Once the reviewed workflow is on `main`, run **Deploy portfolio to GitHub
-   Pages** manually if a matching push did not already trigger it.
-5. Check the deployment and certificate readiness, then enable/enforce HTTPS
-   in Pages settings when GitHub makes it available.
-
-The workflow uses the standard `GITHUB_TOKEN`, read-only repository access,
-Pages deployment permission and an OIDC token. `configure-pages` explicitly
-disables automatic enablement. No settings API, DNS API or Cloudflare service
-is called. No `CNAME` file is needed for an Actions-based Pages deployment;
-the custom domain must be set in repository settings.
-
-## Compatibility checks at cutover
-
-- Lightweight legacy HTML redirects now cover both `/My_Website/...` and
-  `/TechVortexHub/My_Website/...`. See the mapping and limitations below.
-- Giscus currently maps discussions by pathname. The new article paths may
-  therefore resolve to different discussion threads. Review an explicit
-  discussion mapping/migration before cutover if existing comments must be
-  retained. Discussion settings and content are unchanged here.
-- Web-Stat remains installed with the same account and script. Check the
-  new domain in its dashboard after cutover; old and new paths may be
-  counted separately.
-- Canonical, Open Graph, Twitter image and JSON-LD URLs now target the new
-  domain. They assume the domain is active; coordinate publishing accordingly.
-- This workflow has not been executed remotely during preparation. Deployment
-  requires the manual Pages-source/domain setup above.
+Keep My_Website/index.html and My_Website/daftiel.html byte-identical.
+Use the former as the source and copy it to the latter after edits.
 
 ## Local preview
 
@@ -75,12 +21,7 @@ Run from the repository root:
 python -m http.server 8765 --bind 127.0.0.1 --directory My_Website
 ```
 
-Open `http://127.0.0.1:8765/` to test the same directory layout as the artifact.
-
-References:
-
-- [Official Pages workflow documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
-- [Managing a custom domain](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)
+Open `http://127.0.0.1:8765/` to test the static site.
 
 ## Legacy public entry points
 
@@ -122,58 +63,5 @@ This includes the existing engineering articles shared through the portfolio;
 no enumeration of unrelated LinkedIn posts or private content is needed.
 No redirects are added for raw images, downloadable lab files or other assets.
 
-### Expected GitHub redirect behavior
-
-Configure the custom domain on **TechVortexHub itself**, as planned. The
-expected project-site mapping replaces its site base
-`https://dfonquet.github.io/TechVortexHub/` with `https://danielfonque.com/`.
-The repository prefix is removed; the remaining file path is preserved.
-For example, the expected chain is:
-
-```text
-https://dfonquet.github.io/TechVortexHub/My_Website/Blog/blog.html
-  -> https://danielfonque.com/My_Website/Blog/blog.html
-  -> https://danielfonque.com/Blog/blog.html
-```
-
-The first hop is GitHub's domain redirect. The second is our HTML redirect.
-GitHub does not infer that the source directory `My_Website/` should also be
-removed just because the artifact now publishes its contents at the root.
-The fully prefixed compatibility pages additionally handle direct requests
-such as `https://danielfonque.com/TechVortexHub/My_Website/Blog/blog.html`.
-
-This differs from a project **inheriting a user/organization site's domain**:
-GitHub documents that an inherited project remains under its repository name
-(e.g. `www.octocat.com/octo-project`). Setting a custom domain on the individual
-project overrides that inheritance. See
-[GitHub's domain inheritance documentation](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/about-custom-domains-and-github-pages#using-a-custom-domain-across-multiple-repositories).
-
-The exact first-hop HTTP status and Location header for this repository cannot
-be observed before the domain is configured. The project-specific mapping
-above is the expected behavior, not a completed live-cutover test; both path
-variants are covered so the compatibility layer does not depend on retaining
-or removing the repository prefix.
-
-### Redirect limitations and cutover verification
-
-- These static files are served as HTML (normally HTTP 200), not server-side
-  301 responses. Meta refresh performs the immediate navigation; the ordinary
-  link remains usable if automatic refresh is disabled.
-- The redirects use fixed canonical destinations. Query strings are not
-  forwarded, and fragment/section preservation should not be relied on across
-  meta-refresh implementations. Old section links still reach the correct
-  page, but may arrive at its top. No JavaScript has been added for this.
-- No broad 404 handler, rewrite rule, recursive directory copy or redirect to
-  another compatibility URL is involved.
-- Domain/DNS activation is still required. Until then, following these stubs
-  points at the planned domain, not the currently published GitHub site.
-- After activation, inspect the actual GitHub first hop, for example:
-
-```sh
-curl -I https://dfonquet.github.io/TechVortexHub/My_Website/daftiel.html
-curl -I https://dfonquet.github.io/TechVortexHub/My_Website/Blog/blog.html
-```
-
-Then open each legacy URL in a browser to check the HTML refresh, and verify
-its fallback link with automatic refresh disabled. `curl -L` follows HTTP
-redirects only; it does not execute HTML meta refresh.
+These files cover requests reaching the site. Forwarding from the former
+GitHub Pages hostname is separate and has not been verified.

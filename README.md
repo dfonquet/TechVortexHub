@@ -3,7 +3,7 @@
 #  TechVortexHub
 
 [![Static Site](https://img.shields.io/badge/site-static-0f172a?style=for-the-badge)](https://danielfonque.com/)
-[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Deployed-22c55e?style=for-the-badge&logo=github)](https://danielfonque.com/)
+[![Cloudflare Pages](https://img.shields.io/badge/Cloudflare%20Pages-Deployed-22c55e?style=for-the-badge&logo=cloudflare)](https://danielfonque.com/)
 
 [![HTML](https://img.shields.io/badge/HTML-54.2%25-e34f26?style=for-the-badge&logo=html5&logoColor=white)](https://github.com/dfonquet/TechVortexHub/search?l=html)
 [![CSS](https://img.shields.io/badge/CSS-29.2%25-1572b6?style=for-the-badge&logo=css3&logoColor=white)](https://github.com/dfonquet/TechVortexHub/search?l=css)
@@ -36,7 +36,7 @@ It brings together my personal website, technical blog posts, project pages, and
 
 ##  Live Site
 
-> **GitHub Pages:** [danielfonque.com](https://danielfonque.com/)
+> **Cloudflare Pages:** [danielfonque.com](https://danielfonque.com/)
 
 ---
 
@@ -45,14 +45,14 @@ It brings together my personal website, technical blog posts, project pages, and
 ```
 TechVortexHub/
 ├── .github/
-│   └── workflows/         # CI/CD — GitHub Pages deployment
+│   └── workflows/         # Lab CI and inactive GitHub Pages workflow
 ├── My_Website/
 │   ├── Blog/              # Technical articles and study notes
 │   ├── Projects/          # Lab summaries and SP project pages
 │   ├── certifications/    # Credentials and progress milestones
 │   ├── assets/            # Downloadable artifacts and references
 │   ├── img/               # Site images and diagrams
-│   ├── daftiel.html       # Main landing page
+│   ├── daftiel.html       # Homepage compatibility copy
 │   ├── styles.css         # Global stylesheet
 │   ├── home-particles.js  # Particle animation script
 │   ├── particles.min.js   # Particles.js library
@@ -111,7 +111,7 @@ Network Design Patterns          Automation, Templating & Tooling
 | Templating | Jinja |
 | Diagrams | Mermaid.js |
 | Comments | Giscus (GitHub Discussions) |
-| Deployment | GitHub Pages, GitHub Actions |
+| Deployment | Cloudflare Pages |
 | Lab Platform | EVE-NG, Cisco XR/IOS, Juniper Junos |
 | Workflow | Static site structure, CI/CD, technical documentation |
 
@@ -143,4 +143,4 @@ Network Design Patterns          Automation, Templating & Tooling
 
 </div>
 
-Custom-domain deployment and manual cutover steps: [PAGES-DEPLOYMENT.md](PAGES-DEPLOYMENT.md).
+Hosting and local preview: [PAGES-DEPLOYMENT.md](PAGES-DEPLOYMENT.md).
