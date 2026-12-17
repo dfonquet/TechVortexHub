@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>From Network Engineering to Web Security: Building My Own Cybersecurity Research Lab | Daniel Fonque</title>
+  <meta name="description" content="Daniel Fonque Torres documents an Arch Linux research workstation, the limits of 19 scanner alert categories, and a framework for evaluating security evidence.">
+  <link rel="canonical" href="https://danielfonque.com/Blog/red-team-research-part-i.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="From Network Engineering to Web Security: Building My Own Cybersecurity Research Lab">
+  <meta property="og:description" content="Daniel Fonque Torres documents an Arch Linux research workstation, the limits of 19 scanner alert categories, and a framework for evaluating security evidence.">
+  <meta property="og:image" content="https://danielfonque.com/Blog/img/netlab-arch.png">
+  <meta property="og:image:alt" content="NetLab-ARCH — Custom Arch Linux cybersecurity research workstation running on VMware Workstation, designed for network analysis, security research, and evidence-driven assessments.">
+  <meta property="og:url" content="https://danielfonque.com/Blog/red-team-research-part-i.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="styles.css?v=20260910b">
+  <link rel="stylesheet" href="../site-shared.css?v=20260910b">
+  <link rel="stylesheet" href="research.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "From Network Engineering to Web Security: Building My Own Cybersecurity Research Lab", "alternativeHeadline": "Part I — Linux Laboratory Engineering, External Web Security Assessment, and Evidence-Driven Vulnerability Analysis", "author": {"@type": "Person", "name": "Daniel Fonque Torres"}, "datePublished": "2026-12", "image": "https://danielfonque.com/Blog/img/netlab-arch.png", "description": "Daniel Fonque Torres documents an Arch Linux research workstation, the limits of 19 scanner alert categories, and a framework for evaluating security evidence.", "mainEntityOfPage": "https://danielfonque.com/Blog/red-team-research-part-i.html", "inLanguage": "en-US"}</script>
+  <script defer src="research.js"></script>
+</head>
+<body class="research">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="brand" href="../" aria-label="Daftiel home">daftiel<span aria-hidden="true">.</span></a>
+      <div class="nav-links">
+        <a href="../">Home</a>
+        <a href="../Projects/projects.html">Projects</a>
+        <a href="../Blog/blog.html">Blog</a>
+        <a href="../Blog/archive.html">Archive</a>
+      </div>
+    </nav>
+  </header>
+
+<progress aria-label="Reading progress" max="100" value="0"></progress>
+<main id="main-content">
+<article>
+<header class="mast">
+<a href="blog.html">← Blog</a> &nbsp; / &nbsp; <a href="archive.html#cybersecurity-research">Cybersecurity Research</a>
+<h1>From Network Engineering to Web Security: <span>Building My Own Cybersecurity Research Lab</span></h1>
+<p>Part I — Linux Laboratory Engineering, External Web Security Assessment, and Evidence-Driven Vulnerability Analysis</p>
+<div class="byline">Daniel Fonque Torres · December 2026 · Independent Research · <span id="duration">10 min read</span></div>
+<div class="tags"><span>Web Security</span><span>Linux</span><span>Lab</span></div>
+<figure class="cover" id="figure-01">
+<a href="img/netlab-arch.png" aria-label="Enlarge the original redacted terminal screenshot">
+<img src="img/netlab-arch.png" width="1597" height="744" fetchpriority="high" alt="Arch Linux ASCII logo and system summary in Kitty on a VMware virtual machine. Identifiers removed.">
+<span aria-hidden="true">WORKSTATION<br><b>NetLab-ARCH</b><br>Arch Linux &nbsp; · &nbsp; VMware Workstation</span>
+</a>
+<figcaption><a href="#figure-01">FIG. 01</a> / NetLab-ARCH — Custom Arch Linux cybersecurity research workstation running on VMware Workstation, designed for network analysis, security research, and evidence-driven assessments.</figcaption>
+</figure>
+</header>
+<div class="reading">
+<nav aria-label="Article contents"><details open><summary>Contents</summary>
+<a href="#chapter-8">Introduction</a>
+<a href="#chapter-20">Linux workstation</a>
+<a href="#chapter-76">Research workspace</a>
+<a href="#chapter-125">Methodology</a>
+<a href="#chapter-153">Assessment results</a>
+<a href="#chapter-186">Framing protection</a>
+<a href="#chapter-269">Network engineering</a>
+<a href="#chapter-285">Scope &amp; limitations</a>
+<a href="#chapter-295">Next steps</a>
+<a href="#chapter-309">References</a>
+</details></nav>
+<div class="prose">
+<section id="chapter-8"><h2>Why I wanted to look beyond the network</h2>
+<p>As a network engineer, I spend much of my time designing and troubleshooting service provider networks. When a route changes or a service fails, I want to know which assumption about the path no longer holds.</p>
+
+<p>I started asking the same question about web applications. A successful HTTPS connection tells me I can reach the server. What tells the browser which scripts to trust, how to handle a session, or whether another page can embed the application?</p>
+<p>To explore those questions, I built a Linux research workstation and assessed a web application I administer. I wanted a repeatable way to compare scanner output with behavior I could observe directly.</p>
+<p>The most instructive example turned out to be a page that loaded inside an external frame.</p>
+</section>
+<section id="chapter-20"><h2>1. Building my Linux research workstation</h2>
+<h3>Why I chose Arch Linux</h3>
+<p>I could have started with a specialized security distribution and had an extensive tool collection available immediately. For this project, however, I selected Arch Linux because building the environment was itself part of the learning process.</p>
+<p>Arch follows a rolling-release model and gives the user considerable control over the packages and components that make up the operating system <a id="cite-1" href="#ref-1">[1]</a>. This allowed me to approach the workstation as an engineering project rather than a ready-made security appliance.</p>
+<p>I wanted an environment in which I could understand package dependencies, configure system services, organize research data, and integrate individual tools according to their purpose.</p>
+<p>There is a tradeoff. A rolling-release operating system is flexible, but updates may change tool behavior or introduce dependency incompatibilities. That matters when a research result must be reproduced later. I therefore consider version tracking and configuration records important elements of the laboratory's continued development.</p>
+<h3>Virtualization and workstation architecture</h3>
+<p>I deployed Arch Linux in VMware Workstation. Virtualization let me keep the research environment separate from my everyday host workload and provided a practical foundation for managing experiments and recovering from system configuration changes.</p>
+<p>My VM configuration was as follows.</p>
+<div class="scroll" role="region" tabindex="0" aria-label="Component"><table><thead><tr><th>Component</th><th>Configuration</th></tr></thead><tbody>
+<tr><td>Virtualization</td><td>VMware Workstation</td></tr>
+<tr><td>Guest operating system</td><td>Arch Linux x86-64</td></tr>
+<tr><td>CPU allocation</td><td>4 virtual CPUs</td></tr>
+<tr><td>Usable memory</td><td>Approximately 7 GiB</td></tr>
+<tr><td>Desktop environment</td><td>GNOME</td></tr>
+<tr><td>Display protocol</td><td>Wayland</td></tr>
+<tr><td>Terminal</td><td>Kitty</td></tr>
+<tr><td>Shell</td><td>Zsh</td></tr></tbody></table></div>
+<p>My original installation plan included 153 proposed packages across ten functional categories, covering system administration, networking, web security, automation, reverse engineering, and other areas of future study.</p>
+<p class="note">The package manifest was a design document, not a measurement of which tools I had successfully used. A working operating system can contain many more packages because of its base installation and dependencies.</p>
+
+<figure class="visual" id="figure-02"><figcaption><small><a href="#figure-02">FIG. 02</a> / Conceptual diagram</small>Cybersecurity Research Laboratory Architecture</figcaption>
+<div class="unit"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2 3h20v14H2zM12 17v4M7 21h10"/></svg>Host Workstation</div><div class="arrow" aria-hidden="true">↓</div><div class="boundary">VMware Workstation<div class="guest">Arch Linux Virtual Machine<div class="trio"><div class="unit"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 4h18v16H3zM7 9l3 3-3 3M13 15h4"/></svg>Security Research Tools</div><div class="unit"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 4h18v16H3zM3 9h18M6 6.5h1"/></svg>Web Browser</div><div class="unit"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2 6h8l2 2h10v12H2z"/></svg>Research Workspace</div></div></div></div><div class="arrow" aria-hidden="true">↓</div><div class="unit"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 2l9 4v6q0 6-9 10-9-4-9-10V6zM8 12l3 3 5-6"/></svg>Self-Controlled Web Asset</div><div class="arrow" aria-hidden="true">↓</div><div class="unit"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 2h12l4 4v16H4zM8 10h8M8 14h8M8 18h5"/></svg>Evidence Collection and Analysis</div>
+</figure>
+<details class="diagram-text"><summary aria-controls="diagram-02"><span>View text diagram</span><span>Hide text diagram</span></summary><figure id="diagram-02" class="terminal"><figcaption>Logical architecture <button hidden>Copy</button></figcaption><pre tabindex="0"><code>           Host workstation
+                  |
+          VMware Workstation
+                  |
+         Arch Linux research VM
+                  |
+       +----------+-----------+
+       |                      |
+  Security tools        Research notes
+  and web browser       and evidence
+       |                      |
+       +----------+-----------+
+                  |
+       Self-controlled web asset
+                  |
+       Observations and analysis</code></pre></figure></details>
+<p>Virtualization helps separate workloads, but it is not an automatic guarantee of complete isolation. Guest networking, shared folders, and host integration all affect the trust boundary. Those considerations become particularly important when the research evolves from configuration checks into controlled vulnerability experiments.</p>
+</section>
+<section id="chapter-76"><h2>2. Organizing the research before running tools</h2>
+<p>In network troubleshooting, I value being able to reconstruct what happened: which command was run, what the device returned, what changed, and whether the expected behavior was restored. I wanted to adopt the same discipline here.</p>
+<p>I organized my workspace around seven stages of research. I use a generic parent directory here to keep the project path private.</p>
+<details class="diagram-text"><summary aria-controls="diagram-03"><span>View text diagram</span><span>Hide text diagram</span></summary><figure id="diagram-03" class="terminal"><figcaption>Directory tree <button hidden>Copy</button></figcaption><pre tabindex="0"><code>research-case/
+├── 01-osint/
+├── 02-dns/
+├── 03-enumeration/
+├── 04-vulnerabilities/
+├── 05-evidence/
+├── 06-blueteam/
+└── 07-reports/</code></pre></figure></details>
+<figure class="visual" id="figure-03"><figcaption><small><a href="#figure-03">FIG. 03</a> / Directory explorer</small>Research Workspace</figcaption>
+<div class="folder">research-case/</div><div class="scroll" role="region" tabindex="0" aria-label="Directory"><table><thead><tr><th>Directory</th><th>Purpose</th></tr></thead><tbody>
+<tr><td><code>01-osint</code></td><td>Context and public-information research notes.</td></tr>
+<tr><td><code>02-dns</code></td><td>Naming-system and infrastructure observations.</td></tr>
+<tr><td><code>03-enumeration</code></td><td>Inventory of externally observable application characteristics.</td></tr>
+<tr><td><code>04-vulnerabilities</code></td><td>Candidate findings and scanner analysis.</td></tr>
+<tr><td><code>05-evidence</code></td><td>Private, supporting material for technical validation.</td></tr>
+<tr><td><code>06-blueteam</code></td><td>Defensive interpretation and potential remediation.</td></tr>
+<tr><td><code>07-reports</code></td><td>Consolidated research documentation.</td></tr></tbody></table></div>
+</figure>
+
+<p>This organization also helped define a useful evidence lifecycle:</p>
+<figure class="terminal"><figcaption>Evidence lifecycle <button hidden>Copy</button></figcaption><pre tabindex="0"><code>Observation
+    |
+Candidate finding
+    |
+Evidence review
+    |
+Verified security condition
+    |
+Impact assessment
+    |
+Remediation and verification</code></pre></figure>
+<p>I treat each alert as a hypothesis. Before I call it a finding, I need evidence of the behavior in question. Assessing its consequences takes a separate step.</p>
+<p>For future research, I intend to improve this process by recording tool versions, timestamps, evidence references, expected behavior, and the relationship between each finding and its validation result.</p>
+</section>
+<section id="chapter-125"><h2>3. My approach to the initial web security assessment</h2>
+<p>I started from outside the application. I set aside my administrative access and knowledge of the implementation to see what I could learn from normal browser traffic.</p>
+<p>Two resources guided the structure of this exercise: NIST SP 800-115, which provides guidance for technical security assessment and mitigation planning <a id="cite-2" href="#ref-2">[2]</a>, and the OWASP Web Security Testing Guide, version 4.2, which organizes security testing into web-specific domains <a id="cite-3" href="#ref-3">[3]</a>.</p>
+<p>My first phase focused on information gathering, HTTP response characteristics, browser security controls, and configuration weaknesses. I separated discovery from validation, and validation from impact assessment.</p>
+<figure class="visual" id="figure-04"><figcaption><small><a href="#figure-04">FIG. 04</a> / Research workflow</small>External Security Assessment Methodology</figcaption>
+<ol class="steps"><li><strong>External Observation</strong><small>Normal application behavior</small></li><li><strong>Targeted Configuration Review</strong><small>Selected HTTP controls</small></li><li><strong>Passive Traffic Analysis</strong><small>Observed transactions</small></li><li><strong>Evidence Correlation</strong><small>Overlapping observations</small></li><li><strong>Preliminary Validation</strong><small>Framing behavior only</small></li><li><strong>Defensive Interpretation</strong><small>Changes proposed · verification pending</small></li></ol>
+</figure>
+<div class="scroll" role="region" tabindex="0" aria-label="Method"><table><thead><tr><th>Method</th><th>Research question</th></tr></thead><tbody>
+<tr><td>External observation</td><td>What can I learn from the application's normal behavior?</td></tr>
+<tr><td>Targeted configuration review</td><td>Are expected HTTP security controls present and effective?</td></tr>
+<tr><td>Passive traffic analysis</td><td>What potential problems can be identified in observed transactions?</td></tr>
+<tr><td>Evidence correlation</td><td>Are multiple observations describing the same underlying condition?</td></tr>
+<tr><td>Preliminary validation</td><td>Can I directly observe the behavior associated with a reported weakness?</td></tr></tbody></table></div>
+<h3>The tools I actually used</h3>
+<p>I used three sources of evidence, each with a different role.</p>
+<ul>
+<li><strong>Nuclei:</strong> I used targeted templates to identify potential HTTP security-header configuration weaknesses <a id="cite-4" href="#ref-4">[4]</a>. I then compared those observations with my ZAP results.</li>
+<li><strong>ZAP:</strong> I used ZAP 2.17.0 to analyze HTTP traffic and generate my report. Its passive scanner examines messages without modifying them <a id="cite-5" href="#ref-5">[5]</a>.</li>
+<li><strong>Web browser:</strong> I used the browser to observe how the application handled framing.</li>
+</ul>
+<figure class="visual" id="figure-05"><figcaption><small><a href="#figure-05">FIG. 05</a> / Observation sources</small>Security Research Toolchain</figcaption>
+<div class="trio"><div class="unit"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 4h18v16H3zM7 9l3 3-3 3M13 15h4"/></svg>Nuclei<small>Targeted configuration checks</small></div><div class="unit"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 4h18v16H3zM3 9h18M6 6.5h1"/></svg>ZAP<small>Passive HTTP traffic analysis</small></div><div class="unit"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M2 6h8l2 2h10v12H2z"/></svg>Web Browser<small>Preliminary behavior validation</small></div></div><div class="arrow" aria-hidden="true">↓</div><div class="unit"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 2h12l4 4v16H4zM8 10h8M8 14h8M8 18h5"/></svg>Technical analysis · compare observations and assess context</div>
+</figure>
+<p>I found the distinction between passive analysis and active interaction particularly useful. A passive scanner can inspect an HTTP response without modifying it, but the request that produced that response still represents interaction with the application. Similarly, a targeted configuration check may be low impact without being entirely passive.</p>
+
+</section>
+<section id="chapter-153"><h2>4. Understanding the first assessment results</h2>
+<p>My ZAP report grouped the alerts into 19 distinct categories.</p>
+<figure class="visual" id="figure-06"><figcaption><small><a href="#figure-06">FIG. 06</a> / Recorded distribution</small>Assessment Results</figcaption>
+<div class="bar High"><span>High · 0.0%</span><i style="width:0.00%"></i><b>0</b></div><div class="bar Medium"><span>Medium · 31.6%</span><i style="width:85.71%"></i><b>6</b></div><div class="bar Low"><span>Low · 31.6%</span><i style="width:85.71%"></i><b>6</b></div><div class="bar Informational"><span>Informational · 36.8%</span><i style="width:100.00%"></i><b>7</b></div><p>19 distinct ZAP alert categories. These counts do not establish exploitability.</p>
+</figure>
+<div class="scroll" role="region" tabindex="0" aria-label="Scanner classification"><table><thead><tr><th>Scanner classification</th><th>Alert categories</th><th>Percentage</th></tr></thead><tbody>
+<tr><td>High</td><td>0</td><td>0.0%</td></tr>
+<tr><td>Medium</td><td>6</td><td>31.6%</td></tr>
+<tr><td>Low</td><td>6</td><td>31.6%</td></tr>
+<tr><td>Informational</td><td>7</td><td>36.8%</td></tr>
+<tr><td><strong>Total</strong></td><td><strong>19</strong></td><td><strong>100.0%</strong></td></tr></tbody></table></div>
+
+<p>Several observations concerned related properties of the same browser security policy. Other alerts identified missing configuration elements, external resource dependencies, or response information that required additional context.</p>
+<p>I grouped the observations according to the defensive controls they represented rather than treating each automated rule as an independent vulnerability.</p>
+<div class="scroll" role="region" tabindex="0" aria-label="Control area"><table><thead><tr><th>Control area</th><th>Research interpretation</th></tr></thead><tbody>
+<tr><td>Content Security Policy</td><td>Review whether browser resource and script restrictions are appropriate.</td></tr>
+<tr><td>Framing protection</td><td>Investigate whether pages can be embedded by an unintended origin.</td></tr>
+<tr><td>HTTPS transport policy</td><td>Review the browser's HTTPS enforcement behavior.</td></tr>
+<tr><td>External resources</td><td>Evaluate third-party dependency trust and integrity controls.</td></tr>
+<tr><td>Cookies and browser storage</td><td>Determine whether the affected information is security-sensitive.</td></tr>
+<tr><td>Response metadata</td><td>Consider whether exposed technical information is unnecessarily detailed.</td></tr></tbody></table></div>
+<p>ZAP reported no high-risk categories in the traffic I examined. Other parts of the application may behave differently.</p>
+<p>When two tools flag the same missing header, I have corroboration of a configuration detail. I still need to understand what the browser does with that response.</p>
+<p class="note">This was one of the most significant lessons from the assessment: the number of findings matters far less than whether I can explain what those findings actually mean.</p>
+</section>
+<section id="chapter-186"><h2>5. A closer look at framing protection</h2>
+
+<h3>Observation</h3>
+<p>ZAP flagged a concern with framing protection. In a preliminary browser check, I saw content from my application render inside an external frame.</p>
+
+
+
+
+
+
+
+
+<h3>Technical Meaning</h3>
+<p>Embedding can be legitimate. Clickjacking depends on whether a deceptive interface can trick someone into taking an unintended action. I observed framing but did not demonstrate business impact.</p>
+
+
+<p>OWASP describes framing restrictions and cookie-related defenses as mechanisms for reducing exposure to frame-based clickjacking <a id="cite-6" href="#ref-6">[6]</a>.</p>
+
+<h3>Proposed Remediation</h3>
+<p>I first need to identify any integrations that depend on embedding. If none require it, I can use the CSP <code>frame-ancestors</code> directive to block framing <a id="cite-7" href="#ref-7">[7]</a>.</p>
+
+<figure class="terminal"><figcaption>Proposed headers · example <button hidden>Copy</button></figcaption><pre tabindex="0"><code>Content-Security-Policy: frame-ancestors 'none'
+X-Frame-Options: DENY</code></pre></figure>
+<p>The second header covers older clients. If an integration needs framing, I would tailor the policy to the approved origins instead.</p>
+
+<figure class="visual" id="figure-07"><figcaption><small><a href="#figure-07">FIG. 07</a> / Conceptual comparison</small>Browser Framing Protection</figcaption>
+<div class="frames"><div><strong>Observed condition</strong><div class="window"><small>External page</small><div>Application content rendered</div></div><small>Preliminary browser observation.</small></div><div><strong>Proposed remediation</strong><div class="window"><small>External page</small><div>Unauthorized embedding blocked</div></div><small>Expected behavior · retest pending.</small></div></div>
+</figure>
+<h3>Verification Criteria</h3>
+<p>For my next test, I plan to compare the response headers with what the browser actually allows. These are my acceptance criteria.</p>
+
+<div class="scroll" role="region" tabindex="0" aria-label="Validation objective"><table><thead><tr><th>Validation objective</th><th>Expected behavior after remediation</th></tr></thead><tbody>
+<tr><td>Direct access</td><td>Legitimate application navigation continues to work.</td></tr>
+<tr><td>Browser response policy</td><td>The intended framing restriction is delivered where required.</td></tr>
+<tr><td>Unauthorized framing</td><td>The browser refuses to render protected content in an unapproved frame.</td></tr>
+<tr><td>Approved integrations</td><td>Any explicitly intended embedding continues to function.</td></tr></tbody></table></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</section>
+<section id="chapter-269"><h2>6. Connecting application security with network engineering</h2>
+
+<p>In networking, I compare the routing policy I intended with the forwarding behavior I can measure. The framing example brought me back to that habit. I need to understand both the policy the server sends and the decision the browser makes.</p>
+<p>For example, HTTPS protects communication between peers when correctly established. HTTP Strict Transport Security helps a browser enforce HTTPS for a host under the conditions specified by RFC 6797 <a id="cite-8" href="#ref-8">[8]</a>. These controls address related questions, but one does not replace the other.</p>
+<p>Similarly, a browser content policy can reduce certain consequences of client-side vulnerabilities without replacing secure application development practices <a href="#ref-7">[7]</a>.</p>
+<p>I began to see the investigation less as a search for isolated errors and more as an exercise in understanding where security boundaries are defined, how they are enforced, and how failures in different controls can affect one another.</p>
+<p>The defensive work that follows an assessment should reflect those relationships. Changes to transport, browser policies, session handling, and dependency management need owners, test conditions, and verification criteria. They must also fit the application’s operational requirements.</p>
+<p>That is where my network engineering background becomes particularly relevant: a security improvement that breaks legitimate service behavior is not a satisfactory engineering outcome.</p>
+</section>
+<section id="chapter-285"><h2>7. Research scope and limitations</h2>
+<p>I assessed an application I administer from an unauthenticated external perspective. I focused on HTTP configuration, passive traffic analysis, and a preliminary browser check.</p>
+<p>I keep the raw evidence private. I have omitted the application’s identity, network addresses, endpoints, software fingerprints, and request and response data.</p>
+<p>I did not test every page or perform a comprehensive penetration test. I found no basis to claim account access, privilege escalation, server compromise, data extraction, or manipulation of protected transactions. Remediation and retesting remain future work.</p>
+
+</section>
+<section id="chapter-295"><h2>8. What comes next</h2>
+<p>Building my own research environment has been as valuable as running the first assessment. It has given me a practical way to investigate security concepts while applying the engineering habits I developed in networking: organize the work, observe behavior, form a hypothesis, validate the evidence, and verify changes.</p>
+<p>My next research phase will focus on controlled validation and defensive verification in environments I administer. I want to improve evidence records, study browser security policies in greater depth, and establish repeatable test conditions that can be used before and after configuration changes.</p>
+<p>I also intend to explore how these concepts relate to security monitoring and network infrastructure protection. The goal is to connect offensive security research with defensive engineering, rather than treat them as separate disciplines.</p>
+<p>The laboratory will continue to evolve as I learn. I do not expect any individual assessment or tool to answer every security question. What matters is developing a process that makes each new experiment more reliable than the previous one.</p>
+
+<p class="note"><strong>A scanner produces observations. Engineering turns them into evidence, decisions, and stronger systems.</strong></p>
+</section>
+<section id="chapter-309"><h2>References</h2>
+<p id="ref-1"><a href="#cite-1" aria-label="Return to citation 1">↑</a> 1. Arch Linux, <a href="https://wiki.archlinux.org/title/Arch_Linux">Arch Linux — ArchWiki</a>. Official project documentation on the distribution's design and rolling-release model.</p>
+<p id="ref-2"><a href="#cite-2" aria-label="Return to citation 2">↑</a> 2. NIST, <a href="https://doi.org/10.6028/NIST.SP.800-115">SP 800-115: Technical Guide to Information Security Testing and Assessment</a>, September 2008.</p>
+<p id="ref-3"><a href="#cite-3" aria-label="Return to citation 3">↑</a> 3. OWASP Foundation, <a href="https://wstg.owasp.org/v4.2/4-Web_Application_Security_Testing/">Web Security Testing Guide, Version 4.2: Web Application Security Testing</a>.</p>
+<p id="ref-4"><a href="#cite-4" aria-label="Return to citation 4">↑</a> 4. ProjectDiscovery, <a href="https://docs.projectdiscovery.io/opensource/nuclei/overview">Nuclei Overview</a>.</p>
+<p id="ref-5"><a href="#cite-5" aria-label="Return to citation 5">↑</a> 5. ZAP, <a href="https://www.zaproxy.org/docs/desktop/addons/passive-scanner/">Passive Scanner Add-on</a>.</p>
+<p id="ref-6"><a href="#cite-6" aria-label="Return to citation 6">↑</a> 6. OWASP Foundation, <a href="https://cheatsheetseries.owasp.org/cheatsheets/Clickjacking_Defense_Cheat_Sheet.html">Clickjacking Defense Cheat Sheet</a>.</p>
+<p id="ref-7"><a href="#cite-7" aria-label="Return to citation 7">↑</a> 7. OWASP Foundation, <a href="https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html">Content Security Policy Cheat Sheet</a>.</p>
+<p id="ref-8"><a href="#cite-8" aria-label="Return to citation 8">↑</a> 8. IETF, <a href="https://www.rfc-editor.org/rfc/rfc6797">RFC 6797: HTTP Strict Transport Security (HSTS)</a>, November 2012.</p>
+</section><a class="return" href="blog.html">← Back to the Blog</a></div></div></article></main>  <footer class="site-footer">
+    <p>© 2026 Daniel Fonque <span> / Daftiel</span></p>
+    <a class="text-link" href="../#contact">Let’s connect <span aria-hidden="true">↗</span></a>
+  </footer>
+</body>
+</html>
