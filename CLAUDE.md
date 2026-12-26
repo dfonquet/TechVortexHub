@@ -15,9 +15,12 @@ Static personal site (danielfonque.com) plus the **Multicarrier ISP — Multiven
 | `My_Website/Projects/projects.html` | Projects: earlier labs and technical projects |
 | `My_Website/certification-labs/` | Certification Labs page |
 | `My_Website/labs/multicarrier-isp/` | Compiled docs. Written only by `tools/integrate_site.py` |
+| `My_Website/404.html`, `_headers`, `_redirects` | Cloudflare Pages behavior |
+| `docs/MAINTENANCE.md` | Adding content, checks, dependencies and technical debt |
+| `.github/` | Workflows, Dependabot and `REPOSITORY-SECURITY.md` |
 | `build/`, `.venv-docs/` | Local only, ignored by Git |
 
-Before Multicarrier ISP work, read `docs/multicarrier-isp/project/architecture.md` and `decisions.md`. Hosting details are in `PAGES-DEPLOYMENT.md`.
+Before Multicarrier ISP work, read `docs/multicarrier-isp/project/architecture.md` and `decisions.md`. Hosting details are in `PAGES-DEPLOYMENT.md`, and content and maintenance tasks in `docs/MAINTENANCE.md`.
 
 ## Hard constraints
 
@@ -25,7 +28,9 @@ Before Multicarrier ISP work, read `docs/multicarrier-isp/project/architecture.m
 - The original Containerlab lab, inventory and Atlas are outside this repository and read-only. Ask the owner for the location. Never rename their files, devices, containers or configurations.
 - Never put credentials, usernames, management addressing, customer data or personal paths in any versionable file.
 - Keep `My_Website/index.html` and `My_Website/daftiel.html` byte-identical. Edit the former, then copy.
-- Leave `.github/workflows/deploy-pages.yml` disabled.
+- Leave `.github/workflows/deploy-pages.yml` disabled. Never register a self-hosted runner in this public repository.
+- Keep Web-Stat and Cloudflare Web Analytics. The full CSP stays in Report-Only, and no global exceptions such as `unsafe-inline` are added.
+- Keep public addresses, including redirect pages and original PNG files. Do not add a license without owner authorization.
 - Do not place internal documentation in `My_Website/`, and do not hand-edit compiled output.
 - Do not modify `My_Website/` during documentation work unless the approved stage includes it.
 
@@ -76,6 +81,11 @@ py docs\multicarrier-isp\tools\build_topology.py <path-to-original-atlas.html>
 
 # Build the docs and copy them into the website
 .\.venv-docs\Scripts\python.exe docs\multicarrier-isp\tools\integrate_site.py
+
+# Check before publishing. After a docs build or an inline script change, run check_csp.py --write
+.\.venv-docs\Scripts\python.exe docs\multicarrier-isp\tools\integrate_site.py --check
+.\.venv-docs\Scripts\python.exe docs\multicarrier-isp\tools\check_site.py
+.\.venv-docs\Scripts\python.exe docs\multicarrier-isp\tools\check_csp.py
 
 # Main site preview
 py -m http.server 8765 --bind 127.0.0.1 --directory My_Website

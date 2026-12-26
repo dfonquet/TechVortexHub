@@ -1,5 +1,13 @@
 /* Editorial layer, loaded last on every page: navigation, plain labels and the project portfolio. */
 
+/* Keyboard access */
+.skip-link { position: fixed; top: 8px; left: 12px; z-index: 3000; padding: 12px 20px; background: #e2e8f0; color: #0a0e1a; transform: translateY(-150%); }
+.skip-link:focus { transform: none; }
+main:focus { outline: none; }
+[tabindex="0"]:focus-visible { outline: 3px solid var(--color-accent, #61c5ff); outline-offset: 2px; }
+/* These boxes clip their content, so the focus ring goes inside */
+.cli-block pre:focus-visible, .code-panel pre:focus-visible, .article-cover img:focus-visible, .article-image img:focus-visible { outline-offset: -3px; }
+
 /* Navigation: room for Engineering Projects on small screens */
 .nav-links a { white-space: nowrap; }
 @media (min-width: 801px) and (max-width: 940px) {

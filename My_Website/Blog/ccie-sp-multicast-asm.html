@@ -9,11 +9,11 @@
     content="CCIE SP lab note documenting Multicast ASM, PIM-SM, dynamic RP with BSR, DR election, RPF logic, MRIB verification, and receiver-to-RP tree building."
   />
   <title>Understanding Multicast ASM in a Service Provider Lab</title>
-  <link rel="canonical" href="https://danielfonque.com/Blog/ccie-sp-multicast-asm.html" />
+  <link rel="canonical" href="https://danielfonque.com/Blog/ccie-sp-multicast-asm" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Understanding Multicast ASM in a Service Provider Lab" />
   <meta property="og:description" content="CCIE SP lab note documenting Multicast ASM, PIM-SM, dynamic RP with BSR, DR election, RPF logic, MRIB verification, and receiver-to-RP tree building." />
-  <meta property="og:url" content="https://danielfonque.com/Blog/ccie-sp-multicast-asm.html" />
+  <meta property="og:url" content="https://danielfonque.com/Blog/ccie-sp-multicast-asm" />
   <meta property="og:image" content="https://danielfonque.com/Blog/img/multicast-asm/multicast-asm-cover27.webp" />
   <meta property="article:author" content="Daniel Fonque Torres" />
   <meta property="article:published_time" content="2026-05-05" />
@@ -22,13 +22,14 @@
   <meta name="twitter:description" content="PIM-SM, ASM, dynamic RP with BSR, RPF logic, MRIB verification, and multicast tree building." />
   <meta name="twitter:image" content="https://danielfonque.com/Blog/img/multicast-asm/multicast-asm-cover27.webp" />
   <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"BlogPosting","headline":"Understanding Multicast ASM in a Service Provider Lab","datePublished":"2026-05-05","author":{"@type":"Person","name":"Daniel Fonque Torres"},"image":"https://danielfonque.com/Blog/img/multicast-asm/multicast-asm-cover27.webp","url":"https://danielfonque.com/Blog/ccie-sp-multicast-asm.html","description":"CCIE SP lab note documenting Multicast ASM, PIM-SM, dynamic RP with BSR, DR election, RPF logic, MRIB verification, and receiver-to-RP tree building."}
+    {"@context":"https://schema.org","@type":"BlogPosting","headline":"Understanding Multicast ASM in a Service Provider Lab","datePublished":"2026-05-05","author":{"@type":"Person","name":"Daniel Fonque Torres"},"image":"https://danielfonque.com/Blog/img/multicast-asm/multicast-asm-cover27.webp","url":"https://danielfonque.com/Blog/ccie-sp-multicast-asm","description":"CCIE SP lab note documenting Multicast ASM, PIM-SM, dynamic RP with BSR, DR election, RPF logic, MRIB verification, and receiver-to-RP tree building."}
   </script>
   <link rel="stylesheet" href="styles.css?v=20260717n" />
-  <link rel="stylesheet" href="../site-editorial.css?v=20261226b" />
+  <link rel="stylesheet" href="../site-editorial.css?v=20261226c" />
 </head>
 
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <!-- Private visitor analytics via Web-Stat. -->
   <span id="wts2217668" class="web-stat-hidden" aria-hidden="true"></span>
   <script src="../web-stat.js?v=20260710b"></script>
@@ -39,7 +40,7 @@
   <div class="article-page">
 
     <!-- Main navigation: connects the article back to the main website sections. -->
-    <nav class="top-nav">
+    <nav class="top-nav" aria-label="Main navigation">
       <a href="../">Home</a>
       <a href="../Projects/projects.html">Projects</a>
       <a href="../Projects/">Engineering Projects</a>
@@ -47,6 +48,7 @@
     </nav>
 
     <!-- Article container: keeps the full multicast write-up grouped as one technical post. -->
+    <main id="main-content" tabindex="-1">
     <article class="article-shell">
 
       <!-- Article intro: presents the topic, scope, author, date, and study context. -->
@@ -126,7 +128,7 @@
 
       <!-- Study topology: shows the complete SP lab used for the multicast validation. -->
       <figure class="article-image">
-        <img src="img/multicast-asm/ccie-sp-study-topology.png" alt="CCIE SP multicast study topology" loading="lazy" decoding="async" />
+        <img src="img/multicast-asm/ccie-sp-study-topology.webp" alt="CCIE SP multicast study topology" loading="lazy" decoding="async" width="2232" height="884" />
         <figcaption>CCIE SP study topology</figcaption>
       </figure>
 
@@ -142,12 +144,12 @@
 
       <!-- PIM neighbor evidence: confirms multicast control-plane adjacencies in the backbone. -->
       <figure class="article-image">
-        <img src="img/multicast-asm/pim-neighbor-p6.png" alt="PIM neighbor verification on P6" loading="lazy" decoding="async" />
+        <img src="img/multicast-asm/pim-neighbor-p6.webp" alt="PIM neighbor verification on P6" loading="lazy" decoding="async" width="748" height="344" />
         <figcaption>P6 PIM neighbor verification</figcaption>
       </figure>
 
       <figure class="article-image">
-        <img src="img/multicast-asm/pim-neighbor-pe2.png" alt="PIM neighbor and interface verification on PE-2" loading="lazy" decoding="async" />
+        <img src="img/multicast-asm/pim-neighbor-pe2.webp" alt="PIM neighbor and interface verification on PE-2" loading="lazy" decoding="async" width="830" height="426" />
         <figcaption>PE-2 PIM neighbor and interface verification</figcaption>
       </figure>
 
@@ -180,12 +182,12 @@ show pim range-list</code></pre>
       
 
       <figure class="article-image">
-        <img src="img/multicast-asm/bsr-rp-verification.png" alt="BSR and RP verification output" loading="lazy" decoding="async" />
+        <img src="img/multicast-asm/bsr-rp-verification.webp" alt="BSR and RP verification output" loading="lazy" decoding="async" width="798" height="462" />
         <figcaption>Dynamic RP learned through BSR</figcaption>
       </figure>
 
       <figure class="article-image">
-        <img src="img/multicast-asm/bsr-range-list.png" alt="BSR range list verification" loading="lazy" decoding="async" />
+        <img src="img/multicast-asm/bsr-range-list.webp" alt="BSR range list verification" loading="lazy" decoding="async" width="614" height="99" />
         <figcaption>BSR range-list verification</figcaption>
       </figure>
 
@@ -200,7 +202,7 @@ show pim range-list</code></pre>
       </section>
 
       <figure class="article-image">
-        <img src="img/multicast-asm/receiver-igmp.png" alt="Receiver IGMP join configuration" loading="lazy" decoding="async" />
+        <img src="img/multicast-asm/receiver-igmp.webp" alt="Receiver IGMP join configuration" loading="lazy" decoding="async" width="372" height="151" />
         <figcaption>Receiver IGMP join configuration</figcaption>
       </figure>
 
@@ -229,22 +231,22 @@ show pim range-list</code></pre>
 
       <!-- Tree verification: compares PIM topology and MRIB output across the multicast path. -->
       <figure class="article-image">
-        <img src="img/multicast-asm/pe2-pim-topology.png" alt="PE-2 PIM topology detail for multicast group" loading="lazy" decoding="async" />
+        <img src="img/multicast-asm/pe2-pim-topology.webp" alt="PE-2 PIM topology detail for multicast group" loading="lazy" decoding="async" width="666" height="390" />
         <figcaption>PE-2 PIM topology for 239.1.1.1</figcaption>
       </figure>
 
       <figure class="article-image">
-        <img src="img/multicast-asm/pe2-mrib.png" alt="PE-2 MRIB route for multicast group" loading="lazy" decoding="async" />
+        <img src="img/multicast-asm/pe2-mrib.webp" alt="PE-2 MRIB route for multicast group" loading="lazy" decoding="async" width="691" height="349" />
         <figcaption>PE-2 MRIB route for 239.1.1.1</figcaption>
       </figure>
 
       <figure class="article-image">
-        <img src="img/multicast-asm/p6-pim-topology.png" alt="P6 PIM topology output" loading="lazy" decoding="async" />
+        <img src="img/multicast-asm/p6-pim-topology.webp" alt="P6 PIM topology output" loading="lazy" decoding="async" width="673" height="328" />
         <figcaption>P6 PIM topology</figcaption>
       </figure>
 
       <figure class="article-image">
-        <img src="img/multicast-asm/p6-mrib.png" alt="P6 MRIB verification" loading="lazy" decoding="async" />
+        <img src="img/multicast-asm/p6-mrib.webp" alt="P6 MRIB verification" loading="lazy" decoding="async" width="803" height="343" />
         <figcaption>P6 MRIB verification</figcaption>
       </figure>
 
@@ -265,7 +267,7 @@ show pim range-list</code></pre>
       </section>
 
       <figure class="article-image">
-        <img src="img/multicast-asm/real-multicast-path-observed.png" alt="Real multicast path observed from receiver toward the RP" loading="lazy" decoding="async" />
+        <img src="img/multicast-asm/real-multicast-path-observed.webp" alt="Real multicast path observed from receiver toward the RP" loading="lazy" decoding="async" width="2232" height="390" />
         <figcaption>Real multicast path observed from receiver toward the RP</figcaption>
       </figure>
 
@@ -377,6 +379,7 @@ show pim rp mapping</code></pre>
         </script>
       </section>
     </article>
+    </main>
    </div>
 
 <!-- Image lightbox: opens article images in a larger preview overlay. -->
@@ -390,4 +393,4 @@ show pim rp mapping</code></pre>
 <button class="back-to-top" type="button" aria-label="Back to top">Top</button>
 
 <!-- Article interactions: controls image preview and back-to-top behavior. -->
-<script src="article.js"></script>
+<script src="article.js?v=20261226a"></script>

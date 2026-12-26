@@ -9,11 +9,11 @@
     content="Building NetLab-Core, an Ubuntu 26.04 LTS Golden Image for EVE-NG, CCIE SP labs, and network automation workflows using VMware Workstation, qemu-img, Ansible, pyATS, Git, and Python."
   />
   <title>Building NetLab-Core: Ubuntu Golden Image for EVE-NG</title>
-  <link rel="canonical" href="https://danielfonque.com/Blog/netlab-core-eve-ng-golden-image.html" />
+  <link rel="canonical" href="https://danielfonque.com/Blog/netlab-core-eve-ng-golden-image" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Building NetLab-Core: Ubuntu Golden Image for EVE-NG" />
   <meta property="og:description" content="Building NetLab-Core, an Ubuntu 26.04 LTS Golden Image for EVE-NG, CCIE SP labs, and network automation workflows using VMware Workstation, qemu-img, Ansible, pyATS, Git, and Python." />
-  <meta property="og:url" content="https://danielfonque.com/Blog/netlab-core-eve-ng-golden-image.html" />
+  <meta property="og:url" content="https://danielfonque.com/Blog/netlab-core-eve-ng-golden-image" />
   <meta property="og:image" content="https://danielfonque.com/Blog/img/netlab-core/01-vmware-vm-summary.png" />
   <meta property="article:author" content="Daniel Fonque Torres" />
   <meta property="article:published_time" content="2026-07-14" />
@@ -22,13 +22,14 @@
   <meta name="twitter:description" content="A reusable Ubuntu automation server built in VMware Workstation, converted to QCOW2, and imported into EVE-NG." />
   <meta name="twitter:image" content="https://danielfonque.com/Blog/img/netlab-core/01-vmware-vm-summary.png" />
   <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"BlogPosting","headline":"Building NetLab-Core: Ubuntu Golden Image for EVE-NG","datePublished":"2026-07-14","author":{"@type":"Person","name":"Daniel Fonque Torres"},"image":"https://danielfonque.com/Blog/img/netlab-core/01-vmware-vm-summary.png","url":"https://danielfonque.com/Blog/netlab-core-eve-ng-golden-image.html","description":"Building NetLab-Core, an Ubuntu 26.04 LTS Golden Image for EVE-NG, CCIE SP labs, and network automation workflows."}
+    {"@context":"https://schema.org","@type":"BlogPosting","headline":"Building NetLab-Core: Ubuntu Golden Image for EVE-NG","datePublished":"2026-07-14","author":{"@type":"Person","name":"Daniel Fonque Torres"},"image":"https://danielfonque.com/Blog/img/netlab-core/01-vmware-vm-summary.png","url":"https://danielfonque.com/Blog/netlab-core-eve-ng-golden-image","description":"Building NetLab-Core, an Ubuntu 26.04 LTS Golden Image for EVE-NG, CCIE SP labs, and network automation workflows."}
   </script>
   <link rel="stylesheet" href="styles.css?v=20260717n" />
-  <link rel="stylesheet" href="../site-editorial.css?v=20261226b" />
+  <link rel="stylesheet" href="../site-editorial.css?v=20261226c" />
 </head>
 
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <!-- Private visitor analytics via Web-Stat. -->
   <span id="wts2217668" class="web-stat-hidden" aria-hidden="true"></span>
   <script src="../web-stat.js?v=20260710b"></script>
@@ -37,13 +38,14 @@
   </noscript>
 
   <div class="article-page">
-    <nav class="top-nav">
+    <nav class="top-nav" aria-label="Main navigation">
       <a href="../">Home</a>
       <a href="../Projects/projects.html">Projects</a>
       <a href="../Projects/">Engineering Projects</a>
       <a href="blog.html">Blog</a>
     </nav>
 
+    <main id="main-content" tabindex="-1">
     <article class="article-shell">
       <header class="article-hero">
         <span class="status">Network Automation</span>
@@ -237,7 +239,7 @@ sudo apt autoclean</code></pre>
       </section>
 
       <figure class="article-image">
-        <img src="img/netlab-core/02-ubuntu-26-04-health-check.png" alt="Ubuntu 26.04 LTS health check showing kernel, disk, and memory" loading="lazy" decoding="async" />
+        <img src="img/netlab-core/02-ubuntu-26-04-health-check.webp" alt="Ubuntu 26.04 LTS health check showing kernel, disk, and memory" loading="lazy" decoding="async" width="891" height="802" />
         <figcaption>Ubuntu 26.04 LTS validation after upgrade: kernel, disk, and memory baseline.</figcaption>
       </figure>
 
@@ -322,7 +324,7 @@ pwd</code></pre>
       </section>
 
       <figure class="article-image">
-        <img src="img/netlab-core/03-netops-workspace.png" alt="Creating the netops workspace under home directory" loading="lazy" decoding="async" />
+        <img src="img/netlab-core/03-netops-workspace.webp" alt="Creating the netops workspace under home directory" loading="lazy" decoding="async" width="576" height="204" />
         <figcaption>The NetOps workspace created under <code>/home/daniel/netops</code>.</figcaption>
       </figure>
 
@@ -335,10 +337,10 @@ pwd</code></pre>
         <div class="cli-block">
           <div class="cli-header">
             <span>Bash - Git identity</span>
-            <button class="copy-command" type="button" data-copy="git config --global user.name &quot;Daniel Fonque&quot;&#10;git config --global user.email &quot;danielfonque@gmail.com&quot;&#10;git config --global init.defaultBranch main&#10;git config --global core.editor vim&#10;git config --global pull.rebase false&#10;git config --list">Copy</button>
+            <button class="copy-command" type="button" data-copy="git config --global user.name &quot;Daniel Fonque&quot;&#10;git config --global user.email &quot;user@example.com&quot;&#10;git config --global init.defaultBranch main&#10;git config --global core.editor vim&#10;git config --global pull.rebase false&#10;git config --list">Copy</button>
           </div>
           <pre><code>git config --global user.name "Daniel Fonque"
-git config --global user.email "danielfonque@gmail.com"
+git config --global user.email "user@example.com"
 git config --global init.defaultBranch main
 git config --global core.editor vim
 git config --global pull.rebase false
@@ -421,7 +423,7 @@ Central Automation Server for:
 CCIE-SP-NetOps-Automation</code></pre>
         </div>
         <figure class="article-image">
-          <img src="img/netlab-core/05-server-info-md.png" alt="SERVER_INFO.md opened in nano with NetLab-Core documentation" loading="lazy" decoding="async" />
+          <img src="img/netlab-core/05-server-info-md.webp" alt="SERVER_INFO.md opened in nano with NetLab-Core documentation" loading="lazy" decoding="async" width="600" height="714" />
           <figcaption>Documenting NetLab-Core from day one: hostname, OS, hypervisor, purpose, and installed software.</figcaption>
         </figure>
         <p>
@@ -490,7 +492,7 @@ cd CCIE-SP-NetOps-Automation</code></pre>
       </section>
 
       <figure class="article-image">
-        <img src="img/netlab-core/04-automation-repository-tree.png" alt="CCIE SP NetOps Automation repository tree with playbooks, pyATS, templates, and evidence folders" loading="lazy" decoding="async" />
+        <img src="img/netlab-core/04-automation-repository-tree.webp" alt="CCIE SP NetOps Automation repository tree with playbooks, pyATS, templates, and evidence folders" loading="lazy" decoding="async" width="945" height="793" />
         <figcaption>Repository layout for CCIE-SP-NetOps-Automation.</figcaption>
       </figure>
 
@@ -772,6 +774,7 @@ qemu-img convert -f vmdk -O qcow2 NetLab-Core.vmdk virtioa.qcow2
         </script>
       </section>
     </article>
+    </main>
   </div>
 
   <div class="image-lightbox" id="imageLightbox" aria-hidden="true">
@@ -781,6 +784,6 @@ qemu-img convert -f vmdk -O qcow2 NetLab-Core.vmdk virtioa.qcow2
   </div>
 
   <button class="back-to-top" type="button" aria-label="Back to top">Top</button>
-  <script src="article.js"></script>
+  <script src="article.js?v=20261226a"></script>
 </body>
 </html>

@@ -6,11 +6,11 @@
   <meta name="author" content="Daniel Fonque Torres" />
   <meta name="description" content="A real L3VPN troubleshooting session transformed into a controlled, repeatable, and auditable NetDevOps change workflow with Ansible and Cisco IOS XR." />
   <title>From Troubleshooting to Controlled Change | Cisco IOS XR NetDevOps</title>
-  <link rel="canonical" href="https://danielfonque.com/Blog/netdevops-controlled-change-ios-xr.html" />
+  <link rel="canonical" href="https://danielfonque.com/Blog/netdevops-controlled-change-ios-xr" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="From Troubleshooting to Controlled Change: A NetDevOps Workflow for Cisco IOS XR" />
   <meta property="og:description" content="Troubleshooting an L3VPN issue and executing the change through a controlled Ansible workflow in a CCIE Service Provider lab." />
-  <meta property="og:url" content="https://danielfonque.com/Blog/netdevops-controlled-change-ios-xr.html" />
+  <meta property="og:url" content="https://danielfonque.com/Blog/netdevops-controlled-change-ios-xr" />
   <meta property="og:image" content="https://danielfonque.com/Blog/img/netdevops-controlled-change/cover.png" />
   <meta property="article:author" content="Daniel Fonque Torres" />
   <meta property="article:published_time" content="2026-07-18" />
@@ -19,13 +19,14 @@
   <meta name="twitter:description" content="Building a controlled NetDevOps workflow for Cisco IOS XR in a CCIE Service Provider lab." />
   <meta name="twitter:image" content="https://danielfonque.com/Blog/img/netdevops-controlled-change/cover.png" />
   <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"BlogPosting","headline":"From Troubleshooting to Controlled Change: Building a NetDevOps Workflow for Cisco IOS XR in My CCIE Service Provider Lab","datePublished":"2026-07-18","author":{"@type":"Person","name":"Daniel Fonque Torres"},"image":"https://danielfonque.com/Blog/img/netdevops-controlled-change/cover.png","url":"https://danielfonque.com/Blog/netdevops-controlled-change-ios-xr.html","description":"A real L3VPN troubleshooting session transformed into a controlled NetDevOps change workflow with Ansible and Cisco IOS XR."}
+    {"@context":"https://schema.org","@type":"BlogPosting","headline":"From Troubleshooting to Controlled Change: Building a NetDevOps Workflow for Cisco IOS XR in My CCIE Service Provider Lab","datePublished":"2026-07-18","author":{"@type":"Person","name":"Daniel Fonque Torres"},"image":"https://danielfonque.com/Blog/img/netdevops-controlled-change/cover.png","url":"https://danielfonque.com/Blog/netdevops-controlled-change-ios-xr","description":"A real L3VPN troubleshooting session transformed into a controlled NetDevOps change workflow with Ansible and Cisco IOS XR."}
   </script>
   <link rel="stylesheet" href="styles.css?v=20260717n" />
-  <link rel="stylesheet" href="../site-editorial.css?v=20261226b" />
+  <link rel="stylesheet" href="../site-editorial.css?v=20261226c" />
 </head>
 
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <span id="wts2217668" class="web-stat-hidden" aria-hidden="true"></span>
   <script src="../web-stat.js?v=20260710b"></script>
   <noscript><img class="web-stat-hidden" src="https://app.ardalio.com/7/4/2217668.png" alt="" /></noscript>
@@ -39,6 +40,7 @@
       <a href="archive.html">Archive</a>
     </nav>
 
+    <main id="main-content" tabindex="-1">
     <article class="article-shell">
       <header class="article-hero">
         <span class="status">Network Automation</span>
@@ -58,7 +60,7 @@
       </header>
 
       <figure class="article-cover">
-        <img src="img/netdevops-controlled-change/cover.png" alt="CCIE SP lab architecture and NetDevOps controlled-change workflow for Cisco IOS XR" />
+        <img src="img/netdevops-controlled-change/cover.webp" alt="CCIE SP lab architecture and NetDevOps controlled-change workflow for Cisco IOS XR" width="1536" height="1024" fetchpriority="high" decoding="async" />
         <figcaption>
           Lab overview — EVE-NG Service Provider backbone, dedicated Management VRF,
           Ubuntu NetOps server, Ansible workflow, Git-based change control, and operational validation.
@@ -132,7 +134,7 @@
       </section>
 
       <figure class="article-image">
-        <img src="img/netdevops-controlled-change/figure-01.png" alt="Complete EVE-NG Service Provider topology" loading="lazy" />
+        <img src="img/netdevops-controlled-change/figure-01.webp" alt="Complete EVE-NG Service Provider topology" loading="lazy" width="2232" height="894" decoding="async" />
         <figcaption>Figure 1 — Complete EVE-NG Service Provider topology.</figcaption>
       </figure>
 
@@ -158,7 +160,7 @@ Route Reflectors    10.255.231.11 / 10.255.231.12</code></pre></div>
       </section>
 
       <figure class="article-image">
-        <img src="img/netdevops-controlled-change/figure-02.png" alt="Dedicated management topology for the automation server and IOS XR routers" loading="lazy" />
+        <img src="img/netdevops-controlled-change/figure-02.webp" alt="Dedicated management topology for the automation server and IOS XR routers" loading="lazy" width="940" height="625" decoding="async" />
         <figcaption>Figure 2 — Management topology used for every automated operation.</figcaption>
       </figure>
 
@@ -239,9 +241,9 @@ ansible_password: "{{ lookup('env', 'NETOPS_PASSWORD') }}"</code></pre></div>
         </p>
       </section>
 
-      <figure class="article-image"><img src="img/netdevops-controlled-change/figure-03.png" alt="Ansible hosts inventory for the IOS XR lab" loading="lazy" /><figcaption>Figure 3 — The IOS XR inventory organized into logical groups.</figcaption></figure>
-      <figure class="article-image"><img src="img/netdevops-controlled-change/figure-04.png" alt="Ansible inventory validation against P routers" loading="lazy" /><figcaption>Figure 4A — Inventory and connectivity validation.</figcaption></figure>
-      <figure class="article-image"><img src="img/netdevops-controlled-change/figure-05.png" alt="Ansible command execution against PE routers" loading="lazy" /><figcaption>Figure 4B — The same operational command executed across the PE group.</figcaption></figure>
+      <figure class="article-image"><img src="img/netdevops-controlled-change/figure-03.webp" alt="Ansible hosts inventory for the IOS XR lab" loading="lazy" width="1194" height="395" decoding="async" /><figcaption>Figure 3 — The IOS XR inventory organized into logical groups.</figcaption></figure>
+      <figure class="article-image"><img src="img/netdevops-controlled-change/figure-04.webp" alt="Ansible inventory validation against P routers" loading="lazy" width="1241" height="935" decoding="async" /><figcaption>Figure 4A — Inventory and connectivity validation.</figcaption></figure>
+      <figure class="article-image"><img src="img/netdevops-controlled-change/figure-05.webp" alt="Ansible command execution against PE routers" loading="lazy" width="962" height="898" decoding="async" /><figcaption>Figure 4B — The same operational command executed across the PE group.</figcaption></figure>
 
       <section class="article-card" id="netdevops-workflow">
         <h2>The Controlled NetDevOps Workflow</h2>
@@ -339,12 +341,12 @@ router bgp 500
 show bgp vpnv4 unicast summary</code></pre></div>
       </section>
 
-      <figure class="article-image"><img src="img/netdevops-controlled-change/figure-06.png" alt="PE4 BGP summary" loading="lazy" /><figcaption>Figure 5A — PE4 BGP verification.</figcaption></figure>
-      <figure class="article-image"><img src="img/netdevops-controlled-change/figure-07.png" alt="PE4 VPNv4 routes" loading="lazy" /><figcaption>Figure 5B — PE4 learning VPNv4 routes from PE1.</figcaption></figure>
-      <figure class="article-image"><img src="img/netdevops-controlled-change/figure-08.png" alt="PE4 detailed BGP output" loading="lazy" /><figcaption>Figure 5C — Detailed BGP evidence from PE4.</figcaption></figure>
-      <figure class="article-image"><img src="img/netdevops-controlled-change/figure-09.png" alt="PE1 BGP summary" loading="lazy" /><figcaption>Figure 6A — PE1 BGP verification.</figcaption></figure>
-      <figure class="article-image"><img src="img/netdevops-controlled-change/figure-10.png" alt="PE1 missing VPNv4 routes" loading="lazy" /><figcaption>Figure 6B — Missing PE4-originated VPNv4 routes on PE1.</figcaption></figure>
-      <figure class="article-image"><img src="img/netdevops-controlled-change/figure-11.png" alt="PE1 detailed BGP evidence" loading="lazy" /><figcaption>Figure 6C — Evidence of the asymmetric route propagation.</figcaption></figure>
+      <figure class="article-image"><img src="img/netdevops-controlled-change/figure-06.webp" alt="PE4 BGP summary" loading="lazy" width="1623" height="723" decoding="async" /><figcaption>Figure 5A — PE4 BGP verification.</figcaption></figure>
+      <figure class="article-image"><img src="img/netdevops-controlled-change/figure-07.webp" alt="PE4 VPNv4 routes" loading="lazy" width="2076" height="830" decoding="async" /><figcaption>Figure 5B — PE4 learning VPNv4 routes from PE1.</figcaption></figure>
+      <figure class="article-image"><img src="img/netdevops-controlled-change/figure-08.webp" alt="PE4 detailed BGP output" loading="lazy" width="866" height="861" decoding="async" /><figcaption>Figure 5C — Detailed BGP evidence from PE4.</figcaption></figure>
+      <figure class="article-image"><img src="img/netdevops-controlled-change/figure-09.webp" alt="PE1 BGP summary" loading="lazy" width="2232" height="531" decoding="async" /><figcaption>Figure 6A — PE1 BGP verification.</figcaption></figure>
+      <figure class="article-image"><img src="img/netdevops-controlled-change/figure-10.webp" alt="PE1 missing VPNv4 routes" loading="lazy" width="1806" height="810" decoding="async" /><figcaption>Figure 6B — Missing PE4-originated VPNv4 routes on PE1.</figcaption></figure>
+      <figure class="article-image"><img src="img/netdevops-controlled-change/figure-11.webp" alt="PE1 detailed BGP evidence" loading="lazy" width="2232" height="834" decoding="async" /><figcaption>Figure 6C — Evidence of the asymmetric route propagation.</figcaption></figure>
 
       <section class="article-card">
         <h2>Investigating the Route Reflectors</h2>
@@ -357,11 +359,11 @@ show bgp vpnv4 unicast summary</code></pre></div>
   --limit P11-RR-SHADOW,P12-RR-PRIMARY</code></pre></div>
       </section>
 
-      <figure class="article-image"><img src="img/netdevops-controlled-change/figure-12.png" alt="RR11 operational status" loading="lazy" /><figcaption>Figure 7A — RR11 operational state.</figcaption></figure>
-      <figure class="article-image"><img src="img/netdevops-controlled-change/figure-13.png" alt="RR11 BGP verification" loading="lazy" /><figcaption>Figure 7B — RR11 BGP evidence.</figcaption></figure>
-      <figure class="article-image"><img src="img/netdevops-controlled-change/figure-14.png" alt="RR12 idle BGP state" loading="lazy" /><figcaption>Figure 8A — RR12 in an idle state.</figcaption></figure>
-      <figure class="article-image"><img src="img/netdevops-controlled-change/figure-15.png" alt="RR12 verification output" loading="lazy" /><figcaption>Figure 8B — RR12 verification.</figcaption></figure>
-      <figure class="article-image"><img src="img/netdevops-controlled-change/figure-16.png" alt="Additional RR12 troubleshooting evidence" loading="lazy" /><figcaption>Figure 8C — Additional evidence from RR12.</figcaption></figure>
+      <figure class="article-image"><img src="img/netdevops-controlled-change/figure-12.webp" alt="RR11 operational status" loading="lazy" width="2171" height="838" decoding="async" /><figcaption>Figure 7A — RR11 operational state.</figcaption></figure>
+      <figure class="article-image"><img src="img/netdevops-controlled-change/figure-13.webp" alt="RR11 BGP verification" loading="lazy" width="1581" height="786" decoding="async" /><figcaption>Figure 7B — RR11 BGP evidence.</figcaption></figure>
+      <figure class="article-image"><img src="img/netdevops-controlled-change/figure-14.webp" alt="RR12 idle BGP state" loading="lazy" width="2232" height="815" decoding="async" /><figcaption>Figure 8A — RR12 in an idle state.</figcaption></figure>
+      <figure class="article-image"><img src="img/netdevops-controlled-change/figure-15.webp" alt="RR12 verification output" loading="lazy" width="1161" height="776" decoding="async" /><figcaption>Figure 8B — RR12 verification.</figcaption></figure>
+      <figure class="article-image"><img src="img/netdevops-controlled-change/figure-16.webp" alt="Additional RR12 troubleshooting evidence" loading="lazy" width="1352" height="467" decoding="async" /><figcaption>Figure 8C — Additional evidence from RR12.</figcaption></figure>
 
       <section class="article-card">
         <h2>Verifying the Underlay</h2>
@@ -375,10 +377,10 @@ show route 101.101.101.101
 show route 104.104.104.104</code></pre></div>
       </section>
 
-      <figure class="article-image"><img src="img/netdevops-controlled-change/figure-17.png" alt="IS-IS neighbor validation" loading="lazy" /><figcaption>Figure 9A — IS-IS neighbor validation.</figcaption></figure>
-      <figure class="article-image"><img src="img/netdevops-controlled-change/figure-18.png" alt="PE loopback route verification" loading="lazy" /><figcaption>Figure 9B — PE loopback reachability.</figcaption></figure>
-      <figure class="article-image"><img src="img/netdevops-controlled-change/figure-19.png" alt="Segment Routing underlay verification" loading="lazy" /><figcaption>Figure 9C — Segment Routing transport verification.</figcaption></figure>
-      <figure class="article-image"><img src="img/netdevops-controlled-change/figure-20.png" alt="Additional underlay validation output" loading="lazy" /><figcaption>Figure 9D — Underlay validation confirms a healthy transport network.</figcaption></figure>
+      <figure class="article-image"><img src="img/netdevops-controlled-change/figure-17.webp" alt="IS-IS neighbor validation" loading="lazy" width="861" height="194" decoding="async" /><figcaption>Figure 9A — IS-IS neighbor validation.</figcaption></figure>
+      <figure class="article-image"><img src="img/netdevops-controlled-change/figure-18.webp" alt="PE loopback route verification" loading="lazy" width="2232" height="452" decoding="async" /><figcaption>Figure 9B — PE loopback reachability.</figcaption></figure>
+      <figure class="article-image"><img src="img/netdevops-controlled-change/figure-19.webp" alt="Segment Routing underlay verification" loading="lazy" width="2174" height="706" decoding="async" /><figcaption>Figure 9C — Segment Routing transport verification.</figcaption></figure>
+      <figure class="article-image"><img src="img/netdevops-controlled-change/figure-20.webp" alt="Additional underlay validation output" loading="lazy" width="2204" height="646" decoding="async" /><figcaption>Figure 9D — Underlay validation confirms a healthy transport network.</figcaption></figure>
 
       <section class="article-card" id="root-cause">
         <h2>Finding the Configuration Gap</h2>
@@ -389,7 +391,7 @@ show route 104.104.104.104</code></pre></div>
         </p>
       </section>
 
-      <figure class="article-image"><img src="img/netdevops-controlled-change/figure-21.png" alt="Missing BGP route policies on PE4" loading="lazy" /><figcaption>Figure 10 — Missing inbound and outbound route policies on PE4.</figcaption></figure>
+      <figure class="article-image"><img src="img/netdevops-controlled-change/figure-21.webp" alt="Missing BGP route policies on PE4" loading="lazy" width="2112" height="797" decoding="async" /><figcaption>Figure 10 — Missing inbound and outbound route policies on PE4.</figcaption></figure>
 
       <section class="article-card">
         <h2>The Easy Solution</h2>
@@ -413,7 +415,7 @@ commit</code></pre></div>
         </p>
       </section>
 
-      <figure class="article-image"><img src="img/netdevops-controlled-change/figure-22.png" alt="Rendered PE4 configuration for the change request" loading="lazy" /><figcaption>Figure 11 — Rendered configuration associated with CRQ-CCIE-SP-0002.</figcaption></figure>
+      <figure class="article-image"><img src="img/netdevops-controlled-change/figure-22.webp" alt="Rendered PE4 configuration for the change request" loading="lazy" width="1448" height="260" decoding="async" /><figcaption>Figure 11 — Rendered configuration associated with CRQ-CCIE-SP-0002.</figcaption></figure>
 
       <section class="article-card">
         <h2>Dry Run Before Production</h2>
@@ -440,7 +442,7 @@ commit</code></pre></div>
         </p>
       </section>
 
-      <figure class="article-image"><img src="img/netdevops-controlled-change/figure-23.png" alt="Ansible dry run and configuration diff" loading="lazy" /><figcaption>Figure 12 — Dry run showing the intended change before deployment.</figcaption></figure>
+      <figure class="article-image"><img src="img/netdevops-controlled-change/figure-23.webp" alt="Ansible dry run and configuration diff" loading="lazy" width="2232" height="762" decoding="async" /><figcaption>Figure 12 — Dry run showing the intended change before deployment.</figcaption></figure>
 
       <section class="article-card">
         <h2>What <code>iosxr_config</code> Actually Added to the Lab</h2>
@@ -495,10 +497,10 @@ commit</code></pre></div>
         </p>
       </section>
 
-      <figure class="article-image"><img src="img/netdevops-controlled-change/figure-24.png" alt="SSH host key deployment error" loading="lazy" /><figcaption>Figure 13 — SSH compatibility error encountered during deployment.</figcaption></figure>
-      <figure class="article-image"><img src="img/netdevops-controlled-change/figure-25.png" alt="IOS XR commit error" loading="lazy" /><figcaption>Figure 14 — IOS XR commit behavior required workflow adjustment.</figcaption></figure>
-      <figure class="article-image"><img src="img/netdevops-controlled-change/figure-26.png" alt="Route policy semantic validation error" loading="lazy" /><figcaption>Figure 15A — Semantic validation revealed an incomplete configuration diff.</figcaption></figure>
-      <figure class="article-image"><img src="img/netdevops-controlled-change/figure-27.png" alt="Updated Ansible deployment strategy" loading="lazy" /><figcaption>Figure 15B — Deployment adjusted to send the complete intended configuration.</figcaption></figure>
+      <figure class="article-image"><img src="img/netdevops-controlled-change/figure-24.webp" alt="SSH host key deployment error" loading="lazy" width="2232" height="494" decoding="async" /><figcaption>Figure 13 — SSH compatibility error encountered during deployment.</figcaption></figure>
+      <figure class="article-image"><img src="img/netdevops-controlled-change/figure-25.webp" alt="IOS XR commit error" loading="lazy" width="2193" height="415" decoding="async" /><figcaption>Figure 14 — IOS XR commit behavior required workflow adjustment.</figcaption></figure>
+      <figure class="article-image"><img src="img/netdevops-controlled-change/figure-26.webp" alt="Route policy semantic validation error" loading="lazy" width="2232" height="408" decoding="async" /><figcaption>Figure 15A — Semantic validation revealed an incomplete configuration diff.</figcaption></figure>
+      <figure class="article-image"><img src="img/netdevops-controlled-change/figure-27.webp" alt="Updated Ansible deployment strategy" loading="lazy" width="1692" height="651" decoding="async" /><figcaption>Figure 15B — Deployment adjusted to send the complete intended configuration.</figcaption></figure>
 
       <section class="article-card" id="deployment">
         <h2>Production Deployment</h2>
@@ -519,7 +521,7 @@ ansible-playbook \
   -e "approve_production=true"</code></pre></div>
       </section>
 
-      <figure class="article-image"><img src="img/netdevops-controlled-change/figure-28.png" alt="Successful Ansible deployment to PE4" loading="lazy" /><figcaption>Figure 16 — Successful controlled deployment to PE4.</figcaption></figure>
+      <figure class="article-image"><img src="img/netdevops-controlled-change/figure-28.webp" alt="Successful Ansible deployment to PE4" loading="lazy" width="2232" height="457" decoding="async" /><figcaption>Figure 16 — Successful controlled deployment to PE4.</figcaption></figure>
 
       <section class="article-card">
         <h2>Validation</h2>
@@ -554,8 +556,8 @@ ansible-playbook \
         </p>
       </section>
 
-      <figure class="article-image"><img src="img/netdevops-controlled-change/figure-29.png" alt="Running configuration validation on PE4" loading="lazy" /><figcaption>Figure 17A — Running configuration validated against the intended change.</figcaption></figure>
-      <figure class="article-image"><img src="img/netdevops-controlled-change/figure-30.png" alt="Deployed BGP route policy on IOS XR" loading="lazy" /><figcaption>Figure 17B — The route policy correctly deployed on IOS XR.</figcaption></figure>
+      <figure class="article-image"><img src="img/netdevops-controlled-change/figure-29.webp" alt="Running configuration validation on PE4" loading="lazy" width="2193" height="818" decoding="async" /><figcaption>Figure 17A — Running configuration validated against the intended change.</figcaption></figure>
+      <figure class="article-image"><img src="img/netdevops-controlled-change/figure-30.webp" alt="Deployed BGP route policy on IOS XR" loading="lazy" width="500" height="266" decoding="async" /><figcaption>Figure 17B — The route policy correctly deployed on IOS XR.</figcaption></figure>
 
       <section class="article-card">
         <h2>An Interesting Result</h2>
@@ -659,6 +661,7 @@ ansible-playbook \
         <script src="https://giscus.app/client.js" data-repo="dfonquet/TechVortexHub" data-repo-id="R_kgDOKHmmXQ" data-category="General" data-category-id="DIC_kwDOKHmmXc4DAjYp" data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0" data-input-position="bottom" data-theme="noborder_dark" data-lang="en" crossorigin="anonymous" async></script>
       </section>
     </article>
+    </main>
   </div>
 
   <div class="image-lightbox" id="imageLightbox" aria-hidden="true">
@@ -667,6 +670,6 @@ ansible-playbook \
     <p class="lightbox-caption"></p>
   </div>
   <button class="back-to-top" type="button" aria-label="Back to top">Top</button>
-  <script src="article.js"></script>
+  <script src="article.js?v=20261226a"></script>
 </body>
 </html>

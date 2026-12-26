@@ -4,14 +4,14 @@ Internal project notes. This folder is outside `docs_dir`, so it is never compil
 
 ## Flow
 
-`content/` -> `mkdocs build --strict` -> `build/multicarrier-isp/` (ignored by Git) -> review -> `My_Website/labs/multicarrier-isp/` (stage C) -> authorized commit -> Cloudflare Pages
+`content/` -> `mkdocs build --strict` -> `build/multicarrier-isp/` (ignored by Git) -> review -> `integrate_site.py` -> `My_Website/labs/multicarrier-isp/` -> `check_csp.py --write` -> authorized commit -> Cloudflare Pages
 
 ## Boundaries
 
 | Path | Purpose | Published |
 |---|---|---|
 | `content/` | Public source, in English | After build and approval |
-| `tools/` | Topology generator and viewer template | No |
+| `tools/` | Topology generator, viewer template, integration and site checks | No |
 | `project/` | Architecture and decisions | No |
 | `build/` | Disposable output | No |
 | `My_Website/labs/multicarrier-isp/` | Compiled output, written only by `tools/integrate_site.py` | Yes |
@@ -19,6 +19,8 @@ Internal project notes. This folder is outside `docs_dir`, so it is never compil
 The original lab, inventory and Atlas live outside this repository and are read-only.
 
 ## Stages
+
+All five stages are complete and published. The table is kept as a record.
 
 | Stage | Deliverable | Gate |
 |---|---|---|
@@ -66,6 +68,7 @@ RP/0/RP0/CPU0:ISP1-P1# show ...
 | `overrides/partials/source.html` | Author's website link in the header and mobile menu |
 | `content/assets/logo.svg` | Project mark and favicon |
 | `content/assets/methodology.svg` | Workflow diagram. Hand-written, not a topology |
+| `content/assets/a11y.js` | Search box name and keyboard scrolling of wide tables |
 
 ## Topology
 

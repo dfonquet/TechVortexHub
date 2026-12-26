@@ -9,11 +9,11 @@
     content="CCIE-SP lab note covering OSPF to IS-IS migration, SR-MPLS deployment, LDP removal, route reflector resiliency, VRF-aware NAT, and SR-TE/PCE preparation."
   />
   <title>CCIE-SP Lab: OSPF to IS-IS, SR-MPLS, RR Design, NAT, and SR-TE Groundwork</title>
-  <link rel="canonical" href="https://danielfonque.com/Blog/ccie-sp-ospf-isis-sr-mpls-migration.html" />
+  <link rel="canonical" href="https://danielfonque.com/Blog/ccie-sp-ospf-isis-sr-mpls-migration" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="CCIE-SP Lab: OSPF to IS-IS, SR-MPLS, RR Design, NAT, and SR-TE Groundwork" />
   <meta property="og:description" content="CCIE-SP lab note covering OSPF to IS-IS migration, SR-MPLS deployment, LDP removal, route reflector resiliency, VRF-aware NAT, and SR-TE/PCE preparation." />
-  <meta property="og:url" content="https://danielfonque.com/Blog/ccie-sp-ospf-isis-sr-mpls-migration.html" />
+  <meta property="og:url" content="https://danielfonque.com/Blog/ccie-sp-ospf-isis-sr-mpls-migration" />
   <meta property="og:image" content="https://danielfonque.com/Blog/img/ospf-isis-sr-mpls-migration/ccie-sp-isp-backbone-lab.png" />
   <meta property="article:author" content="Daniel Fonque Torres" />
   <meta property="article:published_time" content="2026-07-11" />
@@ -22,13 +22,14 @@
   <meta name="twitter:description" content="A realistic Service Provider migration lab covering IGP migration, SR-MPLS, RR resiliency, NAT modernization, and SR-TE/PCE groundwork." />
   <meta name="twitter:image" content="https://danielfonque.com/Blog/img/ospf-isis-sr-mpls-migration/ccie-sp-isp-backbone-lab.png" />
   <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"BlogPosting","headline":"CCIE-SP Lab: OSPF to IS-IS, SR-MPLS, RR Design, NAT, and SR-TE Groundwork","datePublished":"2026-07-11","author":{"@type":"Person","name":"Daniel Fonque Torres"},"image":"https://danielfonque.com/Blog/img/ospf-isis-sr-mpls-migration/ccie-sp-isp-backbone-lab.png","url":"https://danielfonque.com/Blog/ccie-sp-ospf-isis-sr-mpls-migration.html","description":"CCIE-SP lab note covering OSPF to IS-IS migration, SR-MPLS deployment, LDP removal, route reflector resiliency, VRF-aware NAT, and SR-TE/PCE preparation."}
+    {"@context":"https://schema.org","@type":"BlogPosting","headline":"CCIE-SP Lab: OSPF to IS-IS, SR-MPLS, RR Design, NAT, and SR-TE Groundwork","datePublished":"2026-07-11","author":{"@type":"Person","name":"Daniel Fonque Torres"},"image":"https://danielfonque.com/Blog/img/ospf-isis-sr-mpls-migration/ccie-sp-isp-backbone-lab.png","url":"https://danielfonque.com/Blog/ccie-sp-ospf-isis-sr-mpls-migration","description":"CCIE-SP lab note covering OSPF to IS-IS migration, SR-MPLS deployment, LDP removal, route reflector resiliency, VRF-aware NAT, and SR-TE/PCE preparation."}
   </script>
   <link rel="stylesheet" href="styles.css?v=20260717n" />
-  <link rel="stylesheet" href="../site-editorial.css?v=20261226b" />
+  <link rel="stylesheet" href="../site-editorial.css?v=20261226c" />
 </head>
 
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <!-- Private visitor analytics via Web-Stat. -->
   <span id="wts2217668" class="web-stat-hidden" aria-hidden="true"></span>
   <script src="../web-stat.js?v=20260710b"></script>
@@ -39,7 +40,7 @@
   <div class="article-page">
 
     <!-- Main navigation: connects this lab note with the main website sections. -->
-    <nav class="top-nav">
+    <nav class="top-nav" aria-label="Main navigation">
       <a href="../">Home</a>
       <a href="../Projects/projects.html">Projects</a>
       <a href="../Projects/">Engineering Projects</a>
@@ -47,6 +48,7 @@
     </nav>
 
     <!-- Article container: keeps the SP migration write-up grouped as one lab note. -->
+    <main id="main-content" tabindex="-1">
     <article class="article-shell">
 
       <!-- Article intro: presents the scope and certification context of the migration lab. -->
@@ -98,8 +100,7 @@
 
       <!-- Cover image: shows the full ISP lab topology used during the migration. -->
       <figure class="article-cover">
-        <img
-          src="img/ospf-isis-sr-mpls-migration/ccie-sp-isp-backbone-lab.png"/>
+        <img src="img/ospf-isis-sr-mpls-migration/ccie-sp-isp-backbone-lab.webp" width="1280" height="720" fetchpriority="high" decoding="async" alt="Service Provider backbone lab topology with IS-IS, SR-MPLS, BGP, route reflectors and VRFs" />
           <figcaption>"CCIE Service Provider ISP backbone lab with IS-IS, SR-MPLS, MPLS, BGP, route reflectors, and VRFs"</figcaption>
       
       </figure>
@@ -294,12 +295,7 @@ show mpls forwarding-table</code></pre>
         </div>
 
         <figure class="article-image">
-          <img
-            src="img/ospf-isis-sr-mpls-migration/show-isis-segment-routing.png"
-            alt="show isis segment-routing output validating SRGB, SRLB, and SR app registration"
-            loading="lazy"
-            decoding="async"
-          />
+          <img src="img/ospf-isis-sr-mpls-migration/show-isis-segment-routing.webp" alt="show isis segment-routing output validating SRGB, SRLB, and SR app registration" loading="lazy" decoding="async" width="868" height="323" />
           <figcaption>
             <code>show isis segment-routing</code> confirms SR is registered and the SRGB/SRLB
             values are active in the IS-IS process.
@@ -307,12 +303,7 @@ show mpls forwarding-table</code></pre>
         </figure>
 
         <figure class="article-image">
-          <img
-            src="img/ospf-isis-sr-mpls-migration/show-isis-database-verbose.png"
-            alt="show isis database verbose output showing SR capabilities, SRGB, SRLB, adjacency SIDs, and prefix-SID"
-            loading="lazy"
-            decoding="async"
-          />
+          <img src="img/ospf-isis-sr-mpls-migration/show-isis-database-verbose.webp" alt="show isis database verbose output showing SR capabilities, SRGB, SRLB, adjacency SIDs, and prefix-SID" loading="lazy" decoding="async" width="716" height="814" />
           <figcaption>
             <code>show isis database verbose</code> exposes the SR capabilities, SRGB/SRLB,
             adjacency SIDs, and prefix-SID information inside the IS-IS database.
@@ -320,12 +311,7 @@ show mpls forwarding-table</code></pre>
         </figure>
 
         <figure class="article-image">
-          <img
-            src="img/ospf-isis-sr-mpls-migration/show-mpls-forwarding-table.png"
-            alt="show mpls forwarding-table output validating SR labels and adjacency labels"
-            loading="lazy"
-            decoding="async"
-          />
+          <img src="img/ospf-isis-sr-mpls-migration/show-mpls-forwarding-table.webp" alt="show mpls forwarding-table output validating SR labels and adjacency labels" loading="lazy" decoding="async" width="763" height="501" />
           <figcaption>
             <code>show mpls forwarding-table</code> validates that the label forwarding plane
             is populated with SR and adjacency labels before removing LDP.
@@ -349,6 +335,16 @@ no mpls ldp router-id Loopback600
 no mpls ip propagate-ttl forwarded
 no mpls ldp label allocate ...</code></pre>
         </div>
+
+        <p>
+          One of these lines does not disable LDP. On Cisco IOS and IOS XE,
+          <code>no mpls ip propagate-ttl forwarded</code> controls TTL propagation: the router
+          stops copying the IP TTL into the MPLS header of forwarded packets, so a customer
+          traceroute does not show the MPLS core. Packets generated by the router still copy it.
+          I keep the line because it was part of the original cleanup. The behavior is described in the
+          <a href="https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/mpls/command/mp-cr-book/mp-m1.html" target="_blank" rel="noopener noreferrer">Cisco IOS MPLS Command Reference</a>.
+          IOS XR uses a different command, <code>mpls ip-ttl-propagate disable forwarded</code>.
+        </p>
 
         <p>
           Result: a clean LFIB with only SR and adjacency labels.
@@ -401,12 +397,7 @@ no mpls ldp label allocate ...</code></pre>
         <h3>RR Main</h3>
 
         <figure class="article-image">
-          <img
-            src="img/ospf-isis-sr-mpls-migration/rr-main-p12-bgp-config.png"
-            alt="P12 RR Main BGP route reflector configuration with BFD fall-over and VPNv4 route reflector clients"
-            loading="lazy"
-            decoding="async"
-          />
+          <img src="img/ospf-isis-sr-mpls-migration/rr-main-p12-bgp-config.webp" alt="P12 RR Main BGP route reflector configuration with BFD fall-over and VPNv4 route reflector clients" loading="lazy" decoding="async" width="523" height="467" />
           <figcaption>
             RR Main: P12-RR running BGP 100 with BFD fall-over, route-reflector clients,
             and VPNv4 signaling.
@@ -414,12 +405,7 @@ no mpls ldp label allocate ...</code></pre>
         </figure>
 
         <figure class="article-image">
-          <img
-            src="img/ospf-isis-sr-mpls-migration/rr-main-p12-topology.png"
-            alt="P12 RR Main topology detail with IPv4 and IPv6 loopbacks"
-            loading="lazy"
-            decoding="async"
-          />
+          <img src="img/ospf-isis-sr-mpls-migration/rr-main-p12-topology.webp" alt="P12 RR Main topology detail with IPv4 and IPv6 loopbacks" loading="lazy" decoding="async" width="646" height="213" />
           <figcaption>
             P12-RR topology detail with loopback addressing and dual-stack IS-IS reachability.
           </figcaption>
@@ -428,12 +414,7 @@ no mpls ldp label allocate ...</code></pre>
         <h3>RR Shadow</h3>
 
         <figure class="article-image">
-          <img
-            src="img/ospf-isis-sr-mpls-migration/rr-shadow-p11-bgp-config.png"
-            alt="P11 RR Shadow BGP route reflector configuration with additional paths and diverse-path backup"
-            loading="lazy"
-            decoding="async"
-          />
+          <img src="img/ospf-isis-sr-mpls-migration/rr-shadow-p11-bgp-config.webp" alt="P11 RR Shadow BGP route reflector configuration with additional paths and diverse-path backup" loading="lazy" decoding="async" width="535" height="452" />
           <figcaption>
             RR Shadow: P11-RR using additional paths and advertise diverse-path backup
             to improve backup path visibility.
@@ -441,12 +422,7 @@ no mpls ldp label allocate ...</code></pre>
         </figure>
 
         <figure class="article-image">
-          <img
-            src="img/ospf-isis-sr-mpls-migration/rr-shadow-p11-topology.png"
-            alt="P11 RR Shadow topology detail with IPv4 and IPv6 loopbacks"
-            loading="lazy"
-            decoding="async"
-          />
+          <img src="img/ospf-isis-sr-mpls-migration/rr-shadow-p11-topology.webp" alt="P11 RR Shadow topology detail with IPv4 and IPv6 loopbacks" loading="lazy" decoding="async" width="463" height="416" />
           <figcaption>
             P11-RR topology detail with loopback addressing and backbone connectivity.
           </figcaption>
@@ -488,12 +464,7 @@ no mpls ldp label allocate ...</code></pre>
 
         <h3>Final NAT on PE-3</h3>
         <figure class="article-image">
-          <img
-            src="img/ospf-isis-sr-mpls-migration/pe3-final-nat-config.png"
-            alt="Final PE-3 NAT configuration with VRF-aware NAT, public pool, route resolution, and CGNAT ACL"
-            loading="lazy"
-            decoding="async"
-          />
+          <img src="img/ospf-isis-sr-mpls-migration/pe3-final-nat-config.webp" alt="Final PE-3 NAT configuration with VRF-aware NAT, public pool, route resolution, and CGNAT ACL" loading="lazy" decoding="async" width="685" height="600" />
           <figcaption>
             Final NAT on PE-3: VRF-aware NAT using a dedicated public pool, route resolution,
             and customer prefixes matched through the CGNAT ACL.
@@ -501,24 +472,14 @@ no mpls ldp label allocate ...</code></pre>
         </figure>
 
         <figure class="article-image">
-          <img
-            src="img/ospf-isis-sr-mpls-migration/xr-internet-static-routes.png"
-            alt="IOS XR Internet router static routes back to customer VRF subnets and BGP policy"
-            loading="lazy"
-            decoding="async"
-          />
+          <img src="img/ospf-isis-sr-mpls-migration/xr-internet-static-routes.webp" alt="IOS XR Internet router static routes back to customer VRF subnets and BGP policy" loading="lazy" decoding="async" width="639" height="677" />
           <figcaption>
             The XR Internet router then only needed static routes back to the VRF subnet.
           </figcaption>
         </figure>
 
         <figure class="article-image">
-          <img
-            src="img/ospf-isis-sr-mpls-migration/internet-pe3-topology.png"
-            alt="Topology view showing INTERNET router in AS65050 connected to PE-3 with NAT public pool"
-            loading="lazy"
-            decoding="async"
-          />
+          <img src="img/ospf-isis-sr-mpls-migration/internet-pe3-topology.webp" alt="Topology view showing INTERNET router in AS65050 connected to PE-3 with NAT public pool" loading="lazy" decoding="async" width="680" height="280" />
           <figcaption>
             Internet edge view: PE-3 translates the customer VRF toward the dedicated
             INTERNET router using the public NAT pool.
@@ -526,12 +487,7 @@ no mpls ldp label allocate ...</code></pre>
         </figure>
 
         <figure class="article-image">
-          <img
-            src="img/ospf-isis-sr-mpls-migration/customer-vrf-internet-ping.png"
-            alt="Customer VRF ping test to 8.8.8.8 and 1.1.1.1 with 100 percent success"
-            loading="lazy"
-            decoding="async"
-          />
+          <img src="img/ospf-isis-sr-mpls-migration/customer-vrf-internet-ping.webp" alt="Customer VRF ping test to 8.8.8.8 and 1.1.1.1 with 100 percent success" loading="lazy" decoding="async" width="696" height="178" />
           <figcaption>
             The result: Customer VRF now reaches the Internet flawlessly.
           </figcaption>
@@ -635,6 +591,7 @@ no mpls ldp label allocate ...</code></pre>
       </section>
 
     </article>
+    </main>
   </div>
 
   <!-- Image lightbox: opens article images in a larger preview overlay. -->
@@ -648,6 +605,6 @@ no mpls ldp label allocate ...</code></pre>
   <button class="back-to-top" type="button" aria-label="Back to top">Top</button>
 
   <!-- Article interactions: controls image preview and back-to-top behavior. -->
-  <script src="article.js"></script>
+  <script src="article.js?v=20261226a"></script>
 </body>
 </html>

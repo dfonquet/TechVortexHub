@@ -1,0 +1,32 @@
+version: 2
+updates:
+  # Actions are pinned by commit SHA. Dependabot updates the SHA and its version comment.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
+
+  # Documentation toolchain. After merging, rebuild with tools/integrate_site.py and
+  # refresh the CSP hashes with tools/check_csp.py --write.
+  - package-ecosystem: pip
+    directory: /docs/multicarrier-isp
+    schedule:
+      interval: monthly
+    groups:
+      docs:
+        patterns: ["*"]
+
+  - package-ecosystem: pip
+    directory: /My_Website/Projects/labs/ccie-sp/automation
+    schedule:
+      interval: monthly
+    groups:
+      lab-automation:
+        patterns: ["*"]
+    ignore:
+      # Each 2.x release changes the supported Python versions. Move to a new one by hand.
+      - dependency-name: ansible-core
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]

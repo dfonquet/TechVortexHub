@@ -9,11 +9,11 @@
     content="Technical note explaining Route Distinguishers, Route Targets, VPNv4 routes, MP-BGP extended communities, and MPLS L3VPN import/export behavior."
   />
   <title>RD vs RT in MPLS L3VPN - Daniel Fonque</title>
-  <link rel="canonical" href="https://danielfonque.com/Blog/route-target-rd-l3vpn.html" />
+  <link rel="canonical" href="https://danielfonque.com/Blog/route-target-rd-l3vpn" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Route Distinguisher vs Route Target in MPLS L3VPN" />
   <meta property="og:description" content="Technical note explaining Route Distinguishers, Route Targets, VPNv4 routes, MP-BGP extended communities, and MPLS L3VPN import/export behavior." />
-  <meta property="og:url" content="https://danielfonque.com/Blog/route-target-rd-l3vpn.html" />
+  <meta property="og:url" content="https://danielfonque.com/Blog/route-target-rd-l3vpn" />
   <meta property="og:image" content="https://danielfonque.com/img/DATA_8.jpg" />
   <meta property="article:author" content="Daniel Fonque Torres" />
   <meta property="article:published_time" content="2026-07-07" />
@@ -22,13 +22,14 @@
   <meta name="twitter:description" content="A CCIE/JNCIE-focused note on RD uniqueness, RT import/export policy, VPNv4 routes, and MP-BGP extended communities." />
   <meta name="twitter:image" content="https://danielfonque.com/img/DATA_8.jpg" />
   <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"BlogPosting","headline":"Route Distinguisher vs Route Target in MPLS L3VPN","datePublished":"2026-07-07","author":{"@type":"Person","name":"Daniel Fonque Torres"},"image":"https://danielfonque.com/img/DATA_8.jpg","url":"https://danielfonque.com/Blog/route-target-rd-l3vpn.html","description":"Technical note explaining Route Distinguishers, Route Targets, VPNv4 routes, MP-BGP extended communities, and MPLS L3VPN import/export behavior."}
+    {"@context":"https://schema.org","@type":"BlogPosting","headline":"Route Distinguisher vs Route Target in MPLS L3VPN","datePublished":"2026-07-07","author":{"@type":"Person","name":"Daniel Fonque Torres"},"image":"https://danielfonque.com/img/DATA_8.jpg","url":"https://danielfonque.com/Blog/route-target-rd-l3vpn","description":"Technical note explaining Route Distinguishers, Route Targets, VPNv4 routes, MP-BGP extended communities, and MPLS L3VPN import/export behavior."}
   </script>
   <link rel="stylesheet" href="styles.css?v=20260717n" />
-  <link rel="stylesheet" href="../site-editorial.css?v=20261226b" />
+  <link rel="stylesheet" href="../site-editorial.css?v=20261226c" />
 </head>
 
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <!-- Private visitor analytics via Web-Stat. -->
   <span id="wts2217668" class="web-stat-hidden" aria-hidden="true"></span>
   <script src="../web-stat.js?v=20260710b"></script>
@@ -39,7 +40,7 @@
   <div class="article-page">
 
     <!-- Main navigation: connects this technical note with the main website sections. -->
-    <nav class="top-nav">
+    <nav class="top-nav" aria-label="Main navigation">
       <a href="../">Home</a>
       <a href="../Projects/projects.html">Projects</a>
       <a href="../Projects/">Engineering Projects</a>
@@ -47,6 +48,7 @@
     </nav>
 
     <!-- Article container: keeps the RD/RT technical note grouped as one study entry. -->
+    <main id="main-content" tabindex="-1">
     <article class="article-shell">
 
       <!-- Article intro: presents the topic, certification context, and scope. -->
@@ -226,9 +228,8 @@ Both prefixes can coexist in MP-BGP VPNv4.</code></pre>
         </p>
 
         <blockquote cite="https://www.rfc-editor.org/rfc/rfc4360.html">
-          "The BGP Extended Communities attribute provides a mechanism for tagging routes
-          with information that can be used for policy decisions."
-          <footer>RFC 4360 - BGP Extended Communities Attribute</footer>
+          "This attribute provides a mechanism for labeling information carried in BGP-4."
+          <footer>RFC 4360 - BGP Extended Communities Attribute, Abstract</footer>
         </blockquote>
 
         <div class="mermaid-card">
@@ -332,10 +333,10 @@ flowchart TD
       <section class="article-card">
         <h2>6. CLI Configuration Examples</h2>
 
-        <h3>Cisco IOS / IOS-XR</h3>
+        <h3>Cisco IOS / IOS XE</h3>
         <div class="cli-block">
           <div class="cli-header">
-            <span>Cisco Route Target Formats</span>
+            <span>IOS / IOS XE Route Target Formats</span>
             <button class="copy-command" type="button" data-copy="route-target export 100:1&#10;route-target export 192.168.1.1:100&#10;route-target export 65546:100&#10;route-target export 1.10:100">
               Copy
             </button>
@@ -346,17 +347,40 @@ route-target export 65546:100
 route-target export 1.10:100</code></pre>
         </div>
 
+        <h3>Cisco IOS XR</h3>
+        <p>
+          IOS XR reverses the keywords and sets the Route Targets under the address family
+          of the VRF.
+        </p>
+        <div class="cli-block">
+          <div class="cli-header">
+            <span>IOS XR Route Target Formats</span>
+            <button class="copy-command" type="button" data-copy="vrf VRF_A&#10; address-family ipv4 unicast&#10;  export route-target&#10;   100:1&#10;   192.168.1.1:100&#10;   65546:100">
+              Copy
+            </button>
+          </div>
+          <pre><code>vrf VRF_A
+ address-family ipv4 unicast
+  export route-target
+   100:1
+   192.168.1.1:100
+   65546:100</code></pre>
+        </div>
+
         <h3>Junos OS</h3>
+        <p>
+          In plain-number format, Junos needs the letter <code>L</code> after a 4-byte AS number.
+        </p>
         <div class="cli-block">
           <div class="cli-header">
             <span>Junos Route Target Formats</span>
-            <button class="copy-command" type="button" data-copy="set routing-instances VRF_A vrf-target target:100:1&#10;set routing-instances VRF_A vrf-target target:192.168.1.1:100&#10;set routing-instances VRF_A vrf-target target:65546:100">
+            <button class="copy-command" type="button" data-copy="set routing-instances VRF_A vrf-target target:100:1&#10;set routing-instances VRF_A vrf-target target:192.168.1.1:100&#10;set routing-instances VRF_A vrf-target target:65546L:100">
               Copy
             </button>
           </div>
           <pre><code>set routing-instances VRF_A vrf-target target:100:1
 set routing-instances VRF_A vrf-target target:192.168.1.1:100
-set routing-instances VRF_A vrf-target target:65546:100</code></pre>
+set routing-instances VRF_A vrf-target target:65546L:100</code></pre>
         </div>
       </section>
 
@@ -378,7 +402,7 @@ set routing-instances VRF_A vrf-target target:65546:100</code></pre>
 
         <div class="cli-block">
           <div class="cli-header">
-            <span>VRF Static Route Redistribution</span>
+            <span>VRF Static Route Redistribution - IOS / IOS XE</span>
             <button class="copy-command" type="button" data-copy="router bgp 65000&#10; address-family ipv4 vrf SPCOR&#10;  redistribute static&#10;  redistribute connected">
               Copy
             </button>
@@ -440,21 +464,34 @@ flowchart LR
           or ICMP sourcing from the wrong interface.
         </p>
         <p>
-          The commands below are a study checklist. Exact syntax can vary between
-          Cisco IOS, IOS-XR, and Junos, but the troubleshooting logic is the same:
+          The commands below are a study checklist for Cisco IOS / IOS XE and IOS XR. Junos
+          uses different commands, but the troubleshooting logic is the same:
           verify the VPNv4 route, the VRF route table, label forwarding, and RT policy.
         </p>
 
         <div class="cli-block">
           <div class="cli-header">
-            <span>Verification Commands</span>
-            <button class="copy-command" type="button" data-copy="show bgp vpnv4 unicast all&#10;show route vrf SPCOR&#10;show mpls forwarding-table&#10;show bgp vpnv4 unicast vrf SPCOR">
+            <span>Verification Commands - IOS / IOS XE</span>
+            <button class="copy-command" type="button" data-copy="show bgp vpnv4 unicast all&#10;show ip route vrf SPCOR&#10;show mpls forwarding-table&#10;show bgp vpnv4 unicast vrf SPCOR">
               Copy
             </button>
           </div>
           <pre><code>show bgp vpnv4 unicast all
-show route vrf SPCOR
+show ip route vrf SPCOR
 show mpls forwarding-table
+show bgp vpnv4 unicast vrf SPCOR</code></pre>
+        </div>
+
+        <div class="cli-block">
+          <div class="cli-header">
+            <span>Verification Commands - IOS XR</span>
+            <button class="copy-command" type="button" data-copy="show bgp vpnv4 unicast&#10;show route vrf SPCOR&#10;show mpls forwarding&#10;show bgp vpnv4 unicast vrf SPCOR">
+              Copy
+            </button>
+          </div>
+          <pre><code>show bgp vpnv4 unicast
+show route vrf SPCOR
+show mpls forwarding
 show bgp vpnv4 unicast vrf SPCOR</code></pre>
         </div>
 
@@ -525,6 +562,7 @@ show bgp vpnv4 unicast vrf SPCOR</code></pre>
       </section>
 
     </article>
+    </main>
 
 <!-- Diagram lightbox: opens Mermaid diagrams in a larger preview overlay. -->
 <div class="diagram-lightbox" id="diagramLightbox" aria-hidden="true">
@@ -537,7 +575,7 @@ show bgp vpnv4 unicast vrf SPCOR</code></pre>
 
     <!-- Mermaid diagrams: renders Obsidian-style diagrams directly in the browser. -->
     <script type="module">
-      import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+      import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.esm.min.mjs";
 
       mermaid.initialize({
         startOnLoad: true,
@@ -641,7 +679,7 @@ show bgp vpnv4 unicast vrf SPCOR</code></pre>
 
 
 
-    <script src="article.js"></script>
+    <script src="article.js?v=20261226a"></script>
   </div>
 </body>
 </html>

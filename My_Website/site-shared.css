@@ -42,8 +42,6 @@
 .text-link:hover { color: #fff; }
 .site-footer { display: flex; justify-content: space-between; gap: 24px; padding: 28px 0 32px; border-top: 1px solid var(--color-border); font-size: .875rem; color: var(--color-muted); }
 .site-footer p span { color: var(--color-primary); }
-.skip-link { position: fixed; top: 8px; left: 12px; z-index: 10; padding: 12px 20px; background: var(--color-text); color: var(--color-bg); transform: translateY(-150%); }
-.skip-link:focus { transform: none; }
 /* Shared navigation and controls. Scene scrolling stays in the home stylesheet. */
 a:focus-visible, button:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 5px; }
 .site-header { line-height: 1.75; }

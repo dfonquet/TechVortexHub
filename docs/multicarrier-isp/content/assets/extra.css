@@ -98,7 +98,9 @@
 .md-nav[data-md-level="1"] > .md-nav__list > .md-nav__item--nested:nth-last-child(2) { --op: var(--mc-garnet); }
 .md-nav[data-md-level="1"] > .md-nav__list > .md-nav__item--nested:nth-last-child(1) { --op: var(--mc-emerald); }
 .md-nav[data-md-level="1"] > .md-nav__list > .md-nav__item--nested > .md-nav__link { border-left: 3px solid var(--op); }
-.md-typeset a:focus-visible, .md-nav__link:focus-visible { outline: 3px solid var(--md-accent-fg-color); outline-offset: 2px; }
+/* Links inside text are underlined, so they do not depend on colour alone. */
+.md-typeset :is(p, li, td, figcaption, .md-copyright) a:not(.headerlink, .md-button, .mc-zoom, .footnote-ref) { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.md-typeset__scrollwrap:focus-visible, .md-typeset a:focus-visible, .md-nav__link:focus-visible { outline: 3px solid var(--md-accent-fg-color); outline-offset: 2px; }
 
 /* Technical tables: compact, with horizontal scroll on narrow screens. */
 .md-typeset table:not([class]) { border: 1px solid var(--mc-border); border-radius: 8px; font-size: .7rem; }
