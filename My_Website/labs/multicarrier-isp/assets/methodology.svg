@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" width="1200" height="430" role="img" font-family="Arial, Helvetica, sans-serif"><title>Engineering workflow</title><desc>Six stages: architecture and requirements, implementation, control-plane validation, data-plane validation, failure and recovery testing, and technical documentation. Results feed back into the architecture.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#56687a"/></marker></defs><rect width="1200" height="430" fill="#fff"/>
+<rect x="20" y="30" width="320" height="140" rx="4" fill="#F1F5F9" stroke="#a3b1c2" stroke-width="1.6"/><rect x="20" y="30" width="52" height="140" rx="4" fill="#334155"/><text x="46" y="109" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="88" y="68" font-size="21" font-weight="700" fill="#213044">Architecture</text>
+<text x="88" y="95" font-size="21" font-weight="700" fill="#213044">&amp; Requirements</text>
+<text x="88" y="133" font-size="15.5" fill="#526077">Intended topology and behavior</text>
+<rect x="440" y="30" width="320" height="140" rx="4" fill="#F1F5F9" stroke="#a3b1c2" stroke-width="1.6"/><rect x="440" y="30" width="52" height="140" rx="4" fill="#334155"/><text x="466" y="109" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<text x="508" y="86" font-size="21" font-weight="700" fill="#213044">Implementation</text>
+<text x="508" y="122" font-size="15.5" fill="#526077">Configuration on both vendors</text>
+<rect x="860" y="30" width="320" height="140" rx="4" fill="#F1F5F9" stroke="#a3b1c2" stroke-width="1.6"/><rect x="860" y="30" width="52" height="140" rx="4" fill="#334155"/><text x="886" y="109" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="928" y="68" font-size="21" font-weight="700" fill="#213044">Control-Plane</text>
+<text x="928" y="95" font-size="21" font-weight="700" fill="#213044">Validation</text>
+<text x="928" y="133" font-size="15.5" fill="#526077">Adjacencies, LSDB, RIB</text>
+<rect x="20" y="260" width="320" height="140" rx="4" fill="#F1F5F9" stroke="#a3b1c2" stroke-width="1.6"/><rect x="20" y="260" width="52" height="140" rx="4" fill="#334155"/><text x="46" y="339" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">6</text>
+<text x="88" y="298" font-size="21" font-weight="700" fill="#213044">Technical</text>
+<text x="88" y="325" font-size="21" font-weight="700" fill="#213044">Documentation</text>
+<text x="88" y="363" font-size="15.5" fill="#526077">Results and discrepancies</text>
+<rect x="440" y="260" width="320" height="140" rx="4" fill="#F1F5F9" stroke="#a3b1c2" stroke-width="1.6"/><rect x="440" y="260" width="52" height="140" rx="4" fill="#334155"/><text x="466" y="339" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<text x="508" y="298" font-size="21" font-weight="700" fill="#213044">Failure &amp; Recovery</text>
+<text x="508" y="325" font-size="21" font-weight="700" fill="#213044">Testing</text>
+<text x="508" y="363" font-size="15.5" fill="#526077">Convergence and restoration</text>
+<rect x="860" y="260" width="320" height="140" rx="4" fill="#F1F5F9" stroke="#a3b1c2" stroke-width="1.6"/><rect x="860" y="260" width="52" height="140" rx="4" fill="#334155"/><text x="886" y="339" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<text x="928" y="298" font-size="21" font-weight="700" fill="#213044">Data-Plane</text>
+<text x="928" y="325" font-size="21" font-weight="700" fill="#213044">Validation</text>
+<text x="928" y="363" font-size="15.5" fill="#526077">Reachability and observed paths</text>
+<path d="M344 100H434" fill="none" stroke="#56687a" stroke-width="2.4" marker-end="url(#a)"/>
+<path d="M764 100H854" fill="none" stroke="#56687a" stroke-width="2.4" marker-end="url(#a)"/>
+<path d="M1020 174V254" fill="none" stroke="#56687a" stroke-width="2.4" marker-end="url(#a)"/>
+<path d="M856 330H766" fill="none" stroke="#56687a" stroke-width="2.4" marker-end="url(#a)"/>
+<path d="M436 330H346" fill="none" stroke="#56687a" stroke-width="2.4" marker-end="url(#a)"/>
+<path d="M180 256V176" fill="none" stroke="#56687a" stroke-width="2.4" stroke-dasharray="7 5" marker-end="url(#a)"/><text x="194" y="221" font-size="15.5" fill="#526077">Findings refine the design</text></svg>

@@ -1,0 +1,3 @@
+# Cloudflare Pages. Paths are case-sensitive.
+/projects /Projects/ 301
+/projects/ /Projects/ 301

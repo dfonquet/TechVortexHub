@@ -1,0 +1,2136 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Virtualization, Linux, Docker, Containerlab, router images, inventory, deployment and validation of the Multicarrier ISP lab.">
+      
+      
+        <meta name="author" content="Daniel Fonque">
+      
+      
+        <link rel="canonical" href="https://danielfonque.com/labs/multicarrier-isp/setup/">
+      
+      
+        <link rel="prev" href="../purpose/">
+      
+      
+        <link rel="next" href="../lab/design-background/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/logo.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Lab Infrastructure & Deployment - Multicarrier ISP</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap">
+    
+      <link rel="stylesheet" href="../assets/extra.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#lab-infrastructure-deployment" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Multicarrier ISP" class="md-header__button md-logo" aria-label="Multicarrier ISP" data-md-component="logo">
+      
+  <img src="../assets/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Multicarrier ISP
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Lab Infrastructure & Deployment
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://danielfonque.com" title="Daniel Fonque's website" aria-label="Daniel Fonque's website, danielfonque.com" class="md-source mc-site" target="_blank" rel="noopener">
+  <div class="md-source__icon md-icon">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2m-5.15 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56M14.34 14H9.66c-.1-.66-.16-1.32-.16-2s.06-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2M12 19.96c-.83-1.2-1.5-2.53-1.91-3.96h3.82c-.41 1.43-1.08 2.76-1.91 3.96M8 8H5.08A7.92 7.92 0 0 1 9.4 4.44C8.8 5.55 8.35 6.75 8 8m-2.92 8H8c.35 1.25.8 2.45 1.4 3.56A8 8 0 0 1 5.08 16m-.82-2C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2M12 4.03c.83 1.2 1.5 2.54 1.91 3.97h-3.82c.41-1.43 1.08-2.77 1.91-3.97M18.92 8h-2.95a15.7 15.7 0 0 0-1.38-3.56c1.84.63 3.37 1.9 4.33 3.56M12 2C6.47 2 2 6.5 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    danielfonque.com
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Multicarrier ISP" class="md-nav__button md-logo" aria-label="Multicarrier ISP" data-md-component="logo">
+      
+  <img src="../assets/logo.svg" alt="logo">
+
+    </a>
+    Multicarrier ISP
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://danielfonque.com" title="Daniel Fonque's website" aria-label="Daniel Fonque's website, danielfonque.com" class="md-source mc-site" target="_blank" rel="noopener">
+  <div class="md-source__icon md-icon">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2m-5.15 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56M14.34 14H9.66c-.1-.66-.16-1.32-.16-2s.06-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2M12 19.96c-.83-1.2-1.5-2.53-1.91-3.96h3.82c-.41 1.43-1.08 2.76-1.91 3.96M8 8H5.08A7.92 7.92 0 0 1 9.4 4.44C8.8 5.55 8.35 6.75 8 8m-2.92 8H8c.35 1.25.8 2.45 1.4 3.56A8 8 0 0 1 5.08 16m-.82-2C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2M12 4.03c.83 1.2 1.5 2.54 1.91 3.97h-3.82c.41-1.43 1.08-2.77 1.91-3.97M18.92 8h-2.95a15.7 15.7 0 0 0-1.38-3.56c1.84.63 3.37 1.9 4.33 3.56M12 2C6.47 2 2 6.5 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    danielfonque.com
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../purpose/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab Infrastructure & Deployment
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab Infrastructure & Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#physical-host-and-virtualization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Physical Host and Virtualization
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#linux-environment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Linux Environment
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Linux Environment">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#xrd-host-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        XRd host requirements
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#docker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Docker
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#containerlab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Containerlab
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#network-platforms-and-images" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Network Platforms and Images
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inventory-and-directory-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inventory and Directory Structure
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#deployment-profiles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deployment Profiles
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#deployment-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deployment Workflow
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#initial-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Initial Validation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#operational-lifecycle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Operational Lifecycle
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Network Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lab/design-background/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design Background
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lab/topology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Topology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lab/addressing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Addressing & OOB Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lab/intercarrier/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Intercarrier Connectivity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Service Provider Engineering
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Service Provider Engineering
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_1" id="__nav_5_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ISP 1 — SAPPHIRE
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ISP 1 — SAPPHIRE
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lab/sapphire/topology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lab/sapphire/architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_1_3" id="__nav_5_1_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IS-IS Multi-Topology
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_1_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_1_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    IS-IS Multi-Topology
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lab/sapphire/isis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lab/sapphire/isis/implementation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Implementation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lab/sapphire/isis/multi-topology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-Topology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lab/sapphire/isis/verification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lab/sapphire/isis/troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ISP 2 — GARNET
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ISP 2 — GARNET
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lab/garnet/topology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lab/garnet/architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ISP 3 — EMERALD
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ISP 3 — EMERALD
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lab/emerald/topology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../lab/emerald/architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project Resources
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Project Resources
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Engineering Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../conventions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Engineering Methodology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../references/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technical References
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About the Author
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#physical-host-and-virtualization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Physical Host and Virtualization
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#linux-environment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Linux Environment
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Linux Environment">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#xrd-host-requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        XRd host requirements
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#docker" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Docker
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#containerlab" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Containerlab
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#network-platforms-and-images" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Network Platforms and Images
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#inventory-and-directory-structure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Inventory and Directory Structure
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#deployment-profiles" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deployment Profiles
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#deployment-workflow" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Deployment Workflow
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#initial-validation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Initial Validation
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#operational-lifecycle" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Operational Lifecycle
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="lab-infrastructure-deployment">Lab Infrastructure &amp; Deployment<a class="headerlink" href="#lab-infrastructure-deployment" title="Permanent link">&para;</a></h1>
+<p>The complete network runs in one Linux virtual machine. Docker runs each router as a container, Containerlab connects them, and an inventory file defines what has to exist.</p>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Component</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Virtualization</td>
+<td>VMware Workstation</td>
+<td>Dedicates CPU, memory and disk to the lab</td>
+</tr>
+<tr>
+<td>Operating system</td>
+<td>Linux</td>
+<td>Kernel, network namespaces and resource limits</td>
+</tr>
+<tr>
+<td>Container runtime</td>
+<td>Docker</td>
+<td>Images and container lifecycle</td>
+</tr>
+<tr>
+<td>Orchestration</td>
+<td>Containerlab</td>
+<td>Topology, virtual links and management network</td>
+</tr>
+<tr>
+<td>Network</td>
+<td>cRPD, XRd, IOL</td>
+<td>Routing control plane and CE routers</td>
+</tr>
+<tr>
+<td>Source of truth</td>
+<td>Inventory</td>
+<td>Nodes, links, addressing and profiles</td>
+</tr>
+</tbody>
+</table>
+<h2 id="physical-host-and-virtualization">Physical Host and Virtualization<a class="headerlink" href="#physical-host-and-virtualization" title="Permanent link">&para;</a></h2>
+<p>VMware Workstation hosts one virtual machine that contains all 36 nodes and their 50 links. Traffic between routers never leaves the VM, so the physical network cannot affect a test. Keeping everything in one VM also makes it simple to stop the whole environment or take a copy of it.</p>
+<p>Memory is the resource to plan first, followed by the CPU load when many routers start at the same time. In a pilot of the previous lab release, on December 23, 2026, Docker reported about 86.8 GiB of memory available to containers and this consumption:</p>
+<table>
+<thead>
+<tr>
+<th>Container</th>
+<th style="text-align: right;">Memory in use</th>
+<th style="text-align: right;">Memory limit</th>
+<th style="text-align: right;">CPU</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ISP1-P1, XRd</td>
+<td style="text-align: right;">1,754 MiB</td>
+<td style="text-align: right;">2 GiB</td>
+<td style="text-align: right;">16.23%</td>
+</tr>
+<tr>
+<td>ISP1-PE1, cRPD</td>
+<td style="text-align: right;">878 MiB</td>
+<td style="text-align: right;">None</td>
+<td style="text-align: right;">0.62%</td>
+</tr>
+</tbody>
+</table>
+<p>This is a single sample of two idle routers without routing protocols. It shows the difference between the platforms, not the load of the full topology.</p>
+<h2 id="linux-environment">Linux Environment<a class="headerlink" href="#linux-environment" title="Permanent link">&para;</a></h2>
+<p>The routers share the kernel of the VM. A kernel parameter or a missing module affects every node, so the host is part of the lab configuration.</p>
+<h3 id="xrd-host-requirements">XRd host requirements<a class="headerlink" href="#xrd-host-requirements" title="Permanent link">&para;</a></h3>
+<p>XRd is the most demanding platform. Cisco's <a href="https://www.cisco.com/c/en/us/products/collateral/routers/ios-xrd/ios-xrd-ds.html">XRd data sheet</a> lists these requirements for XRd Control Plane, and <a href="https://xrdocs.io/virtual-routing/">XRdocs</a> has tutorials for preparing a host:</p>
+<ul>
+<li>Linux kernel 5.10 or newer, with the <code>dummy</code> and <code>nf_tables</code> modules.</li>
+<li>4000 inotify user instances and 4000 watches for each XRd instance.</li>
+</ul>
+<p>The <a href="https://containerlab.dev/manual/kinds/xrd/">Containerlab guide for XRd</a> suggests 64000 for both inotify parameters. With 11 XRd nodes, Cisco's figure gives 44000, so 64000 leaves some margin.</p>
+<p>These are vendor and project recommendations. This is how to read the values the host is using:</p>
+<div class="highlight"><span class="filename">Linux host</span><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>uname<span class="w"> </span>-r
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>cat<span class="w"> </span>/etc/os-release
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>sysctl<span class="w"> </span>fs.inotify.max_user_instances<span class="w"> </span>fs.inotify.max_user_watches
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>lsmod<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s1">'dummy|nf_tables'</span>
+</code></pre></div>
+<p>And this is how to set them so that they survive a restart:</p>
+<div class="highlight"><span class="filename">Linux host</span><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nb">printf</span><span class="w"> </span><span class="s1">'fs.inotify.max_user_instances=64000\nfs.inotify.max_user_watches=64000\n'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>tee<span class="w"> </span>/etc/sysctl.d/90-xrd.conf
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>sudo<span class="w"> </span>sysctl<span class="w"> </span>--system
+</code></pre></div>
+<p>A file in <code>/etc/sysctl.d/</code> keeps the lab settings separate from those of the distribution. MPLS forwarding with cRPD also depends on kernel modules, which I will cover with the LDP work.</p>
+<h2 id="docker">Docker<a class="headerlink" href="#docker" title="Permanent link">&para;</a></h2>
+<p>Docker is the container runtime. It stores the images, starts each node in its own network namespace and applies the CPU and memory limits. It does not know about the topology; that is Containerlab's job.</p>
+<p>The installation depends on the distribution, so the reference is the <a href="https://docs.docker.com/engine/install/">Docker Engine guide</a> for the one in use. To check the result:</p>
+<div class="highlight"><span class="filename">Linux host</span><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>docker<span class="w"> </span>version
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>docker<span class="w"> </span>info
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>docker<span class="w"> </span>images
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>docker<span class="w"> </span>ps
+</code></pre></div>
+<p><code>docker version</code> has to show both client and server. <code>docker info</code> shows the kernel, the cgroup version and the total memory, which are the values that matter for XRd.</p>
+<h2 id="containerlab">Containerlab<a class="headerlink" href="#containerlab" title="Permanent link">&para;</a></h2>
+<p>Containerlab reads a topology file and turns it into a network. For each node it starts a container from the right image, with its startup configuration and management address. For each link it creates a pair of virtual Ethernet interfaces, one in each container. A separate Docker network connects the management interfaces.</p>
+<p>It is installed as a package or with a script, as described in the <a href="https://containerlab.dev/install/">installation guide</a>. To check it and list the running labs:</p>
+<div class="highlight"><span class="filename">Linux host</span><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>containerlab<span class="w"> </span>version
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>sudo<span class="w"> </span>containerlab<span class="w"> </span>inspect<span class="w"> </span>--all
+</code></pre></div>
+<h2 id="network-platforms-and-images">Network Platforms and Images<a class="headerlink" href="#network-platforms-and-images" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>Version</th>
+<th style="text-align: right;">Nodes</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Juniper cRPD</td>
+<td>26.2R1.7</td>
+<td style="text-align: right;">16</td>
+<td>P, PE, RR and ASBR routers, plus one management node</td>
+</tr>
+<tr>
+<td>Cisco XRd Control Plane</td>
+<td>24.2.11</td>
+<td style="text-align: right;">11</td>
+<td>P, PE, RR and ASBR routers</td>
+</tr>
+<tr>
+<td>Cisco IOL</td>
+<td>17.12.01</td>
+<td style="text-align: right;">8</td>
+<td>CE routers</td>
+</tr>
+<tr>
+<td>Linux automation node</td>
+<td>Custom</td>
+<td style="text-align: right;">1</td>
+<td>Management and automation</td>
+</tr>
+</tbody>
+</table>
+<p>Each platform has a characteristic that affects how I work with it:</p>
+<ul>
+<li><strong>cRPD</strong> is the Junos routing stack on top of the Linux network. Interfaces are Linux interfaces, named <code>eth1</code> and not <code>ge-0/0/0</code>, and forwarding is done by the kernel.</li>
+<li><strong>XRd Control Plane</strong> is IOS XR in a container, with the same CLI and configuration model as a hardware router. It is designed for control-plane functions, and it needs the host settings described above.</li>
+<li><strong>IOL</strong> is IOS running as a Linux process. It is light, which suits the CE role.</li>
+</ul>
+<p>None of them reproduces the forwarding ASIC, buffers, QoS scheduling or scale of a hardware platform.</p>
+<p>The Cisco and Juniper images are licensed software and are not distributed here. They have to come from each vendor under a valid entitlement.</p>
+<h2 id="inventory-and-directory-structure">Inventory and Directory Structure<a class="headerlink" href="#inventory-and-directory-structure" title="Permanent link">&para;</a></h2>
+<p>The lab is driven by one JSON inventory. Nothing else defines a node, a link or an address.</p>
+<table>
+<thead>
+<tr>
+<th>Section</th>
+<th>Contents</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>operators</code></td>
+<td>ASN and architecture of each operator</td>
+<td>Documentation and diagrams</td>
+</tr>
+<tr>
+<td><code>nodes</code></td>
+<td>Role, platform, image, ASN, management address, loopbacks and ports</td>
+<td>Node definitions and startup configuration</td>
+</tr>
+<tr>
+<td><code>nodes.*.ports</code></td>
+<td>Interface, Containerlab alias, peer, link, role, IPv4 and IPv6</td>
+<td>Interfaces and addressing</td>
+</tr>
+<tr>
+<td><code>links</code></td>
+<td>Link ID, both ends, role and domain</td>
+<td>Virtual links and the topology diagrams</td>
+</tr>
+<tr>
+<td><code>profiles</code></td>
+<td>List of nodes in each deployment</td>
+<td>Topology files for each profile</td>
+</tr>
+<tr>
+<td><code>images</code></td>
+<td>Image and tag for each platform</td>
+<td>Version control</td>
+</tr>
+</tbody>
+</table>
+<p>Every link has a permanent ID, from <code>L001</code> to <code>L050</code>. The same ID appears in the inventory, in the <a href="../lab/topology/">topology</a> and in the link tables of each operator, so an interface can be followed from the design to a capture. All the topology diagrams on this site are generated from the inventory.</p>
+<p>The previous release, with 22 nodes, kept this structure:</p>
+<div class="highlight"><span class="filename">Lab project, 22-node release</span><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>inventory.json            nodes, links, addressing and profiles
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>build.py                  generates topologies and startup configurations
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>check.py, audit.py        check the generated files
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>labctl                    wrapper for daily operations
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>validate.py               checks the running lab
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>pilot.clab.yml            one Containerlab topology per profile
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>core.clab.yml
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>multicarrier.clab.yml
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>pilot/  core/  multicarrier/    startup configuration of each node
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>results/                  validation output
+</code></pre></div>
+<h2 id="deployment-profiles">Deployment Profiles<a class="headerlink" href="#deployment-profiles" title="Permanent link">&para;</a></h2>
+<p>Most work does not need all 36 nodes. A protocol test inside SAPPHIRE has no use for GARNET or EMERALD, which would only take memory and add noise. The inventory defines seven profiles, and each one includes the two management nodes.</p>
+<table>
+<thead>
+<tr>
+<th>Profile</th>
+<th style="text-align: right;">Nodes</th>
+<th>Scope</th>
+<th>Typical use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pilot</code></td>
+<td style="text-align: right;">5</td>
+<td>One P, one PE and one CE from SAPPHIRE</td>
+<td>Check images, startup configuration and host settings</td>
+</tr>
+<tr>
+<td><code>isp1</code></td>
+<td style="text-align: right;">17</td>
+<td>SAPPHIRE</td>
+<td>Unified MPLS</td>
+</tr>
+<tr>
+<td><code>isp2</code></td>
+<td style="text-align: right;">12</td>
+<td>GARNET</td>
+<td>Traditional MPLS</td>
+</tr>
+<tr>
+<td><code>isp3</code></td>
+<td style="text-align: right;">11</td>
+<td>EMERALD</td>
+<td>Segment Routing</td>
+</tr>
+<tr>
+<td><code>isp1-isp3</code></td>
+<td style="text-align: right;">26</td>
+<td>SAPPHIRE and EMERALD</td>
+<td>Intercarrier work over L049 and L050</td>
+</tr>
+<tr>
+<td><code>isp1-isp2</code></td>
+<td style="text-align: right;">27</td>
+<td>SAPPHIRE and GARNET</td>
+<td>Intercarrier work over L047 and L048</td>
+</tr>
+<tr>
+<td><code>multicarrier</code></td>
+<td style="text-align: right;">36</td>
+<td>Complete topology</td>
+<td>Transit through SAPPHIRE and end-to-end services</td>
+</tr>
+</tbody>
+</table>
+<p>A smaller profile keeps the names, interfaces and addresses of the full topology, so a configuration tested in <code>isp1</code> is valid in <code>multicarrier</code>.</p>
+<h2 id="deployment-workflow">Deployment Workflow<a class="headerlink" href="#deployment-workflow" title="Permanent link">&para;</a></h2>
+<p>I do not write topology files by hand. The process I built for the 22-node release generates them from the inventory and deploys in stages:</p>
+<ol>
+<li><strong>Generate.</strong> <code>build.py</code> creates one Containerlab topology per profile and a startup configuration per node, with names, addresses and SSH access.</li>
+<li><strong>Check.</strong> The generated files are compared with the inventory: counts, interfaces, address pairs and templates.</li>
+<li><strong>Seal.</strong> A SHA-256 manifest records every generated file. The launcher refuses to deploy if a file changed or if an image is not the expected one.</li>
+<li><strong>Deploy in stages.</strong> <code>pilot</code> first, then a larger profile, then the complete topology. Each stage has to pass validation before the next one starts.</li>
+<li><strong>Validate.</strong> The checks in the next section run once every node accepts SSH connections.</li>
+</ol>
+<p><code>labctl</code> groups the daily operations:</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>labctl deploy &lt;profile&gt;</code></td>
+<td>Deploys a profile through the launcher</td>
+</tr>
+<tr>
+<td><code>labctl validate &lt;profile&gt;</code></td>
+<td>Runs the validation checks on every node</td>
+</tr>
+<tr>
+<td><code>labctl stats &lt;profile&gt;</code></td>
+<td>Records container state, CPU and memory</td>
+</tr>
+<tr>
+<td><code>labctl backup &lt;profile&gt;</code></td>
+<td>Saves the running configuration of every node</td>
+</tr>
+<tr>
+<td><code>labctl ssh-test &lt;profile&gt;</code></td>
+<td>Tests SSH access from the management node</td>
+</tr>
+<tr>
+<td><code>labctl pause &lt;profile&gt; &lt;operator&gt;</code></td>
+<td>Freezes the containers of one operator. <code>unpause</code> resumes them</td>
+</tr>
+</tbody>
+</table>
+<p>I will update this section with the launcher of the current 36-node release.</p>
+<h2 id="initial-validation">Initial Validation<a class="headerlink" href="#initial-validation" title="Permanent link">&para;</a></h2>
+<p>Infrastructure comes before protocols. If a link is connected to the wrong interface, the time to find out is before IS-IS is running on it.</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>How</th>
+<th>What it proves</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Container count and state</td>
+<td><code>docker ps</code>, <code>containerlab inspect</code></td>
+<td>Every node in the profile is running</td>
+</tr>
+<tr>
+<td>SSH port and banner</td>
+<td>TCP connection to port 22</td>
+<td>The SSH service is listening, not that a login works</td>
+</tr>
+<tr>
+<td>Authenticated SSH</td>
+<td>Login over IPv4 and IPv6</td>
+<td>Credentials, management addressing and the vendor CLI</td>
+</tr>
+<tr>
+<td>Software version</td>
+<td><code>show version</code></td>
+<td>The node runs the expected image</td>
+</tr>
+<tr>
+<td>Identity</td>
+<td>Hostname in the configuration</td>
+<td>The right configuration is on the right node</td>
+</tr>
+<tr>
+<td>Interfaces and addresses</td>
+<td>Interface status compared with the inventory</td>
+<td>The configuration matches the design</td>
+</tr>
+<tr>
+<td>Links</td>
+<td>Ping to the neighbor on each /31 and /127</td>
+<td>Each link reaches the right neighbor</td>
+</tr>
+<tr>
+<td>Resources</td>
+<td><code>docker stats --no-stream</code></td>
+<td>CPU and memory are inside their limits</td>
+</tr>
+<tr>
+<td>Restarts and OOM</td>
+<td><code>docker inspect</code></td>
+<td>No node was restarted or killed by the kernel</td>
+</tr>
+</tbody>
+</table>
+<p>The last check needs a specific query, because a container that ran out of memory can look healthy after a restart:</p>
+<div class="highlight"><span class="filename">Linux host</span><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>docker<span class="w"> </span>inspect<span class="w"> </span>-f<span class="w"> </span><span class="s1">'{{.Name}} restarts={{.RestartCount}} oom={{.State.OOMKilled}} status={{.State.Status}}'</span><span class="w"> </span><span class="k">$(</span>docker<span class="w"> </span>ps<span class="w"> </span>-aq<span class="k">)</span>
+</code></pre></div>
+<p>The nodes also have to agree on the MTU of each link. In the pilot of December 23, the two ends of link L001 did not match: 9500 on the cRPD side and 9000 on the XRd side. Small packets do not reveal it.</p>
+<p>So far, the IS-IS work confirms authenticated CLI access to nine SAPPHIRE routers. The checks across the whole 36-node release, covering versions, links, resources and restarts, still have to be completed and documented.</p>
+<h2 id="operational-lifecycle">Operational Lifecycle<a class="headerlink" href="#operational-lifecycle" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Practice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Deploy</td>
+<td>Remove the previous profile first. Profiles share the management network and cannot run together</td>
+</tr>
+<tr>
+<td>Inspect</td>
+<td><code>containerlab inspect</code> for nodes and addresses, <code>labctl stats</code> for consumption</td>
+</tr>
+<tr>
+<td>Health check</td>
+<td>Run <code>labctl validate</code> after each deployment and before a new test</td>
+</tr>
+<tr>
+<td>Save</td>
+<td><code>commit</code> on IOS XR and Junos, <code>write memory</code> on IOL. Then <code>labctl backup</code> for a copy outside the containers</td>
+</tr>
+<tr>
+<td>Pause</td>
+<td><code>labctl pause</code> stops the CPU load of an operator, but its memory stays allocated</td>
+</tr>
+<tr>
+<td>Shut down</td>
+<td><code>containerlab destroy</code> with the topology file. Without <code>--cleanup</code>, the lab directory is kept</td>
+</tr>
+<tr>
+<td>Recover</td>
+<td>Redeploy the profile and restore from the last backup</td>
+</tr>
+</tbody>
+</table>
+<p>Two details matter for recovery. In the 22-node release, Containerlab applied the cRPD interface addresses with Linux commands when it created the container, so restarting that container directly with Docker does not restore them. And the backups are CLI transcripts that can contain sensitive data: they are private and need a review before being restored.</p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../purpose/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Project Overview">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Project Overview
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../lab/design-background/" class="md-footer__link md-footer__link--next" aria-label="Next: Design Background">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Design Background
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      &copy; 2026 Daniel Fonque <span class="mc-brand">/ Daftiel</span> &middot; <a href="https://danielfonque.com" target="_blank" rel="noopener">danielfonque.com</a> &middot; <a href="https://danielfonque.com/projects/" target="_blank" rel="noopener">Engineering Projects</a>
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "navigation.tracking", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate", "content.tabs.link"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../assets/zoom.js"></script>
+      
+    
+  </body>
+</html>

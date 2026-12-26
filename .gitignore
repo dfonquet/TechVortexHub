@@ -3,3 +3,7 @@ bin/
 obj/
 *.user
 *.suo
+
+# Multicarrier ISP documentation
+.venv-docs/
+/build/

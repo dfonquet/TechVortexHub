@@ -61,6 +61,15 @@ repository: the homepage linked by README, both Projects pages, Blog and
 Archive, and all nine articles linked by the current navigation/archive.
 This includes the existing engineering articles shared through the portfolio;
 no enumeration of unrelated LinkedIn posts or private content is needed.
+`My_Website/_redirects` holds the Cloudflare Pages rules. The portfolio lives in the
+existing `Projects/` directory, and paths are case-sensitive on Cloudflare, so
+`/projects/` redirects to `/Projects/`. `Projects/projects.html` is a separate page with the earlier labs and
+projects. Links inside the site use the real directory name.
+
+The Multicarrier ISP documentation in `My_Website/labs/multicarrier-isp/` is compiled
+output. Do not edit it: change `docs/multicarrier-isp/content/` and run
+`docs/multicarrier-isp/tools/integrate_site.py`, which replaces only that directory.
+
 No redirects are added for raw images, downloadable lab files or other assets.
 
 These files cover requests reaching the site. Forwarding from the former

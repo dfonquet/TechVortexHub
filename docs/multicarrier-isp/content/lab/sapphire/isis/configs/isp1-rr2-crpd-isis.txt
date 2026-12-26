@@ -1,0 +1,11 @@
+set protocols isis-instance RR interface eth1 level 2 metric 200
+set protocols isis-instance RR interface eth1 level 2 ipv6-unicast-metric 400
+set protocols isis-instance RR interface eth1 hello-padding disable
+set protocols isis-instance RR interface eth1 point-to-point
+set protocols isis-instance RR interface lo level 2 metric 200
+set protocols isis-instance RR interface lo level 2 ipv6-unicast-metric 400
+set protocols isis-instance RR interface lo passive
+set protocols isis-instance RR level 1 disable
+set protocols isis-instance RR level 2 wide-metrics-only
+set protocols isis-instance RR topologies ipv6-unicast
+set protocols isis-instance RR net 49.0001.0001.0000.0100.0092.00

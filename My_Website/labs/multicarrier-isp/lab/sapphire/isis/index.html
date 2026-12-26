@@ -1,0 +1,2158 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Design of the dual-stack, multi-instance IS-IS underlay in SAPPHIRE, AS65001.">
+      
+      
+        <meta name="author" content="Daniel Fonque">
+      
+      
+        <link rel="canonical" href="https://danielfonque.com/labs/multicarrier-isp/lab/sapphire/isis/">
+      
+      
+        <link rel="prev" href="../architecture/">
+      
+      
+        <link rel="next" href="implementation/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../assets/logo.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>IS-IS Multi-Topology - Multicarrier ISP</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap">
+    
+      <link rel="stylesheet" href="../../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#is-is-multi-topology" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../.." title="Multicarrier ISP" class="md-header__button md-logo" aria-label="Multicarrier ISP" data-md-component="logo">
+      
+  <img src="../../../assets/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Multicarrier ISP
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              IS-IS Multi-Topology
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://danielfonque.com" title="Daniel Fonque's website" aria-label="Daniel Fonque's website, danielfonque.com" class="md-source mc-site" target="_blank" rel="noopener">
+  <div class="md-source__icon md-icon">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2m-5.15 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56M14.34 14H9.66c-.1-.66-.16-1.32-.16-2s.06-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2M12 19.96c-.83-1.2-1.5-2.53-1.91-3.96h3.82c-.41 1.43-1.08 2.76-1.91 3.96M8 8H5.08A7.92 7.92 0 0 1 9.4 4.44C8.8 5.55 8.35 6.75 8 8m-2.92 8H8c.35 1.25.8 2.45 1.4 3.56A8 8 0 0 1 5.08 16m-.82-2C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2M12 4.03c.83 1.2 1.5 2.54 1.91 3.97h-3.82c.41-1.43 1.08-2.77 1.91-3.97M18.92 8h-2.95a15.7 15.7 0 0 0-1.38-3.56c1.84.63 3.37 1.9 4.33 3.56M12 2C6.47 2 2 6.5 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    danielfonque.com
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Multicarrier ISP" class="md-nav__button md-logo" aria-label="Multicarrier ISP" data-md-component="logo">
+      
+  <img src="../../../assets/logo.svg" alt="logo">
+
+    </a>
+    Multicarrier ISP
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://danielfonque.com" title="Daniel Fonque's website" aria-label="Daniel Fonque's website, danielfonque.com" class="md-source mc-site" target="_blank" rel="noopener">
+  <div class="md-source__icon md-icon">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2m-5.15 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56M14.34 14H9.66c-.1-.66-.16-1.32-.16-2s.06-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2M12 19.96c-.83-1.2-1.5-2.53-1.91-3.96h3.82c-.41 1.43-1.08 2.76-1.91 3.96M8 8H5.08A7.92 7.92 0 0 1 9.4 4.44C8.8 5.55 8.35 6.75 8 8m-2.92 8H8c.35 1.25.8 2.45 1.4 3.56A8 8 0 0 1 5.08 16m-.82-2C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2M12 4.03c.83 1.2 1.5 2.54 1.91 3.97h-3.82c.41-1.43 1.08-2.77 1.91-3.97M18.92 8h-2.95a15.7 15.7 0 0 0-1.38-3.56c1.84.63 3.37 1.9 4.33 3.56M12 2C6.47 2 2 6.5 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    danielfonque.com
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../purpose/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab Infrastructure & Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Network Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../design-background/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design Background
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../topology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Topology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../addressing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Addressing & OOB Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../intercarrier/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Intercarrier Connectivity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Service Provider Engineering
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Service Provider Engineering
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5_1" id="__nav_5_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ISP 1 — SAPPHIRE
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ISP 1 — SAPPHIRE
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../topology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5_1_3" id="__nav_5_1_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IS-IS Multi-Topology
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_1_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5_1_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    IS-IS Multi-Topology
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-i-wanted-from-the-igp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What I wanted from the IGP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#domains" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Domains
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Domains">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#backbone" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BACKBONE
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#edge-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        EDGE-1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#edge-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        EDGE-2
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-separate-instances" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why separate instances
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Why separate instances">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#terms-that-are-easy-to-mix-up" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Terms that are easy to mix up
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#net-addressing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NET addressing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Metrics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-unified-mpls-comes-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where Unified MPLS comes in
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#results-and-pending-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Results and Pending Work
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="implementation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Implementation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="multi-topology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-Topology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="verification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ISP 2 — GARNET
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ISP 2 — GARNET
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../garnet/topology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../garnet/architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ISP 3 — EMERALD
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ISP 3 — EMERALD
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../emerald/topology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../emerald/architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project Resources
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Project Resources
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Engineering Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../conventions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Engineering Methodology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../references/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technical References
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About the Author
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#what-i-wanted-from-the-igp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What I wanted from the IGP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#domains" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Domains
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Domains">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#backbone" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BACKBONE
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#edge-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        EDGE-1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#edge-2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        EDGE-2
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#why-separate-instances" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why separate instances
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Why separate instances">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#terms-that-are-easy-to-mix-up" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Terms that are easy to mix up
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#net-addressing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NET addressing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#metrics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Metrics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-unified-mpls-comes-in" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Where Unified MPLS comes in
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#results-and-pending-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Results and Pending Work
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        References
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 class="mc-heading--sapphire" id="is-is-multi-topology">IS-IS Multi-Topology<a class="headerlink" href="#is-is-multi-topology" title="Permanent link">&para;</a></h1>
+<p class="mc-subtitle">Design, Implementation and Validation</p>
+
+<p>This chapter covers the first protocol I brought up in SAPPHIRE: a dual-stack IS-IS underlay on Cisco IOS XR and Juniper cRPD. I did the work on December 25, 2026. The router clocks run in UTC, so the captures show December 26.</p>
+<p>The initial control plane is operational. LDP, BGP Labeled Unicast and services are not deployed yet, and this IGP does not provide reachability from one edge of SAPPHIRE to the other. That is part of the design.</p>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>What it covers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>This page</td>
+<td>Goals, domains, instances, NETs and metrics</td>
+</tr>
+<tr>
+<td><a href="implementation/">Implementation</a></td>
+<td>Configuration groups, instances and route reflectors on both vendors</td>
+</tr>
+<tr>
+<td><a href="multi-topology/">Multi-Topology</a></td>
+<td>How MT IS-IS works, read from the captured LSPs</td>
+</tr>
+<tr>
+<td><a href="verification/">Verification</a></td>
+<td>Adjacencies, databases, routes and forwarding, domain by domain</td>
+</tr>
+<tr>
+<td><a href="troubleshooting/">Troubleshooting</a></td>
+<td>Six problems I ran into and how I fixed them</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-i-wanted-from-the-igp">What I wanted from the IGP<a class="headerlink" href="#what-i-wanted-from-the-igp" title="Permanent link">&para;</a></h2>
+<p>The IGP in a Unified MPLS network has a small job: carry loopbacks and transport links, and only inside its own domain. Customer routes never enter it. I set these goals:</p>
+<ul>
+<li>Every router reaches the loopbacks of its own domain over IPv4 and IPv6.</li>
+<li>IPv4 and IPv6 have independent topologies, so a missing or broken IPv6 link does not black-hole IPv6 traffic that follows IPv4 paths.</li>
+<li>A change at the edge does not trigger flooding or SPF in the core.</li>
+<li>Both vendors follow the same model, even when the syntax and defaults differ.</li>
+</ul>
+<h2 id="domains">Domains<a class="headerlink" href="#domains" title="Permanent link">&para;</a></h2>
+<p>SAPPHIRE has 11 IGP routers and 16 physical IGP links. I split them into three domains, each running as separate IS-IS instances. The CE routers and the NNIs stay out of the IGP.</p>
+<figure class="mc-diagram" id="figure-01">
+<figcaption><small>Figure 01</small>IS-IS domains in SAPPHIRE</figcaption>
+<div class="mc-canvas" tabindex="0">
+<p><a class="mc-zoom" href="../../../atlas/isis-domains.svg"><img alt="EDGE-1 on the left joins PE1, PE2, P1 and P3. BACKBONE in the center joins the five P routers and both route reflectors. EDGE-2 on the right is two separate segments, P2 to ASBR1 and P4 to ASBR2." src="../../../atlas/isis-domains.svg" /></a></p>
+</div>
+</figure>
+<table>
+<thead>
+<tr>
+<th>Router</th>
+<th>Platform</th>
+<th>IS-IS instance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ISP1-PE1</td>
+<td>Juniper cRPD</td>
+<td>EDGE-1</td>
+</tr>
+<tr>
+<td>ISP1-PE2</td>
+<td>Cisco IOS XR</td>
+<td>EDGE-1</td>
+</tr>
+<tr>
+<td>ISP1-P1</td>
+<td>Cisco IOS XR</td>
+<td>EDGE-1, BACKBONE</td>
+</tr>
+<tr>
+<td>ISP1-P2</td>
+<td>Juniper cRPD</td>
+<td>BACKBONE, EDGE-2</td>
+</tr>
+<tr>
+<td>ISP1-P3</td>
+<td>Juniper cRPD</td>
+<td>EDGE-1, BACKBONE</td>
+</tr>
+<tr>
+<td>ISP1-P4</td>
+<td>Cisco IOS XR</td>
+<td>BACKBONE, EDGE-2</td>
+</tr>
+<tr>
+<td>ISP1-P5</td>
+<td>Juniper cRPD</td>
+<td>BACKBONE</td>
+</tr>
+<tr>
+<td>ISP1-ASBR1</td>
+<td>Cisco IOS XR</td>
+<td>EDGE-2</td>
+</tr>
+<tr>
+<td>ISP1-ASBR2</td>
+<td>Juniper cRPD</td>
+<td>EDGE-2</td>
+</tr>
+<tr>
+<td>ISP1-RR1</td>
+<td>Cisco IOS XR</td>
+<td>RR</td>
+</tr>
+<tr>
+<td>ISP1-RR2</td>
+<td>Juniper cRPD</td>
+<td>RR</td>
+</tr>
+</tbody>
+</table>
+<h3 id="backbone">BACKBONE<a class="headerlink" href="#backbone" title="Permanent link">&para;</a></h3>
+<p>BACKBONE has the eight core links and the two route reflector links. ISP1-P5 connects to the other four P routers. Each route reflector hangs off a single P router and is not a transit node.</p>
+<figure class="mc-diagram" id="figure-02">
+<figcaption><small>Figure 02</small>BACKBONE links, interfaces and subnets</figcaption>
+<div class="mc-canvas" tabindex="0">
+<p><a class="mc-zoom" href="../../../atlas/isis-backbone.svg"><img alt="P1, P2, P4 and P3 form a square with P5 in the center. RR1 attaches to P1 and RR2 attaches to P2." src="../../../atlas/isis-backbone.svg" /></a></p>
+</div>
+</figure>
+<h3 id="edge-1">EDGE-1<a class="headerlink" href="#edge-1" title="Permanent link">&para;</a></h3>
+<p>EDGE-1 is a ring of four links. Each PE connects to ISP1-P1 and ISP1-P3. The direct link between those two P routers, L007, belongs to BACKBONE, so EDGE-1 cannot use it.</p>
+<figure class="mc-diagram" id="figure-03">
+<figcaption><small>Figure 03</small>EDGE-1 links, interfaces and subnets</figcaption>
+<div class="mc-canvas" tabindex="0">
+<p><a class="mc-zoom" href="../../../atlas/isis-edge1.svg"><img alt="PE1 and PE2 each connect to P1 and P3." src="../../../atlas/isis-edge1.svg" /></a></p>
+</div>
+</figure>
+<h3 id="edge-2">EDGE-2<a class="headerlink" href="#edge-2" title="Permanent link">&para;</a></h3>
+<p>EDGE-2 is one name for two separate flooding segments. ISP1-ASBR1 only connects to ISP1-P2, and ISP1-ASBR2 only connects to ISP1-P4. There is no EDGE-2 link between the two pairs, so each segment has its own database, with one LSP from each of its two routers.</p>
+<figure class="mc-diagram" id="figure-04">
+<figcaption><small>Figure 04</small>EDGE-2 links, interfaces and subnets</figcaption>
+<div class="mc-canvas" tabindex="0">
+<p><a class="mc-zoom" href="../../../atlas/isis-edge2.svg"><img alt="Two segments with no link between them: P2 to ASBR1 and P4 to ASBR2." src="../../../atlas/isis-edge2.svg" /></a></p>
+</div>
+</figure>
+<h2 id="why-separate-instances">Why separate instances<a class="headerlink" href="#why-separate-instances" title="Permanent link">&para;</a></h2>
+<p>I could have used one IS-IS level for the whole operator, or Level 1 at the edge and Level 2 in the core. I chose Level 2-only instances for three reasons:</p>
+<ul>
+<li><strong>Isolation.</strong> Each instance has its own LSDB, flooding and SPF. A flap between ISP1-PE1 and ISP1-P1 never reaches ISP1-P5.</li>
+<li><strong>No implicit leaking.</strong> With L1/L2 routers, Level 1 prefixes go up to Level 2 by default and the attached bit draws a default route back. With separate instances, nothing crosses the boundary unless I configure it.</li>
+<li><strong>One adjacency type.</strong> Everything is Level 2. There are no L1/L2 combinations to troubleshoot.</li>
+</ul>
+<p>The cost is that nothing crosses the boundary. ISP1-PE1 has no IS-IS route to ISP1-P5 or to an ASBR.</p>
+<p>ISP1-P1, ISP1-P2, ISP1-P3 and ISP1-P4 are the boundaries. Each one runs two instances and takes part in two independent databases. An interface belongs to only one instance, and the loopback is passive in both. That way the same router is reachable at the same address from either side.</p>
+<h3 id="terms-that-are-easy-to-mix-up">Terms that are easy to mix up<a class="headerlink" href="#terms-that-are-easy-to-mix-up" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Instance name</td>
+<td>A local label for an IS-IS process, such as <code>EDGE-1</code>. It is not sent to the neighbor and does not have to match</td>
+</tr>
+<tr>
+<td>Flooding domain</td>
+<td>The routers that exchange LSPs with each other. The links define it, not the name</td>
+</tr>
+<tr>
+<td>LSDB</td>
+<td>The LSPs of one instance. ISP1-P1 has two, and they do not share content</td>
+</tr>
+<tr>
+<td>Area address</td>
+<td>The first part of the NET. Level 1 adjacencies need a common area. Level 2 adjacencies do not</td>
+</tr>
+<tr>
+<td>System ID</td>
+<td>The six bytes that identify the router. It must be unique in a flooding domain</td>
+</tr>
+<tr>
+<td>Routing instance</td>
+<td>A Junos routing table context, similar to a VRF. All these IS-IS instances run in <code>master</code></td>
+</tr>
+<tr>
+<td>MT ID</td>
+<td>A topology inside one IS-IS instance: 0 for IPv4 and 2 for IPv6</td>
+</tr>
+</tbody>
+</table>
+<p>The route reflectors prove the first point. ISP1-RR1 and ISP1-RR2 call their process <code>RR</code>, their neighbors call theirs <code>BACKBONE</code>, and the adjacencies are up. See <a href="implementation/#figure-09">Figure 09</a> and <a href="implementation/#figure-10">Figure 10</a>.</p>
+<p>These instances are also not the Multi-Instance extension of <a href="https://www.rfc-editor.org/rfc/rfc8202">RFC 8202</a>, which adds an instance identifier to the PDUs so that several instances can share a circuit. I did not configure an instance ID, and I do not need one because each link carries a single instance.</p>
+<h2 id="net-addressing">NET addressing<a class="headerlink" href="#net-addressing" title="Permanent link">&para;</a></h2>
+<p>Each boundary router uses the same NET, IPv4 loopback and IPv6 loopback in both instances. The system IDs never meet, because the two databases are separate.</p>
+<table>
+<thead>
+<tr>
+<th>Router</th>
+<th>Platform</th>
+<th>Area</th>
+<th>System ID</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ISP1-PE1</td>
+<td>cRPD</td>
+<td><code>49.0001</code></td>
+<td><code>0101.4001.0011</code></td>
+</tr>
+<tr>
+<td>ISP1-P3</td>
+<td>cRPD</td>
+<td><code>49.0001</code></td>
+<td><code>0101.4001.0023</code></td>
+</tr>
+<tr>
+<td>ISP1-ASBR2</td>
+<td>cRPD</td>
+<td><code>49.0001</code></td>
+<td><code>0101.4001.0032</code></td>
+</tr>
+<tr>
+<td>ISP1-PE2</td>
+<td>IOS XR</td>
+<td><code>49.0001.0010</code></td>
+<td><code>0140.0010.0012</code></td>
+</tr>
+<tr>
+<td>ISP1-P1</td>
+<td>IOS XR</td>
+<td><code>49.0001.0010</code></td>
+<td><code>0140.0010.0021</code></td>
+</tr>
+<tr>
+<td>ISP1-ASBR1</td>
+<td>IOS XR</td>
+<td><code>49.0001.0010</code></td>
+<td><code>0140.0010.0031</code></td>
+</tr>
+<tr>
+<td>ISP1-RR1</td>
+<td>IOS XR</td>
+<td><code>49.0001.0001</code></td>
+<td><code>0000.0100.0091</code></td>
+</tr>
+<tr>
+<td>ISP1-RR2</td>
+<td>cRPD</td>
+<td><code>49.0001.0001</code></td>
+<td><code>0000.0100.0092</code></td>
+</tr>
+</tbody>
+</table>
+<p>A NET is read from the right: one byte for the selector, six for the system ID, and the rest is the area. On the cRPD transport routers the system ID is the IPv4 loopback written as twelve digits: <code>10.140.10.23</code> becomes <code>010.140.010.023</code> and then <code>0101.4001.0023</code>. The IOS XR NETs write each octet as its own group. That makes four groups, and the first one becomes part of the area.</p>
+<p>The result is three area addresses in one Level 2 network. I am keeping them on purpose for now. They do not affect these adjacencies: ISP1-ASBR1 is in <code>49.0001.0010</code>, ISP1-P2 is in <code>49.0001</code>, and they are neighbors (<a href="verification/#figure-21">Figure 21</a>). A Level 1 adjacency between them would not form.</p>
+<p>The table covers the routers whose NET appears in a capture.</p>
+<h2 id="metrics">Metrics<a class="headerlink" href="#metrics" title="Permanent link">&para;</a></h2>
+<p>The plan gives IPv6 a higher cost than IPv4, so the two are easy to tell apart in any output. The route reflectors get higher values because they are not transit nodes.</p>
+<table>
+<thead>
+<tr>
+<th>Interface</th>
+<th>Family</th>
+<th>Planned</th>
+<th>Configured on IOS XR</th>
+<th>Configured on cRPD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Transport link</td>
+<td>IPv4</td>
+<td>180</td>
+<td><strong>280</strong></td>
+<td>180</td>
+</tr>
+<tr>
+<td>Transport link</td>
+<td>IPv6</td>
+<td>280</td>
+<td>280</td>
+<td>280</td>
+</tr>
+<tr>
+<td>Transport loopback</td>
+<td>IPv4</td>
+<td>180</td>
+<td>180</td>
+<td>180</td>
+</tr>
+<tr>
+<td>Transport loopback</td>
+<td>IPv6</td>
+<td>280</td>
+<td>280</td>
+<td>280</td>
+</tr>
+<tr>
+<td>Route reflector link and loopback</td>
+<td>IPv4</td>
+<td>200</td>
+<td>200</td>
+<td>200</td>
+</tr>
+<tr>
+<td>Route reflector link and loopback</td>
+<td>IPv6</td>
+<td>400</td>
+<td>400</td>
+<td>400</td>
+</tr>
+</tbody>
+</table>
+<p>The IPv4 transport metric does not match the plan on IOS XR. The value comes from the configuration group itself (<a href="implementation/#figure-05">Figure 05</a>), and the LSPs of ISP1-P1 and ISP1-PE2 advertise it. I have left it as it is until I review metric consistency. <a href="multi-topology/#what-happens-after-ldp">Multi-Topology</a> works out what it would change.</p>
+<h2 id="where-unified-mpls-comes-in">Where Unified MPLS comes in<a class="headerlink" href="#where-unified-mpls-comes-in" title="Permanent link">&para;</a></h2>
+<p>Separate domains need something to join them. My plan is BGP Labeled Unicast (<a href="https://www.rfc-editor.org/rfc/rfc8277">RFC 8277</a>), which binds an MPLS label to a loopback prefix and carries both in BGP. The boundary P routers would set themselves as next hop, and the IGP and LDP in each domain would only have to reach the next boundary. A PE could then build a labeled path to a remote ASBR without that ASBR ever appearing in EDGE-1.</p>
+<p>None of that is deployed. What this chapter shows is the layer below it.</p>
+<h2 id="results-and-pending-work">Results and Pending Work<a class="headerlink" href="#results-and-pending-work" title="Permanent link">&para;</a></h2>
+<p>The IS-IS control plane is up for IPv4 and IPv6. I verified forwarding in both families in three places:</p>
+<ul>
+<li><a href="verification/#figure-19">From ISP1-PE1</a> to the other routers in EDGE-1.</li>
+<li><a href="verification/#figure-16">From ISP1-P5</a> to both route reflectors.</li>
+<li><a href="verification/#figure-22">From ISP1-ASBR2</a> to ISP1-P4, after the migration to EDGE-2.</li>
+</ul>
+<p>This work is still pending:</p>
+<ul>
+<li>Metric consistency review, starting with IPv4 on the IOS XR transport links.</li>
+<li>MPLS LDP, and the return to normal metrics once it synchronizes.</li>
+<li>BGP Labeled Unicast and reachability between domains.</li>
+<li>Prefix suppression.</li>
+<li>BFD and resiliency.</li>
+<li>Controlled failure tests, with IPv4 and IPv6 convergence measured separately.</li>
+<li>Customer VPN services.</li>
+</ul>
+<p>Platform versions come from the lab inventory: Cisco IOS XRd 24.2.11 and Juniper cRPD 26.2R1.7.</p>
+<h2 id="references">References<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Document</th>
+<th>Subject</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://www.rfc-editor.org/rfc/rfc1195">RFC 1195</a></td>
+<td>Integrated IS-IS</td>
+</tr>
+<tr>
+<td><a href="https://www.rfc-editor.org/rfc/rfc5120">RFC 5120</a></td>
+<td>Multi-Topology IS-IS</td>
+</tr>
+<tr>
+<td><a href="https://www.rfc-editor.org/rfc/rfc5305">RFC 5305</a></td>
+<td>Extended IS and IP reachability, wide metrics</td>
+</tr>
+<tr>
+<td><a href="https://www.rfc-editor.org/rfc/rfc5308">RFC 5308</a></td>
+<td>IPv6 in IS-IS</td>
+</tr>
+<tr>
+<td><a href="https://www.rfc-editor.org/rfc/rfc5443">RFC 5443</a></td>
+<td>LDP IGP synchronization</td>
+</tr>
+<tr>
+<td><a href="https://www.rfc-editor.org/rfc/rfc8202">RFC 8202</a></td>
+<td>IS-IS Multi-Instance</td>
+</tr>
+<tr>
+<td><a href="https://www.cisco.com/c/en/us/td/docs/iosxr/ncs560/routing/24xx/b-routing-cg-24xx-ncs560/implementing-is-is.html">Cisco: Implementing IS-IS, IOS XR 24.x</a></td>
+<td>IOS XR configuration. Written for NCS 560</td>
+</tr>
+<tr>
+<td><a href="https://www.cisco.com/c/en/us/td/docs/iosxr/ncs5500/sysman/24xx/configuration/guide/b-system-management-cg-ncs5500-24xx/configuring-flex-cli.html">Cisco: Flexible CLI, IOS XR 24.x</a></td>
+<td>IOS XR configuration groups. Written for NCS 5500</td>
+</tr>
+<tr>
+<td><a href="https://www.juniper.net/documentation/us/en/software/junos/cli-reference/topics/ref/statement/isis-instance.html">Juniper: isis-instance</a></td>
+<td>Multiple IS-IS instances</td>
+</tr>
+<tr>
+<td><a href="https://www.juniper.net/documentation/us/en/software/junos/cli-reference/topics/ref/statement/topologies-edit-protocols-isis.html">Juniper: topologies</a></td>
+<td>Enabling the IPv6 unicast topology</td>
+</tr>
+<tr>
+<td><a href="https://www.juniper.net/documentation/us/en/software/junos/is-is/topics/concept/ldp-igp-synchronization.html">Juniper: LDP-IGP synchronization</a></td>
+<td>Synchronization behavior in Junos</td>
+</tr>
+<tr>
+<td><a href="https://www.juniper.net/documentation/us/en/software/junos/cli/topics/topic-map/configuration-groups-usage.html">Juniper: Configuration groups</a></td>
+<td>Groups, wildcards and inheritance</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../architecture/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Architecture">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Architecture
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="implementation/" class="md-footer__link md-footer__link--next" aria-label="Next: Implementation">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Implementation
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      &copy; 2026 Daniel Fonque <span class="mc-brand">/ Daftiel</span> &middot; <a href="https://danielfonque.com" target="_blank" rel="noopener">danielfonque.com</a> &middot; <a href="https://danielfonque.com/projects/" target="_blank" rel="noopener">Engineering Projects</a>
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "navigation.tracking", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate", "content.tabs.link"], "search": "../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../assets/zoom.js"></script>
+      
+    
+  </body>
+</html>

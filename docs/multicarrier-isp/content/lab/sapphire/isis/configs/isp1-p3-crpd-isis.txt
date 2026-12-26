@@ -1,0 +1,11 @@
+set protocols isis-instance EDGE-1 apply-groups ISP-G
+set protocols isis-instance EDGE-1 interface eth1
+set protocols isis-instance EDGE-1 interface eth2
+set protocols isis-instance EDGE-1 interface lo passive
+set protocols isis-instance EDGE-1 net 49.0001.0101.4001.0023.00
+set protocols isis-instance BACKBONE apply-groups ISP-G
+set protocols isis-instance BACKBONE interface eth3
+set protocols isis-instance BACKBONE interface eth4
+set protocols isis-instance BACKBONE interface eth5
+set protocols isis-instance BACKBONE interface lo passive
+set protocols isis-instance BACKBONE net 49.0001.0101.4001.0023.00

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Daniel Fonque" />
+  <meta name="description" content="Engineering portfolio of Daniel Fonque, Network Consulting Engineer: Multicarrier ISP, a multivendor Service Provider engineering project, and network design work." />
+  <title>Engineering Projects | Daniel Fonque</title>
+  <link rel="canonical" href="https://danielfonque.com/Projects/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Engineering Projects | Daniel Fonque" />
+  <meta property="og:description" content="Engineering portfolio of Daniel Fonque, Network Consulting Engineer: Multicarrier ISP, a multivendor Service Provider engineering project, and network design work." />
+  <meta property="og:url" content="https://danielfonque.com/Projects/" />
+  <meta property="og:image" content="https://danielfonque.com/img/DATA_8.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="../Projects/styles.css?v=20260910b" />
+  <link rel="stylesheet" href="../site-shared.css?v=20260910b" />
+  <link rel="stylesheet" href="../site-editorial.css?v=20261225c" />
+</head>
+
+<body class="site-index portfolio">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <!-- Private visitor analytics via Web-Stat. -->
+  <span id="wts2217668" class="web-stat-hidden" aria-hidden="true"></span>
+  <script src="../web-stat.js?v=20260710b"></script>
+  <noscript><img class="web-stat-hidden" src="https://app.ardalio.com/7/4/2217668.png" alt="" /></noscript>
+
+  <header class="site-header">
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="brand" href="../" aria-label="Daftiel home">daftiel<span aria-hidden="true">.</span></a>
+      <div class="nav-links">
+        <a href="../">Home</a>
+        <a href="../Projects/projects.html">Projects</a>
+        <a href="../Projects/" aria-current="page">Engineering Projects</a>
+        <a href="../Blog/blog.html">Blog</a>
+        <a href="../Blog/archive.html">Archive</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="page">
+    <header class="hero">
+      <h1>Engineering Projects</h1>
+      <p>Applied work in network architecture, design and operations by Daniel Fonque, Network Consulting Engineer with 14 years of professional experience.</p>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <article class="publication" aria-labelledby="multicarrier-title">
+        <header class="publication-title">
+          <img src="../labs/multicarrier-isp/assets/logo.svg" alt="" width="72" height="72" />
+          <div>
+            <h2 id="multicarrier-title">Multicarrier ISP</h2>
+            <p>Multivendor Service Provider Engineering</p>
+          </div>
+        </header>
+        <p class="publication-lead">An independent engineering project inspired by the technical challenges I encounter in my daily work. Three Service Provider networks, each with its own autonomous system and transport architecture, connect to each other in a controlled environment. I use it to work through architecture decisions, multivendor interoperability, intercarrier services, troubleshooting and migration strategies.</p>
+
+        <figure class="topology">
+          <div class="topology-canvas" tabindex="0" role="region" aria-label="Multicarrier ISP topology">
+            <a href="../labs/multicarrier-isp/lab/topology/"><img src="../labs/multicarrier-isp/atlas/architecture.svg" width="1625" height="915" alt="SAPPHIRE, AS65001, connects to GARNET, AS65002, and to EMERALD, AS65003, through two NNIs each. GARNET and EMERALD are not directly connected. Out-of-band management reaches all three." /></a>
+          </div>
+          <figcaption>High-level architecture, generated from the project inventory. The documentation has an <a class="text-link" href="../labs/multicarrier-isp/lab/topology/">interactive version</a> with every interface and address.</figcaption>
+        </figure>
+
+        <ul class="operators" aria-label="Operators">
+          <li style="--operator:#2563eb"><strong>SAPPHIRE</strong><span>AS65001 · Unified MPLS</span><p>Transit operator, connected to the other two. Its IGP is divided into independent domains.</p></li>
+          <li style="--operator:#dc2626"><strong>GARNET</strong><span>AS65002 · Traditional IP/MPLS</span><p>One IGP and LDP across the network. The baseline for comparing transport designs.</p></li>
+          <li style="--operator:#059669"><strong>EMERALD</strong><span>AS65003 · Segment Routing</span><p>A core with the same shape as GARNET, so the difference is the transport.</p></li>
+        </ul>
+
+        <dl class="facts">
+          <dt>Scale</dt><dd>36 nodes, 50 links and three autonomous systems</dd>
+          <dt>Platforms</dt><dd>Cisco IOS XR (XRd), Juniper cRPD, Cisco IOL and Containerlab</dd>
+          <dt>Architectural scope</dt><dd>IP/MPLS transport, Inter-AS connectivity, wholesale services, provisioning, assurance and migration</dd>
+          <dt>Current work</dt><dd>The dual-stack IS-IS underlay of SAPPHIRE is implemented and documented. MPLS LDP comes next.</dd>
+        </dl>
+
+        <div class="publication-links">
+          <a class="button button-primary" href="../labs/multicarrier-isp/">Read the documentation</a>
+          <a class="text-link" href="../labs/multicarrier-isp/purpose/">Project overview</a>
+          <a class="text-link" href="../labs/multicarrier-isp/lab/sapphire/isis/">IS-IS Multi-Topology</a>
+          <a class="text-link" href="../labs/multicarrier-isp/roadmap/">Engineering roadmap</a>
+        </div>
+      </article>
+
+      <section class="portfolio-section" aria-labelledby="design-title">
+        <h2 id="design-title">Network Design</h2>
+        <article class="case-study">
+          <div>
+            <h3>Campus Connectivity Design</h3>
+            <p>The expansion of an operating campus network: a FortiGate high-availability edge that stayed in place, new Catalyst 9500 distribution over existing fiber, and Catalyst 9300 access across two buildings. The case study covers the requirements, the options and the resiliency and capacity trade-offs.</p>
+            <a class="text-link" href="../Blog/campus-floor-connectivity-design.html">Read the case study</a>
+          </div>
+          <a href="../Blog/campus-floor-connectivity-design.html"><img src="../Blog/img/design/campus-connectivity-preview.webp" width="2601" height="1377" loading="lazy" decoding="async" alt="Campus expansion diagram with fictional building names" /></a>
+        </article>
+      </section>
+
+      <section class="portfolio-section" aria-labelledby="utilities-title">
+        <h2 id="utilities-title">Technical Utilities</h2>
+        <article class="entry">
+          <h3>IPv4/IPv6 Network Planning &amp; Subnet Calculator</h3>
+          <div>
+            <p>A small Python desktop tool for subnet planning, with visual subnet maps and planners for /31 (RFC 3021) and /127 (RFC 6164) point-to-point links. Unit tests cover the calculation logic.</p>
+            <div class="entry-links"><a class="text-link" href="https://github.com/dfonquet/Ipv6_project_calculator" target="_blank" rel="noopener noreferrer">Source code <span aria-hidden="true">↗</span></a></div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <p>© 2026 Daniel Fonque <span> / Daftiel</span></p>
+    <a class="text-link" href="../#contact">Let’s connect <span aria-hidden="true">↗</span></a>
+  </footer>
+</body>
+</html>

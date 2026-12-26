@@ -1,0 +1,1782 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Six IS-IS problems found while building the SAPPHIRE underlay on IOS XR and cRPD.">
+      
+      
+        <meta name="author" content="Daniel Fonque">
+      
+      
+        <link rel="canonical" href="https://danielfonque.com/labs/multicarrier-isp/lab/sapphire/isis/troubleshooting/">
+      
+      
+        <link rel="prev" href="../verification/">
+      
+      
+        <link rel="next" href="../../../garnet/topology/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../assets/logo.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>IS-IS Troubleshooting - Multicarrier ISP</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap">
+    
+      <link rel="stylesheet" href="../../../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#is-is-troubleshooting" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../.." title="Multicarrier ISP" class="md-header__button md-logo" aria-label="Multicarrier ISP" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Multicarrier ISP
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              IS-IS Troubleshooting
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://danielfonque.com" title="Daniel Fonque's website" aria-label="Daniel Fonque's website, danielfonque.com" class="md-source mc-site" target="_blank" rel="noopener">
+  <div class="md-source__icon md-icon">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2m-5.15 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56M14.34 14H9.66c-.1-.66-.16-1.32-.16-2s.06-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2M12 19.96c-.83-1.2-1.5-2.53-1.91-3.96h3.82c-.41 1.43-1.08 2.76-1.91 3.96M8 8H5.08A7.92 7.92 0 0 1 9.4 4.44C8.8 5.55 8.35 6.75 8 8m-2.92 8H8c.35 1.25.8 2.45 1.4 3.56A8 8 0 0 1 5.08 16m-.82-2C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2M12 4.03c.83 1.2 1.5 2.54 1.91 3.97h-3.82c.41-1.43 1.08-2.77 1.91-3.97M18.92 8h-2.95a15.7 15.7 0 0 0-1.38-3.56c1.84.63 3.37 1.9 4.33 3.56M12 2C6.47 2 2 6.5 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    danielfonque.com
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="Multicarrier ISP" class="md-nav__button md-logo" aria-label="Multicarrier ISP" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.svg" alt="logo">
+
+    </a>
+    Multicarrier ISP
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://danielfonque.com" title="Daniel Fonque's website" aria-label="Daniel Fonque's website, danielfonque.com" class="md-source mc-site" target="_blank" rel="noopener">
+  <div class="md-source__icon md-icon">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2m-5.15 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56M14.34 14H9.66c-.1-.66-.16-1.32-.16-2s.06-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2M12 19.96c-.83-1.2-1.5-2.53-1.91-3.96h3.82c-.41 1.43-1.08 2.76-1.91 3.96M8 8H5.08A7.92 7.92 0 0 1 9.4 4.44C8.8 5.55 8.35 6.75 8 8m-2.92 8H8c.35 1.25.8 2.45 1.4 3.56A8 8 0 0 1 5.08 16m-.82-2C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2M12 4.03c.83 1.2 1.5 2.54 1.91 3.97h-3.82c.41-1.43 1.08-2.77 1.91-3.97M18.92 8h-2.95a15.7 15.7 0 0 0-1.38-3.56c1.84.63 3.37 1.9 4.33 3.56M12 2C6.47 2 2 6.5 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    danielfonque.com
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../purpose/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab Infrastructure & Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Network Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../design-background/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design Background
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../topology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Topology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../addressing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Addressing & OOB Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../intercarrier/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Intercarrier Connectivity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Service Provider Engineering
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Service Provider Engineering
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5_1" id="__nav_5_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ISP 1 — SAPPHIRE
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ISP 1 — SAPPHIRE
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../topology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5_1_3" id="__nav_5_1_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IS-IS Multi-Topology
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_1_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5_1_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    IS-IS Multi-Topology
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../implementation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Implementation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multi-topology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-Topology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../verification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#case-1-ipv6-routes-missing-on-ios-xr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Case 1: IPv6 routes missing on IOS XR
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#case-2-interface-names-on-crpd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Case 2: Interface names on cRPD
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#case-3-asking-for-the-right-instance-on-crpd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Case 3: Asking for the right instance on cRPD
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#case-4-group-inheritance-after-migrating-pe1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Case 4: Group inheritance after migrating PE1
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#case-5-missing-is-is-adjacency-on-a-redundant-link" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Case 5: Missing IS-IS Adjacency on a Redundant Link
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#case-6-asbr2-under-the-wrong-name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Case 6: ASBR2 under the wrong name
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ISP 2 — GARNET
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ISP 2 — GARNET
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../garnet/topology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../garnet/architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ISP 3 — EMERALD
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ISP 3 — EMERALD
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../emerald/topology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../emerald/architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project Resources
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Project Resources
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Engineering Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../conventions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Engineering Methodology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../references/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technical References
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About the Author
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#case-1-ipv6-routes-missing-on-ios-xr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Case 1: IPv6 routes missing on IOS XR
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#case-2-interface-names-on-crpd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Case 2: Interface names on cRPD
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#case-3-asking-for-the-right-instance-on-crpd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Case 3: Asking for the right instance on cRPD
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#case-4-group-inheritance-after-migrating-pe1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Case 4: Group inheritance after migrating PE1
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#case-5-missing-is-is-adjacency-on-a-redundant-link" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Case 5: Missing IS-IS Adjacency on a Redundant Link
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#case-6-asbr2-under-the-wrong-name" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Case 6: ASBR2 under the wrong name
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 class="mc-heading--sapphire" id="is-is-troubleshooting">IS-IS Troubleshooting<a class="headerlink" href="#is-is-troubleshooting" title="Permanent link">&para;</a></h1>
+<p class="mc-subtitle">SAPPHIRE · AS65001</p>
+
+<p>Six problems from building the underlay. The symptoms come from my notes, and the figures show the network after each fix.</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Symptom</th>
+<th>Cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#case-1-ipv6-routes-missing-on-ios-xr">1</a></td>
+<td>IPv4 works, no IPv6 routes</td>
+<td>IPv6 not enabled on the IOS XR interface</td>
+</tr>
+<tr>
+<td><a href="#case-2-interface-names-on-crpd">2</a></td>
+<td>IS-IS does not use the interface</td>
+<td><code>eth1.0</code> instead of <code>eth1</code></td>
+</tr>
+<tr>
+<td><a href="#case-3-asking-for-the-right-instance-on-crpd">3</a></td>
+<td>Cannot select the instance in <code>show</code> commands</td>
+<td>The selector is <code>igp-instance</code></td>
+</tr>
+<tr>
+<td><a href="#case-4-group-inheritance-after-migrating-pe1">4</a></td>
+<td>No adjacencies after a migration</td>
+<td>The group did not cover named instances</td>
+</tr>
+<tr>
+<td><a href="#case-5-missing-is-is-adjacency-on-a-redundant-link">5</a></td>
+<td>One EDGE-1 adjacency missing</td>
+<td>Interface not configured in the instance</td>
+</tr>
+<tr>
+<td><a href="#case-6-asbr2-under-the-wrong-name">6</a></td>
+<td>Instance name does not match the design</td>
+<td>ASBR2 configured under BACKBONE</td>
+</tr>
+</tbody>
+</table>
+<h2 id="case-1-ipv6-routes-missing-on-ios-xr">Case 1: IPv6 routes missing on IOS XR<a class="headerlink" href="#case-1-ipv6-routes-missing-on-ios-xr" title="Permanent link">&para;</a></h2>
+<p><strong>Symptom.</strong> The adjacency was up and IPv4 routes were there, but there were no IPv6 routes from IS-IS.</p>
+<p><strong>Expected behavior.</strong> Both topologies on the adjacency, and one set of routes per family.</p>
+<p><strong>Diagnosis.</strong> The adjacency state alone is misleading here. I look at which topologies it carries and then at the IPv6 routes:</p>
+<div class="highlight"><span class="filename">Cisco IOS XR</span><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>show isis instance EDGE-1 neighbors detail
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>show route ipv6 isis
+</code></pre></div>
+<p><strong>Cause.</strong> IOS XR needs the IPv6 address family in two places, the instance and each interface. The inherited configuration did not have it under the interface, so the router did not take part in MT 2 on that link. RFC 5120 allows the adjacency to form with MT 0 alone, which is why IPv4 kept working.</p>
+<p><strong>Fix.</strong> I added the address family to the interface part of the group. These are the lines as they are in <code>ISP-G</code> now:</p>
+<div class="highlight"><span class="filename">Cisco IOS XR: extract from group ISP-G</span><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a> router isis '.*'
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>  interface 'GigabitEthernet.*'
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>   address-family ipv6 unicast
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>    metric 280 level 2
+</code></pre></div>
+<p><strong>After the change.</strong> The neighbors on ISP1-PE2 list <code>'IPv4 Unicast' 'IPv6 Unicast'</code> (<a href="../verification/#figure-18">Figure 18</a>), and ISP1-ASBR1 has an IPv6 route from IS-IS (<a href="../verification/#figure-21">Figure 21</a>).</p>
+<p><strong>Lesson.</strong> An adjacency that is up says nothing about a specific address family. <code>Topologies</code> is the field to check.</p>
+<h2 id="case-2-interface-names-on-crpd">Case 2: Interface names on cRPD<a class="headerlink" href="#case-2-interface-names-on-crpd" title="Permanent link">&para;</a></h2>
+<p><strong>Symptom.</strong> IS-IS did not run on the transport interfaces when I configured them as <code>eth1.0</code> and <code>eth2.0</code>.</p>
+<p><strong>Expected behavior.</strong> Elsewhere in Junos, protocols refer to logical units, such as <code>ge-0/0/0.0</code>. The configuration followed that form.</p>
+<p><strong>Diagnosis.</strong> The names in the IS-IS configuration have to match the ones the container has. cRPD uses the interfaces of the Linux network namespace.</p>
+<p><strong>Cause.</strong> In this environment, the interfaces are <code>eth1</code> and <code>eth2</code>, without a unit.</p>
+<p><strong>Fix.</strong> I used the Linux names in the instances and in the group wildcard:</p>
+<div class="highlight"><span class="filename">Juniper cRPD: ISP1-P3</span><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>set protocols isis-instance EDGE-1 interface eth1
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>set protocols isis-instance EDGE-1 interface eth2
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>set groups ISP-G protocols isis-instance &lt;*&gt; interface &lt;eth*&gt; point-to-point
+</code></pre></div>
+<p><strong>After the change.</strong> The adjacencies on ISP1-PE1 appear on <code>eth1</code> and <code>eth2</code> (<a href="../verification/#figure-17">Figure 17</a>).</p>
+<p><strong>Lesson.</strong> cRPD has the Junos routing stack, but its interfaces belong to Linux. The loopback follows the same rule: it is <code>lo</code>, not <code>lo0.0</code>.</p>
+<h2 id="case-3-asking-for-the-right-instance-on-crpd">Case 3: Asking for the right instance on cRPD<a class="headerlink" href="#case-3-asking-for-the-right-instance-on-crpd" title="Permanent link">&para;</a></h2>
+<p><strong>Symptom.</strong> I could not get the adjacencies of a named IS-IS instance with the selector I expected.</p>
+<p><strong>Expected behavior.</strong> A way to limit each <code>show isis</code> command to one IS-IS instance, as <code>show isis instance EDGE-1</code> does on IOS XR.</p>
+<p><strong>Diagnosis.</strong> Junos already uses <code>instance</code> for routing instances. These IS-IS instances all live in the <code>master</code> routing instance, so that keyword selects something else.</p>
+<p><strong>Cause.</strong> The selector for a named IS-IS instance is <code>igp-instance</code>.</p>
+<p><strong>Fix.</strong></p>
+<div class="highlight"><span class="filename">Juniper cRPD</span><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>show isis adjacency igp-instance EDGE-1 detail
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>show isis database igp-instance EDGE-1
+</code></pre></div>
+<p><strong>After the change.</strong> The output names both: <code>ISIS instance: EDGE-1, Routing Instance: master</code> (<a href="../verification/#figure-17">Figure 17</a>).</p>
+<p><strong>Lesson.</strong> Juniper documents <code>igp-instance</code> for <a href="https://www.juniper.net/documentation/us/en/software/junos/cli-reference/topics/ref/command/show-isis-overview.html"><code>show isis overview</code></a>. The reference page I checked for <code>show isis adjacency</code> does not list it, but it works in this cRPD release. The CLI help on the router is the better source for this kind of detail.</p>
+<h2 id="case-4-group-inheritance-after-migrating-pe1">Case 4: Group inheritance after migrating PE1<a class="headerlink" href="#case-4-group-inheritance-after-migrating-pe1" title="Permanent link">&para;</a></h2>
+<p>The configuration committed and looked right, but the group had no effect on the new instance.</p>
+<p><strong>Symptom.</strong> I moved ISP1-PE1 from the default IS-IS instance to a named instance, EDGE-1. After the commit it had no adjacencies and no IS-IS routes.</p>
+<p><strong>Expected behavior.</strong> The same two adjacencies as before, now under EDGE-1, since the interfaces, NET and group had not changed.</p>
+<p><strong>Diagnosis.</strong> The explicit configuration was correct: it had the group, the interfaces and the NET. The useful command is the one that shows what was inherited:</p>
+<div class="highlight"><span class="filename">Juniper cRPD</span><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>show configuration protocols | display inheritance no-comments
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>show isis adjacency igp-instance EDGE-1 detail
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>show isis database igp-instance EDGE-1
+</code></pre></div>
+<p><strong>Cause.</strong> <code>ISP-G</code> only had statements under <code>protocols isis</code>. The new instance is under <code>protocols isis-instance</code>, a different hierarchy. <code>apply-groups ISP-G</code> was valid but matched nothing, so EDGE-1 ran without <code>point-to-point</code>, <code>topologies ipv6-unicast</code>, the metrics and the Level 1 setting. The missing <code>point-to-point</code> alone would explain the lost adjacencies, because a broadcast interface does not form one with a point-to-point neighbor. I did not isolate it as the only reason.</p>
+<p><strong>Fix.</strong> I extended the group with a wildcard for named instances:</p>
+<div class="highlight"><span class="filename">Juniper cRPD: statements for named instances in ISP-G</span><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>set groups ISP-G protocols isis-instance &lt;*&gt; interface lo level 2 metric 180
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>set groups ISP-G protocols isis-instance &lt;*&gt; interface lo level 2 ipv6-unicast-metric 280
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>set groups ISP-G protocols isis-instance &lt;*&gt; interface lo passive
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>set groups ISP-G protocols isis-instance &lt;*&gt; interface &lt;eth*&gt; ldp-synchronization
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>set groups ISP-G protocols isis-instance &lt;*&gt; interface &lt;eth*&gt; level 2 metric 180
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>set groups ISP-G protocols isis-instance &lt;*&gt; interface &lt;eth*&gt; level 2 ipv6-unicast-metric 280
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>set groups ISP-G protocols isis-instance &lt;*&gt; interface &lt;eth*&gt; hello-padding disable
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>set groups ISP-G protocols isis-instance &lt;*&gt; interface &lt;eth*&gt; point-to-point
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>set groups ISP-G protocols isis-instance &lt;*&gt; level 1 disable
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a>set groups ISP-G protocols isis-instance &lt;*&gt; level 2 wide-metrics-only
+<a id="__codelineno-5-11" name="__codelineno-5-11" href="#__codelineno-5-11"></a>set groups ISP-G protocols isis-instance &lt;*&gt; topologies ipv6-unicast
+<a id="__codelineno-5-12" name="__codelineno-5-12" href="#__codelineno-5-12"></a>set groups ISP-G protocols isis-instance &lt;*&gt; overload timeout 180
+</code></pre></div>
+<p><strong>After the change.</strong> <a href="../verification/#figure-17">Figure 17</a> shows the full recovery on one screen: every inherited statement inside EDGE-1, both adjacencies up with both topologies, and four LSPs. Forwarding followed, with no loss to any EDGE-1 loopback (<a href="../verification/#figure-19">Figure 19</a> and <a href="../verification/#figure-20">Figure 20</a>).</p>
+<p><strong>Lesson.</strong> A group that matches nothing is not an error, so the commit gives no warning. The inheritance has to be checked before the commit: <code>show | display inheritance</code> in configuration mode, compared with the old instance. <code>commit confirmed</code> adds a safety net, because the router goes back on its own if the change is not confirmed.</p>
+<h2 id="case-5-missing-is-is-adjacency-on-a-redundant-link">Case 5: Missing IS-IS Adjacency on a Redundant Link<a class="headerlink" href="#case-5-missing-is-is-adjacency-on-a-redundant-link" title="Permanent link">&para;</a></h2>
+<p><strong>Symptom.</strong> ISP1-P1 and ISP1-PE2 had no direct adjacency.</p>
+<p><strong>Expected behavior.</strong> Four adjacencies in EDGE-1, two for each PE.</p>
+<p><strong>Diagnosis.</strong> A ping can miss this problem, because traffic can go around the other side of the ring. The neighbor count cannot: in the topology, ISP1-PE2 has two neighbors in EDGE-1.</p>
+<p><strong>Cause.</strong> <code>GigabitEthernet0/0/0/1</code> was missing from EDGE-1 on ISP1-P1.</p>
+<p><strong>Fix.</strong></p>
+<div class="highlight"><span class="filename">Cisco IOS XR: ISP1-P1</span><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>router isis EDGE-1
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a> interface GigabitEthernet0/0/0/1
+</code></pre></div>
+<p>The group supplied the metrics, address families and point-to-point setting.</p>
+<p><strong>After the change.</strong> <a href="../implementation/#figure-07">Figure 07</a> shows the interface in EDGE-1, and <a href="../verification/#figure-18">Figure 18</a> shows <code>Total neighbor count: 2</code>. The uptimes also tell the story. At 00:10:32 UTC the adjacency with ISP1-P3 had been up for 01:01:29 and the one with ISP1-P1 for only 00:17:00, so it came up about 44 minutes later.</p>
+<p><strong>Lesson.</strong> Reachability does not prove redundancy. Adjacencies have to be counted against the design.</p>
+<h2 id="case-6-asbr2-under-the-wrong-name">Case 6: ASBR2 under the wrong name<a class="headerlink" href="#case-6-asbr2-under-the-wrong-name" title="Permanent link">&para;</a></h2>
+<p><strong>Symptom.</strong> Nothing was broken. ISP1-ASBR2 had its IS-IS instance named BACKBONE, although it belongs to EDGE-2.</p>
+<p><strong>Expected behavior.</strong> The name of the instance matches the domain in the design.</p>
+<p><strong>Diagnosis.</strong> The name is local, so the protocol does not notice. Only a comparison between the configuration and the domain table shows it.</p>
+<p><strong>Cause.</strong> The initial configuration used the wrong name.</p>
+<p><strong>Fix.</strong> I removed the BACKBONE instance, created EDGE-2 with the same NET, loopback addresses and transport interface, checked the configuration and committed. The captured result is:</p>
+<div class="highlight"><span class="filename">Juniper cRPD: ISP1-ASBR2, configuration after the migration</span><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>set protocols isis-instance EDGE-2 apply-groups ISP-G
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>set protocols isis-instance EDGE-2 interface eth1
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>set protocols isis-instance EDGE-2 interface lo passive
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>set protocols isis-instance EDGE-2 net 49.0001.0101.4001.0032.00
+</code></pre></div>
+<p>I did not save the session, so the block below is a recommended procedure and not a transcript. It makes the whole change in one commit, which avoids a period with no instance, and it goes back automatically if the second commit does not arrive:</p>
+<div class="highlight"><span class="filename">Juniper cRPD: recommended procedure, configuration mode</span><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>delete protocols isis-instance BACKBONE
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>set protocols isis-instance EDGE-2 apply-groups ISP-G
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>set protocols isis-instance EDGE-2 interface eth1
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>set protocols isis-instance EDGE-2 interface lo passive
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>set protocols isis-instance EDGE-2 net 49.0001.0101.4001.0032.00
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a>show | compare
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>show protocols | display inheritance no-comments
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>commit check
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a>commit confirmed 5
+<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a>commit
+</code></pre></div>
+<p>Between the last two commands, the adjacency, database, routes and a ping have to be checked.</p>
+<p><strong>After the change.</strong> <a href="../verification/#figure-22">Figure 22</a> has the four checks on one screen:</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Adjacency</td>
+<td>ISP1-P4 up on <code>eth1</code>, Level 2, both topologies</td>
+</tr>
+<tr>
+<td>LSDB</td>
+<td>Two Level 2 LSPs, no Level 1 LSPs</td>
+</tr>
+<tr>
+<td>RIB</td>
+<td>One IS-IS route in <code>inet.0</code> and one in <code>inet6.0</code>, both to the ISP1-P4 loopback</td>
+</tr>
+<tr>
+<td>Forwarding</td>
+<td>5 of 5 replies in IPv4 and 5 of 5 in IPv6</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Lesson.</strong> A wrong name does not break the network, but it misleads whoever troubleshoots it next. It is still a migration: the instance is deleted and created, so the adjacency goes down and has to be checked again.</p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../verification/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Verification">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Verification
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../../garnet/topology/" class="md-footer__link md-footer__link--next" aria-label="Next: Topology">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Topology
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      &copy; 2026 Daniel Fonque <span class="mc-brand">/ Daftiel</span> &middot; <a href="https://danielfonque.com" target="_blank" rel="noopener">danielfonque.com</a> &middot; <a href="https://danielfonque.com/projects/" target="_blank" rel="noopener">Engineering Projects</a>
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "navigation.tracking", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate", "content.tabs.link"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../../assets/zoom.js"></script>
+      
+    
+  </body>
+</html>

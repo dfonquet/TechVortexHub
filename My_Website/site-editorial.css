@@ -1,0 +1,90 @@
+/* Editorial layer, loaded last on every page: navigation, plain labels and the project portfolio. */
+
+/* Navigation: room for Engineering Projects on small screens */
+.nav-links a { white-space: nowrap; }
+@media (min-width: 801px) and (max-width: 940px) {
+  .main-nav .nav-links { flex-wrap: nowrap; gap: 0; }
+  .main-nav .nav-links a { padding: 12px 8px; }
+}
+@media (max-width: 540px) {
+  .main-nav .nav-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 2px; }
+  .main-nav .nav-links a { padding: 6px 7px; font-size: .8rem; }
+}
+
+/* Labels are text, not badges */
+body .status, body.site-index .status, body .hero .status, body .article-hero .status { padding: 0; border: 0; border-radius: 0; background: none; }
+body.site-index .tags, body .article-badges, body .article-meta { gap: 4px 0; }
+body .tags > span, body.site-index .tags > span, body .article-badges > span, body .article-meta > span { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--color-muted, #a6b2c7); font-size: .875rem; font-weight: 500; }
+body .tags > span + span::before, body .article-badges > span + span::before, body .article-meta > span + span::before { content: "·"; margin: 0 .5em; color: var(--color-primary); }
+
+body .article-hero .hero-summary { margin-top: 24px; }
+.page-shell .article-shell { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 540px) { body .article-hero h1 { font-size: 2.2rem; line-height: 1.08; } }
+
+/* Portfolio pages */
+.portfolio .page { padding-top: 64px; }
+.portfolio .hero { margin-bottom: 56px; }
+.portfolio .hero h1 { font-size: clamp(2.4rem, 5vw, 3.75rem); text-shadow: none; }
+.portfolio h2, .portfolio h3 { font-family: var(--font-display); line-height: 1.2; letter-spacing: -.02em; }
+.portfolio p { line-height: 1.75; }
+.portfolio main { color: var(--color-muted); }
+
+.publication { padding-top: 40px; border-top: 1px solid var(--color-border); }
+.publication-title { display: flex; align-items: center; gap: 22px; }
+.publication-title img { width: 72px; height: 72px; flex: none; }
+.publication-title h2 { color: var(--color-text); font-size: clamp(2rem, 4.4vw, 3.1rem); }
+.publication-title p { color: var(--color-accent); font-size: 1.0625rem; font-weight: 600; }
+.publication-lead { max-width: 760px; margin-top: 26px; color: var(--color-text); font-size: 1.125rem; }
+
+.topology { margin: 36px 0 0; }
+.topology-canvas a { display: block; padding: 14px; background: #fff; border-radius: 6px; }
+.topology img { display: block; width: 100%; height: auto; }
+.topology figcaption { margin-top: 12px; font-size: .875rem; }
+
+.operators { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin: 40px 0 0; padding: 0; list-style: none; }
+.operators li { padding-top: 16px; border-top: 3px solid var(--operator); }
+.operators strong { display: block; color: var(--color-text); font: 700 1.125rem/1.3 var(--font-display); }
+.operators span { display: block; font-size: .875rem; }
+.operators p { margin-top: 8px; font-size: .9375rem; }
+
+.facts { display: grid; grid-template-columns: 11rem 1fr; margin: 44px 0 0; border-top: 1px solid var(--color-border); }
+.facts dt, .facts dd { margin: 0; padding: 14px 0; border-bottom: 1px solid var(--color-border); line-height: 1.6; }
+.facts dt { font-size: .875rem; }
+.facts dd { color: var(--color-text); }
+
+.publication-links { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 30px; margin-top: 36px; }
+.portfolio .text-link { gap: 8px; }
+
+.portfolio-section { margin-top: 88px; padding-top: 40px; border-top: 1px solid var(--color-border); }
+.portfolio-section > h2 { color: var(--color-text); font-size: 1.75rem; }
+.portfolio-section > p { max-width: 760px; margin-top: 12px; }
+.case-study { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 44px; align-items: center; margin-top: 28px; }
+.case-study img { display: block; width: 100%; height: auto; border-radius: 6px; background: #fff; }
+.case-study h3, .entry h2, .entry h3 { color: var(--color-text); font-size: 1.375rem; }
+.case-study p, .entry p { margin: 12px 0 18px; }
+.entry { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: 12px 44px; padding: 32px 0; border-bottom: 1px solid var(--color-border); }
+.entry p:first-child { margin-top: 0; }
+.entry .technologies { margin: 0 0 18px; font-size: .875rem; }
+.entry-links { display: flex; flex-wrap: wrap; gap: 10px 28px; }
+
+@media (max-width: 800px) {
+  .operators, .case-study, .entry { grid-template-columns: 1fr; gap: 24px; }
+  .entry { gap: 12px; }
+  .portfolio-section { margin-top: 64px; }
+}
+@media (max-width: 640px) {
+  .publication-title { align-items: flex-start; gap: 16px; }
+  .publication-title img { width: 52px; height: 52px; }
+  /* Keep the device names readable: the drawing scrolls sideways */
+  .topology-canvas { overflow-x: auto; border-radius: 6px; }
+  .topology-canvas a { width: 760px; }
+  .facts { grid-template-columns: 1fr; }
+  .facts dt { padding-bottom: 0; border-bottom: 0; }
+  .facts dd { padding-top: 2px; }
+}
+
+/* Home: Multicarrier ISP card */
+#engineering-projects .project-visual img { padding: 10px; background: #fff; }
+#engineering-projects .project-name { margin: 18px 0 6px; }
+#engineering-projects .project-copy .project-tagline { margin-bottom: 18px; color: var(--color-accent); font-weight: 600; }
+#engineering-projects .project-copy .project-scale { margin: 18px 0 28px; color: var(--color-text); }

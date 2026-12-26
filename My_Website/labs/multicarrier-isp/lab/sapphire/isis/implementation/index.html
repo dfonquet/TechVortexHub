@@ -1,0 +1,2067 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="IS-IS configuration groups, instances and route reflectors on Cisco IOS XR and Juniper cRPD.">
+      
+      
+        <meta name="author" content="Daniel Fonque">
+      
+      
+        <link rel="canonical" href="https://danielfonque.com/labs/multicarrier-isp/lab/sapphire/isis/implementation/">
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../multi-topology/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../assets/logo.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>IS-IS Implementation - Multicarrier ISP</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap">
+    
+      <link rel="stylesheet" href="../../../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#is-is-implementation" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../.." title="Multicarrier ISP" class="md-header__button md-logo" aria-label="Multicarrier ISP" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Multicarrier ISP
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              IS-IS Implementation
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://danielfonque.com" title="Daniel Fonque's website" aria-label="Daniel Fonque's website, danielfonque.com" class="md-source mc-site" target="_blank" rel="noopener">
+  <div class="md-source__icon md-icon">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2m-5.15 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56M14.34 14H9.66c-.1-.66-.16-1.32-.16-2s.06-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2M12 19.96c-.83-1.2-1.5-2.53-1.91-3.96h3.82c-.41 1.43-1.08 2.76-1.91 3.96M8 8H5.08A7.92 7.92 0 0 1 9.4 4.44C8.8 5.55 8.35 6.75 8 8m-2.92 8H8c.35 1.25.8 2.45 1.4 3.56A8 8 0 0 1 5.08 16m-.82-2C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2M12 4.03c.83 1.2 1.5 2.54 1.91 3.97h-3.82c.41-1.43 1.08-2.77 1.91-3.97M18.92 8h-2.95a15.7 15.7 0 0 0-1.38-3.56c1.84.63 3.37 1.9 4.33 3.56M12 2C6.47 2 2 6.5 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    danielfonque.com
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="Multicarrier ISP" class="md-nav__button md-logo" aria-label="Multicarrier ISP" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.svg" alt="logo">
+
+    </a>
+    Multicarrier ISP
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://danielfonque.com" title="Daniel Fonque's website" aria-label="Daniel Fonque's website, danielfonque.com" class="md-source mc-site" target="_blank" rel="noopener">
+  <div class="md-source__icon md-icon">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2m-5.15 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56M14.34 14H9.66c-.1-.66-.16-1.32-.16-2s.06-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2M12 19.96c-.83-1.2-1.5-2.53-1.91-3.96h3.82c-.41 1.43-1.08 2.76-1.91 3.96M8 8H5.08A7.92 7.92 0 0 1 9.4 4.44C8.8 5.55 8.35 6.75 8 8m-2.92 8H8c.35 1.25.8 2.45 1.4 3.56A8 8 0 0 1 5.08 16m-.82-2C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2M12 4.03c.83 1.2 1.5 2.54 1.91 3.97h-3.82c.41-1.43 1.08-2.77 1.91-3.97M18.92 8h-2.95a15.7 15.7 0 0 0-1.38-3.56c1.84.63 3.37 1.9 4.33 3.56M12 2C6.47 2 2 6.5 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    danielfonque.com
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../purpose/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab Infrastructure & Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Network Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../design-background/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design Background
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../topology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Topology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../addressing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Addressing & OOB Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../intercarrier/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Intercarrier Connectivity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Service Provider Engineering
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Service Provider Engineering
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5_1" id="__nav_5_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ISP 1 — SAPPHIRE
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ISP 1 — SAPPHIRE
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../topology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5_1_3" id="__nav_5_1_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IS-IS Multi-Topology
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_1_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5_1_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    IS-IS Multi-Topology
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Implementation
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Implementation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#configuration-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuration groups
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Configuration groups">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cisco-ios-xr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cisco IOS XR
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#juniper-crpd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Juniper cRPD
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-each-statement-does" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What each statement does
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#instances-on-a-boundary-router" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instances on a boundary router
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#checking-what-was-inherited" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checking what was inherited
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pe-and-asbr-routers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PE and ASBR routers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#route-reflectors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Route reflectors
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scope-of-these-blocks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scope of these blocks
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multi-topology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-Topology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../verification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ISP 2 — GARNET
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ISP 2 — GARNET
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../garnet/topology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../garnet/architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ISP 3 — EMERALD
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ISP 3 — EMERALD
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../emerald/topology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../emerald/architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project Resources
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Project Resources
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Engineering Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../conventions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Engineering Methodology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../references/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technical References
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About the Author
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#configuration-groups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuration groups
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Configuration groups">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cisco-ios-xr" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cisco IOS XR
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#juniper-crpd" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Juniper cRPD
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-each-statement-does" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What each statement does
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#instances-on-a-boundary-router" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Instances on a boundary router
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#checking-what-was-inherited" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checking what was inherited
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pe-and-asbr-routers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PE and ASBR routers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#route-reflectors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Route reflectors
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scope-of-these-blocks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Scope of these blocks
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 class="mc-heading--sapphire" id="is-is-implementation">IS-IS Implementation<a class="headerlink" href="#is-is-implementation" title="Permanent link">&para;</a></h1>
+<p class="mc-subtitle">SAPPHIRE · AS65001</p>
+
+<p>I wanted each router's IS-IS configuration to show only what is unique to it: the NET and the interfaces. Everything else lives in a configuration group called <code>ISP-G</code>, with one version for each vendor.</p>
+<p>The blocks on this page are transcribed from the captures, with values unchanged. In the cRPD captures I masked the username in the prompt. Select a screenshot to enlarge it.</p>
+<h2 id="configuration-groups">Configuration groups<a class="headerlink" href="#configuration-groups" title="Permanent link">&para;</a></h2>
+<h3 id="cisco-ios-xr">Cisco IOS XR<a class="headerlink" href="#cisco-ios-xr" title="Permanent link">&para;</a></h3>
+<p>IOS XR groups match object names with regular expressions in single quotes. <code>router isis '.*'</code> applies to every instance, and <code>'GigabitEthernet.*'</code> to every interface of that type configured under it.</p>
+<div class="highlight"><span class="filename">ISP1-P1, Cisco IOS XR: group ISP-G</span><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>group ISP-G
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a> router isis '.*'
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>  set-overload-bit on-startup 180 level 2
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>  is-type level-2-only
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>  address-family ipv4 unicast
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>   metric-style wide
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>   mpls ldp auto-config
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a>  !
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>  address-family ipv6 unicast
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>   metric-style wide
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>  !
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>  interface 'Loopback.*'
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>   passive
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>   address-family ipv4 unicast
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>    metric 180 level 2
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>   !
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a>   address-family ipv6 unicast
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a>    metric 280 level 2
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>   !
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>  !
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>  interface 'GigabitEthernet.*'
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>   point-to-point
+<a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>   hello-padding disable
+<a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a>   address-family ipv4 unicast
+<a id="__codelineno-0-25" name="__codelineno-0-25" href="#__codelineno-0-25"></a>    metric 280 level 2
+<a id="__codelineno-0-26" name="__codelineno-0-26" href="#__codelineno-0-26"></a>    mpls ldp sync level 2
+<a id="__codelineno-0-27" name="__codelineno-0-27" href="#__codelineno-0-27"></a>   !
+<a id="__codelineno-0-28" name="__codelineno-0-28" href="#__codelineno-0-28"></a>   address-family ipv6 unicast
+<a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a>    metric 280 level 2
+<a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a>   !
+<a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a>  !
+<a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a> !
+<a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a>end-group
+</code></pre></div>
+<p><a download href="../configs/isp1-p1-iosxr-isp-g-group.txt">Download this configuration</a></p>
+<figure class="mc-shot" id="figure-05">
+<figcaption><small>Figure 05</small>ISP-G on ISP1-P1, Cisco IOS XR</figcaption>
+<div class="mc-canvas" tabindex="0">
+<p><a class="mc-zoom" href="../../../../assets/figures/sapphire-isis/p1-iosxr-isp-g-group.png"><img alt="Terminal output of show running-config group ISP-G on ISP1-P1." loading="lazy" src="../../../../assets/figures/sapphire-isis/p1-iosxr-isp-g-group.png" /></a></p>
+</div>
+</figure>
+<p>The IPv4 metric under <code>GigabitEthernet.*</code> is 280, not the planned 180. The group applies it to every transport interface at once, which is why the difference appears in the LSPs of both ISP1-P1 and ISP1-PE2.</p>
+<p><code>mpls ldp sync</code> appears only under <code>address-family ipv4 unicast</code>. That matters when reading the <a href="../multi-topology/#ldp-synchronization-before-ldp">metrics in the LSDB</a>.</p>
+<h3 id="juniper-crpd">Juniper cRPD<a class="headerlink" href="#juniper-crpd" title="Permanent link">&para;</a></h3>
+<p>Junos groups use wildcards in angle brackets. <code>&lt;eth*&gt;</code> matches the transport interfaces and <code>&lt;*&gt;</code> matches any instance name.</p>
+<div class="highlight"><span class="filename">ISP1-P3, Juniper cRPD: group ISP-G</span><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>set groups ISP-G protocols isis interface lo level 2 metric 180
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>set groups ISP-G protocols isis interface lo level 2 ipv6-unicast-metric 280
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>set groups ISP-G protocols isis interface lo passive
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>set groups ISP-G protocols isis interface &lt;eth*&gt; ldp-synchronization
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>set groups ISP-G protocols isis interface &lt;eth*&gt; level 2 metric 180
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>set groups ISP-G protocols isis interface &lt;eth*&gt; level 2 ipv6-unicast-metric 280
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>set groups ISP-G protocols isis interface &lt;eth*&gt; hello-padding disable
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>set groups ISP-G protocols isis interface &lt;eth*&gt; point-to-point
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>set groups ISP-G protocols isis level 1 disable
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>set groups ISP-G protocols isis level 2 wide-metrics-only
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>set groups ISP-G protocols isis topologies ipv6-unicast
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>set groups ISP-G protocols isis overload timeout 180
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>set groups ISP-G protocols isis-instance &lt;*&gt; interface lo level 2 metric 180
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>set groups ISP-G protocols isis-instance &lt;*&gt; interface lo level 2 ipv6-unicast-metric 280
+<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>set groups ISP-G protocols isis-instance &lt;*&gt; interface lo passive
+<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>set groups ISP-G protocols isis-instance &lt;*&gt; interface &lt;eth*&gt; ldp-synchronization
+<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>set groups ISP-G protocols isis-instance &lt;*&gt; interface &lt;eth*&gt; level 2 metric 180
+<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>set groups ISP-G protocols isis-instance &lt;*&gt; interface &lt;eth*&gt; level 2 ipv6-unicast-metric 280
+<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>set groups ISP-G protocols isis-instance &lt;*&gt; interface &lt;eth*&gt; hello-padding disable
+<a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>set groups ISP-G protocols isis-instance &lt;*&gt; interface &lt;eth*&gt; point-to-point
+<a id="__codelineno-1-21" name="__codelineno-1-21" href="#__codelineno-1-21"></a>set groups ISP-G protocols isis-instance &lt;*&gt; level 1 disable
+<a id="__codelineno-1-22" name="__codelineno-1-22" href="#__codelineno-1-22"></a>set groups ISP-G protocols isis-instance &lt;*&gt; level 2 wide-metrics-only
+<a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a>set groups ISP-G protocols isis-instance &lt;*&gt; topologies ipv6-unicast
+<a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a>set groups ISP-G protocols isis-instance &lt;*&gt; overload timeout 180
+</code></pre></div>
+<p><a download href="../configs/isp1-p3-crpd-isp-g-group.txt">Download this configuration</a></p>
+<figure class="mc-shot" id="figure-06">
+<figcaption><small>Figure 06</small>ISP-G on ISP1-P3, Juniper cRPD</figcaption>
+<div class="mc-canvas" tabindex="0">
+<p><a class="mc-zoom" href="../../../../assets/figures/sapphire-isis/p3-crpd-isp-g-group.png"><img alt="Terminal output of show configuration groups ISP-G in set format on ISP1-P3." loading="lazy" src="../../../../assets/figures/sapphire-isis/p3-crpd-isp-g-group.png" /></a></p>
+</div>
+</figure>
+<p>The same statements appear twice. <code>protocols isis</code> is the default instance and <code>protocols isis-instance</code> holds the named ones. They are different hierarchies, and a group written for the first one gives nothing to the second. I found that out when I <a href="../troubleshooting/#case-4-group-inheritance-after-migrating-pe1">migrated ISP1-PE1</a>.</p>
+<h3 id="what-each-statement-does">What each statement does<a class="headerlink" href="#what-each-statement-does" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Purpose</th>
+<th>Cisco IOS XR</th>
+<th>Juniper cRPD</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Level 2 only</td>
+<td><code>is-type level-2-only</code></td>
+<td><code>level 1 disable</code></td>
+</tr>
+<tr>
+<td>Wide metrics</td>
+<td><code>metric-style wide</code>, in each address family</td>
+<td><code>level 2 wide-metrics-only</code></td>
+</tr>
+<tr>
+<td>IPv6 topology</td>
+<td><code>address-family ipv6 unicast</code>, in the instance and on each interface</td>
+<td><code>topologies ipv6-unicast</code></td>
+</tr>
+<tr>
+<td>IPv4 link metric</td>
+<td><code>metric 280 level 2</code> under IPv4</td>
+<td><code>level 2 metric 180</code></td>
+</tr>
+<tr>
+<td>IPv6 link metric</td>
+<td><code>metric 280 level 2</code> under IPv6</td>
+<td><code>level 2 ipv6-unicast-metric 280</code></td>
+</tr>
+<tr>
+<td>Point-to-point</td>
+<td><code>point-to-point</code></td>
+<td><code>point-to-point</code></td>
+</tr>
+<tr>
+<td>Hello padding off</td>
+<td><code>hello-padding disable</code></td>
+<td><code>hello-padding disable</code></td>
+</tr>
+<tr>
+<td>Advertise the loopback without adjacencies</td>
+<td><code>passive</code></td>
+<td><code>interface lo passive</code></td>
+</tr>
+<tr>
+<td>Overload at startup</td>
+<td><code>set-overload-bit on-startup 180 level 2</code></td>
+<td><code>overload timeout 180</code></td>
+</tr>
+<tr>
+<td>LDP synchronization</td>
+<td><code>mpls ldp sync level 2</code> under IPv4</td>
+<td><code>ldp-synchronization</code> on the interface</td>
+</tr>
+<tr>
+<td>LDP on IS-IS interfaces</td>
+<td><code>mpls ldp auto-config</code></td>
+<td>Not in this group</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>IPv6 topology.</strong> On IOS XR, a separate IPv6 topology is the default, and <code>single-topology</code> would turn it off. On Junos the default is the opposite, and <code>topologies ipv6-unicast</code> turns the separate topology on. One line on cRPD does what the absence of a line does on IOS XR.</li>
+<li><strong>Wide metrics.</strong> Narrow metrics stop at 63 per link, so neither 180 nor 280 would fit. Multi-Topology advertisements already use the wide format.</li>
+<li><strong>Point-to-point.</strong> The links are Ethernet, but each has two routers. This removes the DIS election and the pseudonode LSP that a broadcast link would add to the database.</li>
+<li><strong>Hello padding.</strong> Padded hellos fill the MTU and expose an MTU mismatch, because the adjacency does not form. Without padding I lose that check, so I have to verify the MTU another way once labels are on the links. The <a href="../../../../setup/#initial-validation">initial validation</a> already found one mismatch in a pilot.</li>
+<li><strong>Overload.</strong> For 180 seconds after startup the router asks the others not to use it for transit, while its own prefixes stay reachable. This gives LDP and BGP time to come up once they exist. All the LSPs in the IOS XR captures show the overload bit at 0, so none was in that window.</li>
+<li><strong>LDP synchronization.</strong> If a link has an IGP adjacency but no LDP session, it is advertised with the highest usable metric. This keeps labeled traffic away from a link that cannot switch it. It is already active, and LDP is not, which has a visible effect today.</li>
+</ul>
+<h2 id="instances-on-a-boundary-router">Instances on a boundary router<a class="headerlink" href="#instances-on-a-boundary-router" title="Permanent link">&para;</a></h2>
+<p>With the group in place, a boundary router needs very little. ISP1-P1 on IOS XR and ISP1-P3 on cRPD have the same role: both join EDGE-1 to BACKBONE.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">ISP1-P1, Cisco IOS XR</label><label for="__tabbed_1_2">ISP1-P3, Juniper cRPD</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><span class="filename">ISP1-P1, Cisco IOS XR: router isis</span><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>router isis EDGE-1
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a> apply-group ISP-G
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a> net 49.0001.0010.0140.0010.0021.00
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a> interface Loopback0
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a> !
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a> interface GigabitEthernet0/0/0/0
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a> !
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a> interface GigabitEthernet0/0/0/1
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a> !
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>!
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a>router isis BACKBONE
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a> apply-group ISP-G
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a> net 49.0001.0010.0140.0010.0021.00
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a> interface Loopback0
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a> !
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a> interface GigabitEthernet0/0/0/2
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a> !
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a> interface GigabitEthernet0/0/0/3
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a> !
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a> interface GigabitEthernet0/0/0/4
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a> !
+<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a> interface GigabitEthernet0/0/0/5
+<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a> !
+<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>!
+</code></pre></div>
+<p><a download href="../configs/isp1-p1-iosxr-isis.txt">Download this configuration</a></p>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><span class="filename">ISP1-P3, Juniper cRPD: protocols</span><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>set protocols isis-instance EDGE-1 apply-groups ISP-G
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>set protocols isis-instance EDGE-1 interface eth1
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>set protocols isis-instance EDGE-1 interface eth2
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>set protocols isis-instance EDGE-1 interface lo passive
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>set protocols isis-instance EDGE-1 net 49.0001.0101.4001.0023.00
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>set protocols isis-instance BACKBONE apply-groups ISP-G
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>set protocols isis-instance BACKBONE interface eth3
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>set protocols isis-instance BACKBONE interface eth4
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>set protocols isis-instance BACKBONE interface eth5
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>set protocols isis-instance BACKBONE interface lo passive
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>set protocols isis-instance BACKBONE net 49.0001.0101.4001.0023.00
+</code></pre></div>
+<p><a download href="../configs/isp1-p3-crpd-isis.txt">Download this configuration</a></p>
+</div>
+</div>
+</div>
+<ul>
+<li>The NET is the same in both instances.</li>
+<li>The loopback is in both. Every other interface is in only one.</li>
+<li><code>apply-group</code> (IOS XR) and <code>apply-groups</code> (Junos) sit inside each instance, so the group applies there and nowhere else.</li>
+</ul>
+<figure class="mc-shot" id="figure-07">
+<figcaption><small>Figure 07</small>EDGE-1 and BACKBONE on ISP1-P1</figcaption>
+<div class="mc-canvas" tabindex="0">
+<p><a class="mc-zoom" href="../../../../assets/figures/sapphire-isis/p1-iosxr-edge1-backbone-config.png"><img alt="Running configuration of both IS-IS instances on ISP1-P1." loading="lazy" src="../../../../assets/figures/sapphire-isis/p1-iosxr-edge1-backbone-config.png" /></a></p>
+</div>
+</figure>
+<p>EDGE-1 has the two links toward the PEs. BACKBONE has four: ISP1-P2, ISP1-P3, ISP1-P5 and ISP1-RR1.</p>
+<h2 id="checking-what-was-inherited">Checking what was inherited<a class="headerlink" href="#checking-what-was-inherited" title="Permanent link">&para;</a></h2>
+<p>The short configuration is easy to read, but it hides what the router is really using. Before I trust it, I expand the inheritance.</p>
+<figure class="mc-shot" id="figure-08">
+<figcaption><small>Figure 08</small>Explicit and inherited configuration on ISP1-P3</figcaption>
+<div class="mc-canvas" tabindex="0">
+<p><a class="mc-zoom" href="../../../../assets/figures/sapphire-isis/p3-crpd-edge1-backbone-inheritance.png"><img alt="Set-format configuration of ISP1-P3 followed by the same configuration with group inheritance expanded." loading="lazy" src="../../../../assets/figures/sapphire-isis/p3-crpd-edge1-backbone-inheritance.png" /></a></p>
+</div>
+</figure>
+<p>The upper half is what I typed. The lower half, from <code>display inheritance no-comments</code>, is what applies. Each <code>eth</code> interface now has both metrics, <code>ldp-synchronization</code>, <code>hello-padding disable</code> and <code>point-to-point</code>, and the instance has <code>level 1 disable</code>, <code>topologies ipv6-unicast</code> and the overload timer. The capture ends partway through BACKBONE.</p>
+<p>If a group does not match, the upper half looks exactly the same and the lower half comes out almost empty. On IOS XR the equivalent is <code>show running-config inheritance</code>.</p>
+<h2 id="pe-and-asbr-routers">PE and ASBR routers<a class="headerlink" href="#pe-and-asbr-routers" title="Permanent link">&para;</a></h2>
+<p>These routers run a single instance, so the configuration is even shorter.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:3"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><input id="__tabbed_2_3" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">ISP1-PE2, Cisco IOS XR</label><label for="__tabbed_2_2">ISP1-ASBR1, Cisco IOS XR</label><label for="__tabbed_2_3">ISP1-ASBR2, Juniper cRPD</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><span class="filename">ISP1-PE2, Cisco IOS XR: router isis</span><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>router isis EDGE-1
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a> apply-group ISP-G
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a> net 49.0001.0010.0140.0010.0012.00
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a> interface Loopback0
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a> !
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a> interface GigabitEthernet0/0/0/0
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a> !
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a> interface GigabitEthernet0/0/0/1
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a> !
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>!
+</code></pre></div>
+<p><a download href="../configs/isp1-pe2-iosxr-isis.txt">Download this configuration</a></p>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><span class="filename">ISP1-ASBR1, Cisco IOS XR: router isis</span><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>router isis EDGE-2
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a> apply-group ISP-G
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a> net 49.0001.0010.0140.0010.0031.00
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a> interface Loopback0
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a> !
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a> interface GigabitEthernet0/0/0/0
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a> !
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>!
+</code></pre></div>
+<p><a download href="../configs/isp1-asbr1-iosxr-isis.txt">Download this configuration</a></p>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><span class="filename">ISP1-ASBR2, Juniper cRPD: protocols</span><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>set protocols isis-instance EDGE-2 apply-groups ISP-G
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>set protocols isis-instance EDGE-2 interface eth1
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>set protocols isis-instance EDGE-2 interface lo passive
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>set protocols isis-instance EDGE-2 net 49.0001.0101.4001.0032.00
+</code></pre></div>
+<p><a download href="../configs/isp1-asbr2-crpd-isis.txt">Download this configuration</a></p>
+</div>
+</div>
+</div>
+<p>For ISP1-PE1 I only have the inherited view:</p>
+<details class="abstract">
+<summary>ISP1-PE1, Juniper cRPD: display inheritance no-comments</summary>
+<div class="highlight"><span class="filename">ISP1-PE1, Juniper cRPD: display inheritance no-comments</span><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>isis-instance EDGE-1 {
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>    interface eth1 {
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>        ldp-synchronization;
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>        level 2 {
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>            metric 180;
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>            ipv6-unicast-metric 280;
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>        }
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>        hello-padding disable;
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>        point-to-point;
+<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>    }
+<a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a>    interface eth2 {
+<a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a>        ldp-synchronization;
+<a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a>        level 2 {
+<a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a>            metric 180;
+<a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a>            ipv6-unicast-metric 280;
+<a id="__codelineno-7-16" name="__codelineno-7-16" href="#__codelineno-7-16"></a>        }
+<a id="__codelineno-7-17" name="__codelineno-7-17" href="#__codelineno-7-17"></a>        hello-padding disable;
+<a id="__codelineno-7-18" name="__codelineno-7-18" href="#__codelineno-7-18"></a>        point-to-point;
+<a id="__codelineno-7-19" name="__codelineno-7-19" href="#__codelineno-7-19"></a>    }
+<a id="__codelineno-7-20" name="__codelineno-7-20" href="#__codelineno-7-20"></a>    interface lo {
+<a id="__codelineno-7-21" name="__codelineno-7-21" href="#__codelineno-7-21"></a>        level 2 {
+<a id="__codelineno-7-22" name="__codelineno-7-22" href="#__codelineno-7-22"></a>            metric 180;
+<a id="__codelineno-7-23" name="__codelineno-7-23" href="#__codelineno-7-23"></a>            ipv6-unicast-metric 280;
+<a id="__codelineno-7-24" name="__codelineno-7-24" href="#__codelineno-7-24"></a>        }
+<a id="__codelineno-7-25" name="__codelineno-7-25" href="#__codelineno-7-25"></a>        passive;
+<a id="__codelineno-7-26" name="__codelineno-7-26" href="#__codelineno-7-26"></a>    }
+<a id="__codelineno-7-27" name="__codelineno-7-27" href="#__codelineno-7-27"></a>    level 1 disable;
+<a id="__codelineno-7-28" name="__codelineno-7-28" href="#__codelineno-7-28"></a>    level 2 wide-metrics-only;
+<a id="__codelineno-7-29" name="__codelineno-7-29" href="#__codelineno-7-29"></a>    topologies ipv6-unicast;
+<a id="__codelineno-7-30" name="__codelineno-7-30" href="#__codelineno-7-30"></a>    overload timeout 180;
+<a id="__codelineno-7-31" name="__codelineno-7-31" href="#__codelineno-7-31"></a>    net 49.0001.0101.4001.0011.00;
+<a id="__codelineno-7-32" name="__codelineno-7-32" href="#__codelineno-7-32"></a>}
+</code></pre></div>
+<p><a download href="../configs/isp1-pe1-crpd-isis-inherited.txt">Download this configuration</a></p>
+</details>
+<h2 id="route-reflectors">Route reflectors<a class="headerlink" href="#route-reflectors" title="Permanent link">&para;</a></h2>
+<p>The route reflectors do not use <code>ISP-G</code>. They need different metrics, they have one link each, and they will not forward labeled traffic, so LDP synchronization would only push their link to the maximum metric for no benefit. I configured them explicitly, without LDP synchronization or the overload timer.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">ISP1-RR1, Cisco IOS XR</label><label for="__tabbed_3_2">ISP1-RR2, Juniper cRPD</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><span class="filename">ISP1-RR1, Cisco IOS XR: router isis</span><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>router isis RR
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a> is-type level-2-only
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a> net 49.0001.0001.0000.0100.0091.00
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a> address-family ipv4 unicast
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>  metric-style wide
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a> !
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a> address-family ipv6 unicast
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a>  metric-style wide
+<a id="__codelineno-8-9" name="__codelineno-8-9" href="#__codelineno-8-9"></a> !
+<a id="__codelineno-8-10" name="__codelineno-8-10" href="#__codelineno-8-10"></a> interface Loopback0
+<a id="__codelineno-8-11" name="__codelineno-8-11" href="#__codelineno-8-11"></a>  passive
+<a id="__codelineno-8-12" name="__codelineno-8-12" href="#__codelineno-8-12"></a>  address-family ipv4 unicast
+<a id="__codelineno-8-13" name="__codelineno-8-13" href="#__codelineno-8-13"></a>   metric 200 level 2
+<a id="__codelineno-8-14" name="__codelineno-8-14" href="#__codelineno-8-14"></a>  !
+<a id="__codelineno-8-15" name="__codelineno-8-15" href="#__codelineno-8-15"></a>  address-family ipv6 unicast
+<a id="__codelineno-8-16" name="__codelineno-8-16" href="#__codelineno-8-16"></a>   metric 400 level 2
+<a id="__codelineno-8-17" name="__codelineno-8-17" href="#__codelineno-8-17"></a>  !
+<a id="__codelineno-8-18" name="__codelineno-8-18" href="#__codelineno-8-18"></a> !
+<a id="__codelineno-8-19" name="__codelineno-8-19" href="#__codelineno-8-19"></a> interface GigabitEthernet0/0/0/0
+<a id="__codelineno-8-20" name="__codelineno-8-20" href="#__codelineno-8-20"></a>  point-to-point
+<a id="__codelineno-8-21" name="__codelineno-8-21" href="#__codelineno-8-21"></a>  hello-padding disable
+<a id="__codelineno-8-22" name="__codelineno-8-22" href="#__codelineno-8-22"></a>  address-family ipv4 unicast
+<a id="__codelineno-8-23" name="__codelineno-8-23" href="#__codelineno-8-23"></a>   metric 200 level 2
+<a id="__codelineno-8-24" name="__codelineno-8-24" href="#__codelineno-8-24"></a>  !
+<a id="__codelineno-8-25" name="__codelineno-8-25" href="#__codelineno-8-25"></a>  address-family ipv6 unicast
+<a id="__codelineno-8-26" name="__codelineno-8-26" href="#__codelineno-8-26"></a>   metric 400 level 2
+<a id="__codelineno-8-27" name="__codelineno-8-27" href="#__codelineno-8-27"></a>  !
+<a id="__codelineno-8-28" name="__codelineno-8-28" href="#__codelineno-8-28"></a> !
+<a id="__codelineno-8-29" name="__codelineno-8-29" href="#__codelineno-8-29"></a>!
+</code></pre></div>
+<p><a download href="../configs/isp1-rr1-iosxr-isis.txt">Download this configuration</a></p>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><span class="filename">ISP1-RR2, Juniper cRPD: protocols</span><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>set protocols isis-instance RR interface eth1 level 2 metric 200
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>set protocols isis-instance RR interface eth1 level 2 ipv6-unicast-metric 400
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>set protocols isis-instance RR interface eth1 hello-padding disable
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>set protocols isis-instance RR interface eth1 point-to-point
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>set protocols isis-instance RR interface lo level 2 metric 200
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>set protocols isis-instance RR interface lo level 2 ipv6-unicast-metric 400
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>set protocols isis-instance RR interface lo passive
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>set protocols isis-instance RR level 1 disable
+<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>set protocols isis-instance RR level 2 wide-metrics-only
+<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>set protocols isis-instance RR topologies ipv6-unicast
+<a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a>set protocols isis-instance RR net 49.0001.0001.0000.0100.0092.00
+</code></pre></div>
+<p><a download href="../configs/isp1-rr2-crpd-isis.txt">Download this configuration</a></p>
+</div>
+</div>
+</div>
+<p>ISP1-RR1 is also the clearest view of what a full IOS XR interface needs without a group: each address family enabled on the interface, with its own metric.</p>
+<figure class="mc-shot" id="figure-09">
+<figcaption><small>Figure 09</small>ISP1-RR1 configuration and neighbor</figcaption>
+<div class="mc-canvas" tabindex="0">
+<p><a class="mc-zoom" href="../../../../assets/figures/sapphire-isis/rr1-iosxr-config-neighbor.png"><img alt="Running IS-IS configuration of ISP1-RR1 and its adjacency with ISP1-P1." loading="lazy" src="../../../../assets/figures/sapphire-isis/rr1-iosxr-config-neighbor.png" /></a></p>
+</div>
+</figure>
+<p>ISP1-P1 is up on <code>Gi0/0/0/0</code> with both topologies. Its area is <code>49.0001.0010</code> and the one on ISP1-RR1 is <code>49.0001.0001</code>, which is fine for Level 2.</p>
+<figure class="mc-shot" id="figure-10">
+<figcaption><small>Figure 10</small>ISP1-RR2 configuration and adjacency</figcaption>
+<div class="mc-canvas" tabindex="0">
+<p><a class="mc-zoom" href="../../../../assets/figures/sapphire-isis/rr2-crpd-config-adjacency.png"><img alt="IS-IS configuration of ISP1-RR2 in set format and its adjacency with ISP1-P2." loading="lazy" src="../../../../assets/figures/sapphire-isis/rr2-crpd-config-adjacency.png" /></a></p>
+</div>
+</figure>
+<p>ISP1-P2 is up on <code>eth1</code> with <code>Unicast</code> and <code>IPV6-Unicast</code>. Both route reflectors use the instance name <code>RR</code> while their neighbors use <code>BACKBONE</code>.</p>
+<h2 id="scope-of-these-blocks">Scope of these blocks<a class="headerlink" href="#scope-of-these-blocks" title="Permanent link">&para;</a></h2>
+<p>Each block describes the router named in its title. ISP1-P2, ISP1-P4 and ISP1-P5 are not included yet, and neither is the <code>ISP-G</code> group on the remaining routers.</p>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Design">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Design
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../multi-topology/" class="md-footer__link md-footer__link--next" aria-label="Next: Multi-Topology">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Multi-Topology
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      &copy; 2026 Daniel Fonque <span class="mc-brand">/ Daftiel</span> &middot; <a href="https://danielfonque.com" target="_blank" rel="noopener">danielfonque.com</a> &middot; <a href="https://danielfonque.com/projects/" target="_blank" rel="noopener">Engineering Projects</a>
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "navigation.tracking", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate", "content.tabs.link"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../../assets/zoom.js"></script>
+      
+    
+  </body>
+</html>

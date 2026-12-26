@@ -1,0 +1,4 @@
+set protocols isis-instance EDGE-2 apply-groups ISP-G
+set protocols isis-instance EDGE-2 interface eth1
+set protocols isis-instance EDGE-2 interface lo passive
+set protocols isis-instance EDGE-2 net 49.0001.0101.4001.0032.00

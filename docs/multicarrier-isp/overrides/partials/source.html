@@ -1,0 +1,9 @@
+{#- Replaces the repository link of the theme with the author's website. Shown in the header and in the mobile menu. -#}
+<a href="{{ config.repo_url }}" title="Daniel Fonque's website" aria-label="Daniel Fonque's website, {{ config.repo_name }}" class="md-source mc-site" target="_blank" rel="noopener">
+  <div class="md-source__icon md-icon">
+    {% include ".icons/material/web.svg" %}
+  </div>
+  <div class="md-source__repository">
+    {{ config.repo_name }}
+  </div>
+</a>

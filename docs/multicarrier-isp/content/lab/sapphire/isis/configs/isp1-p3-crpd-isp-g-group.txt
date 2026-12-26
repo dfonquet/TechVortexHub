@@ -1,0 +1,24 @@
+set groups ISP-G protocols isis interface lo level 2 metric 180
+set groups ISP-G protocols isis interface lo level 2 ipv6-unicast-metric 280
+set groups ISP-G protocols isis interface lo passive
+set groups ISP-G protocols isis interface <eth*> ldp-synchronization
+set groups ISP-G protocols isis interface <eth*> level 2 metric 180
+set groups ISP-G protocols isis interface <eth*> level 2 ipv6-unicast-metric 280
+set groups ISP-G protocols isis interface <eth*> hello-padding disable
+set groups ISP-G protocols isis interface <eth*> point-to-point
+set groups ISP-G protocols isis level 1 disable
+set groups ISP-G protocols isis level 2 wide-metrics-only
+set groups ISP-G protocols isis topologies ipv6-unicast
+set groups ISP-G protocols isis overload timeout 180
+set groups ISP-G protocols isis-instance <*> interface lo level 2 metric 180
+set groups ISP-G protocols isis-instance <*> interface lo level 2 ipv6-unicast-metric 280
+set groups ISP-G protocols isis-instance <*> interface lo passive
+set groups ISP-G protocols isis-instance <*> interface <eth*> ldp-synchronization
+set groups ISP-G protocols isis-instance <*> interface <eth*> level 2 metric 180
+set groups ISP-G protocols isis-instance <*> interface <eth*> level 2 ipv6-unicast-metric 280
+set groups ISP-G protocols isis-instance <*> interface <eth*> hello-padding disable
+set groups ISP-G protocols isis-instance <*> interface <eth*> point-to-point
+set groups ISP-G protocols isis-instance <*> level 1 disable
+set groups ISP-G protocols isis-instance <*> level 2 wide-metrics-only
+set groups ISP-G protocols isis-instance <*> topologies ipv6-unicast
+set groups ISP-G protocols isis-instance <*> overload timeout 180

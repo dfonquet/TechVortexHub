@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Daniel Fonque" />
+  <meta name="description" content="Study environments by Daniel Fonque for Cisco and Juniper Service Provider technologies: CCIE SP Master Lab, NetOps automation, EVE-NG library and JNCIE-SP Master Lab." />
+  <title>Certification Labs | Daniel Fonque</title>
+  <link rel="canonical" href="https://danielfonque.com/certification-labs/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Certification Labs | Daniel Fonque" />
+  <meta property="og:description" content="Study environments by Daniel Fonque for Cisco and Juniper Service Provider technologies: CCIE SP Master Lab, NetOps automation, EVE-NG library and JNCIE-SP Master Lab." />
+  <meta property="og:url" content="https://danielfonque.com/certification-labs/" />
+  <meta property="og:image" content="https://danielfonque.com/img/DATA_8.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="../Projects/styles.css?v=20260910b" />
+  <link rel="stylesheet" href="../site-shared.css?v=20260910b" />
+  <link rel="stylesheet" href="../site-editorial.css?v=20261225c" />
+</head>
+
+<body class="site-index portfolio">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <!-- Private visitor analytics via Web-Stat. -->
+  <span id="wts2217668" class="web-stat-hidden" aria-hidden="true"></span>
+  <script src="../web-stat.js?v=20260710b"></script>
+  <noscript><img class="web-stat-hidden" src="https://app.ardalio.com/7/4/2217668.png" alt="" /></noscript>
+
+  <header class="site-header">
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="brand" href="../" aria-label="Daftiel home">daftiel<span aria-hidden="true">.</span></a>
+      <div class="nav-links">
+        <a href="../">Home</a>
+        <a href="../Projects/projects.html">Projects</a>
+        <a href="../Projects/">Engineering Projects</a>
+        <a href="../Blog/blog.html">Blog</a>
+        <a href="../Blog/archive.html">Archive</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="page">
+    <header class="hero">
+      <h1>Certification Labs</h1>
+      <p>Study environments for Cisco and Juniper Service Provider technologies. They are practice material, separate from my <a class="text-link" href="../Projects/">Engineering Projects</a>.</p>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <article class="entry">
+        <h2>CCIE SP Master Lab</h2>
+        <div>
+          <p>A reproducible Service Provider study platform for routing, VPN services, and failure testing. Master, Inter-AS, and SRv6 profiles include generated topologies, validation tooling, and documented operating procedures.</p>
+          <p class="technologies">Containerlab · XRd · IOL-XE · IS-IS · SR-MPLS · MP-BGP · IPv4/IPv6</p>
+          <div class="entry-links"><a class="text-link" href="https://github.com/dfonquet/ccie-sp-master-lab" target="_blank" rel="noopener noreferrer">Repository <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </article>
+      <article class="entry">
+        <h2>CCIE-SP NetOps Automation</h2>
+        <div>
+          <p>IOS XR lab automation for repeatable configuration changes and operational evidence. Includes Jinja2 templates, Ansible workflows, state collection, pyATS validation scaffolding, and GitHub Actions CI/CD.</p>
+          <p class="technologies">Python · Ansible · Jinja2 · pyATS · GitHub Actions</p>
+          <div class="entry-links"><a class="text-link" href="../Blog/ios-xr-network-state-collection-engine.html">Engineering notes</a><a class="text-link" href="https://github.com/dfonquet/CCIE-SP-NetOps-Automation" target="_blank" rel="noopener noreferrer">Repository <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </article>
+      <article class="entry">
+        <h2>EVE-NG Lab Library</h2>
+        <div>
+          <p>The earlier EVE-NG backbone lab: full device configurations, feature notes and a topology export, without vendor images. It follows the CCIE SP v5 blueprint.</p>
+          <div class="entry-links"><a class="text-link" href="../Projects/ccie-sp-labs.html">Open the library</a><a class="text-link" href="https://www.cisco.com/c/dam/en_us/training-events/le31/le46/cln/marketing/exam-topics/CCIE-Service-Provider-v5-Exam-Topics.pdf" target="_blank" rel="noopener noreferrer">CCIE SP v5 blueprint <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </article>
+      <article class="entry">
+        <h2>JNCIE-SP Master Lab</h2>
+        <div>
+          <p>An independently developed Junos/vMX platform aligned with public JNCIE-SP objectives. Deterministic topology generation, IS-IS baselines, and routing-policy exercises support study and troubleshooting. Runtime acceptance of the full profile is still pending. Unaffiliated with Juniper’s official exam lab.</p>
+          <p class="technologies">Junos · vMX · Containerlab · IS-IS · Python</p>
+          <div class="entry-links"><a class="text-link" href="https://github.com/dfonquet/jncie-sp-master-lab" target="_blank" rel="noopener noreferrer">Repository <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </article>
+      <article class="entry">
+        <h2>NetLab-Core</h2>
+        <div>
+          <p>Supporting infrastructure for these labs: a reusable Ubuntu automation host for EVE-NG. The notes cover the golden-image build, the QCOW2 conversion, tooling choices, and lab integration.</p>
+          <p class="technologies">Ubuntu · QCOW2 · EVE-NG</p>
+          <div class="entry-links"><a class="text-link" href="../Blog/netlab-core-eve-ng-golden-image.html">Build notes</a></div>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <p>© 2026 Daniel Fonque <span> / Daftiel</span></p>
+    <a class="text-link" href="../#contact">Let’s connect <span aria-hidden="true">↗</span></a>
+  </footer>
+</body>
+</html>

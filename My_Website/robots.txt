@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dfonquet.github.io/TechVortexHub/My_Website/sitemap.xml
+Sitemap: https://danielfonque.com/sitemap.xml
+Sitemap: https://danielfonque.com/labs/multicarrier-isp/sitemap.xml

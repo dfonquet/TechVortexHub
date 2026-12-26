@@ -1,0 +1,10 @@
+router isis EDGE-1
+ apply-group ISP-G
+ net 49.0001.0010.0140.0010.0012.00
+ interface Loopback0
+ !
+ interface GigabitEthernet0/0/0/0
+ !
+ interface GigabitEthernet0/0/0/1
+ !
+!

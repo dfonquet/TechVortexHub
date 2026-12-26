@@ -1,0 +1,32 @@
+isis-instance EDGE-1 {
+    interface eth1 {
+        ldp-synchronization;
+        level 2 {
+            metric 180;
+            ipv6-unicast-metric 280;
+        }
+        hello-padding disable;
+        point-to-point;
+    }
+    interface eth2 {
+        ldp-synchronization;
+        level 2 {
+            metric 180;
+            ipv6-unicast-metric 280;
+        }
+        hello-padding disable;
+        point-to-point;
+    }
+    interface lo {
+        level 2 {
+            metric 180;
+            ipv6-unicast-metric 280;
+        }
+        passive;
+    }
+    level 1 disable;
+    level 2 wide-metrics-only;
+    topologies ipv6-unicast;
+    overload timeout 180;
+    net 49.0001.0101.4001.0011.00;
+}

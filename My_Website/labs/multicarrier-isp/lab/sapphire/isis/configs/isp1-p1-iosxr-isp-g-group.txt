@@ -1,0 +1,33 @@
+group ISP-G
+ router isis '.*'
+  set-overload-bit on-startup 180 level 2
+  is-type level-2-only
+  address-family ipv4 unicast
+   metric-style wide
+   mpls ldp auto-config
+  !
+  address-family ipv6 unicast
+   metric-style wide
+  !
+  interface 'Loopback.*'
+   passive
+   address-family ipv4 unicast
+    metric 180 level 2
+   !
+   address-family ipv6 unicast
+    metric 280 level 2
+   !
+  !
+  interface 'GigabitEthernet.*'
+   point-to-point
+   hello-padding disable
+   address-family ipv4 unicast
+    metric 280 level 2
+    mpls ldp sync level 2
+   !
+   address-family ipv6 unicast
+    metric 280 level 2
+   !
+  !
+ !
+end-group
