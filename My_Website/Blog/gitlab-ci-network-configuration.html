@@ -9,11 +9,11 @@
     content="Network automation lab using GitLab CI/CD, Ansible, CSV as source of truth, and Cisco IOS routers to deploy interface configuration changes through a pipeline."
   />
   <title>Building a GitLab CI Pipeline for Network Configuration | Daniel Fonque</title>
-  <link rel="canonical" href="https://danielfonque.com/Blog/gitlab-ci-network-configuration.html" />
+  <link rel="canonical" href="https://danielfonque.com/Blog/gitlab-ci-network-configuration" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Building a GitLab CI Pipeline for Network Configuration" />
   <meta property="og:description" content="Network automation lab using GitLab CI/CD, Ansible, CSV as source of truth, and Cisco IOS routers to deploy interface configuration changes through a pipeline." />
-  <meta property="og:url" content="https://danielfonque.com/Blog/gitlab-ci-network-configuration.html" />
+  <meta property="og:url" content="https://danielfonque.com/Blog/gitlab-ci-network-configuration" />
   <meta property="og:image" content="https://danielfonque.com/Blog/img/gitlab-ci-network-config/01-gitlab-home.png" />
   <meta property="article:author" content="Daniel Fonque Torres" />
   <meta property="article:published_time" content="2026-07-16" />
@@ -22,7 +22,7 @@
   <meta name="twitter:description" content="A Cisco U style automation lab where CSV, GitLab CI/CD, and Ansible turn a manual router change into a repeatable pipeline." />
   <meta name="twitter:image" content="https://danielfonque.com/Blog/img/gitlab-ci-network-config/01-gitlab-home.png" />
   <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"BlogPosting","headline":"Building a GitLab CI Pipeline for Network Configuration","datePublished":"2026-07-16","author":{"@type":"Person","name":"Daniel Fonque Torres"},"image":"https://danielfonque.com/Blog/img/gitlab-ci-network-config/01-gitlab-home.png","url":"https://danielfonque.com/Blog/gitlab-ci-network-configuration.html","description":"Network automation lab using GitLab CI/CD, Ansible, CSV as source of truth, and Cisco IOS routers to deploy interface configuration changes through a pipeline."}
+    {"@context":"https://schema.org","@type":"BlogPosting","headline":"Building a GitLab CI Pipeline for Network Configuration","datePublished":"2026-07-16","author":{"@type":"Person","name":"Daniel Fonque Torres"},"image":"https://danielfonque.com/Blog/img/gitlab-ci-network-config/01-gitlab-home.png","url":"https://danielfonque.com/Blog/gitlab-ci-network-configuration","description":"Network automation lab using GitLab CI/CD, Ansible, CSV as source of truth, and Cisco IOS routers to deploy interface configuration changes through a pipeline."}
   </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -38,10 +38,11 @@
     crossorigin="anonymous"
   />
   <link rel="stylesheet" href="gitlab-ci-network-configuration.css?v=20260717b" />
-  <link rel="stylesheet" href="../site-editorial.css?v=20261226b" />
+  <link rel="stylesheet" href="../site-editorial.css?v=20261226c" />
 </head>
 
 <body class="automation-article">
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <!-- Private visitor analytics via Web-Stat. -->
   <span id="wts2217668" class="web-stat-hidden" aria-hidden="true"></span>
   <script src="../web-stat.js?v=20260710b"></script>
@@ -57,6 +58,7 @@
       <a href="blog.html">Blog</a>
     </nav>
 
+    <main id="main-content" tabindex="-1">
     <article class="article-shell">
       <header class="article-hero">
         <span class="status">Network Automation</span>
@@ -73,7 +75,7 @@
       </header>
 
       <figure class="article-cover">
-        <img src="img/gitlab-ci-network-config/01-gitlab-home.png" alt="GitLab lab environment opened from the Cisco U jump host" loading="eager" decoding="async" />
+        <img src="img/gitlab-ci-network-config/01-gitlab-home.webp" alt="GitLab lab environment opened from the Cisco U jump host" decoding="async" width="1600" height="895" fetchpriority="high" />
         <figcaption>GitLab was the control point for the lab: repository, pipeline, runner, and deployment evidence.</figcaption>
       </figure>
 
@@ -118,13 +120,13 @@
         <div class="row g-3">
           <div class="col-lg-6">
             <figure class="article-image">
-              <img src="img/gitlab-ci-network-config/02-inventory-yml.png" alt="GitLab inventory.yml with Cisco IOS hosts and Ansible connection variables" loading="lazy" decoding="async" />
+              <img src="img/gitlab-ci-network-config/02-inventory-yml.webp" alt="GitLab inventory.yml with Cisco IOS hosts and Ansible connection variables" loading="lazy" decoding="async" width="990" height="687" />
               <figcaption><code>inventory.yml</code> defined R1, R2, R3 and the Ansible network connection settings for the lab.</figcaption>
             </figure>
           </div>
           <div class="col-lg-6">
             <figure class="article-image">
-              <img src="img/gitlab-ci-network-config/03-interfaces-csv.png" alt="GitLab interfaces.csv preview with device, interface, description, and IP address columns" loading="lazy" decoding="async" />
+              <img src="img/gitlab-ci-network-config/03-interfaces-csv.webp" alt="GitLab interfaces.csv preview with device, interface, description, and IP address columns" loading="lazy" decoding="async" width="778" height="552" />
               <figcaption><code>interfaces.csv</code> acted as the source of truth for interface descriptions and IP addressing.</figcaption>
             </figure>
           </div>
@@ -161,7 +163,7 @@ R3,GigabitEthernet3,ENGINEERING,172.16.20.3/24</code></pre>
           executed the playbook against the inventory.
         </p>
         <figure class="article-image">
-          <img src="img/gitlab-ci-network-config/05-gitlab-ci-yml.png" alt=".gitlab-ci.yml file defining a Python image, deploy stage, Ansible install, and ansible-playbook command" loading="lazy" decoding="async" />
+          <img src="img/gitlab-ci-network-config/05-gitlab-ci-yml.webp" alt=".gitlab-ci.yml file defining a Python image, deploy stage, Ansible install, and ansible-playbook command" loading="lazy" decoding="async" width="900" height="516" />
           <figcaption>The CI file turned the repository into an executable network automation workflow.</figcaption>
         </figure>
         <div class="code-panel">
@@ -193,7 +195,7 @@ deploy_interfaces:
           add a file that has not actually been saved yet.
         </p>
         <figure class="article-image">
-          <img src="img/gitlab-ci-network-config/04-git-commit-push.png" alt="Terminal showing git add, commit, and push for the GitLab CI pipeline definition" loading="lazy" decoding="async" />
+          <img src="img/gitlab-ci-network-config/04-git-commit-push.webp" alt="Terminal showing git add, commit, and push for the GitLab CI pipeline definition" loading="lazy" decoding="async" width="706" height="414" />
           <figcaption>The pipeline became active only after the CI file was committed and pushed to the repository.</figcaption>
         </figure>
         <p>
@@ -210,7 +212,7 @@ deploy_interfaces:
           dependencies, and ran the Ansible playbook.
         </p>
         <figure class="article-image">
-          <img src="img/gitlab-ci-network-config/06-pipeline-job-passed.png" alt="GitLab job log showing deploy_interfaces passed after running Ansible in a Python container" loading="lazy" decoding="async" />
+          <img src="img/gitlab-ci-network-config/06-pipeline-job-passed.webp" alt="GitLab job log showing deploy_interfaces passed after running Ansible in a Python container" loading="lazy" decoding="async" width="800" height="654" />
           <figcaption>The <code>deploy_interfaces</code> job passed and produced the operational evidence for the change.</figcaption>
         </figure>
         <div class="result-grid">
@@ -244,7 +246,7 @@ R2 GigabitEthernet3 172.16.20.2/24
 R3 GigabitEthernet3 172.16.20.3/24</code></pre>
         </div>
         <figure class="article-image">
-          <img src="img/gitlab-ci-network-config/07-router-validation.png" alt="CLI validation showing show ip interface brief output for R1, R2, and R3 after the pipeline" loading="lazy" decoding="async" />
+          <img src="img/gitlab-ci-network-config/07-router-validation.webp" alt="CLI validation showing show ip interface brief output for R1, R2, and R3 after the pipeline" loading="lazy" decoding="async" width="712" height="541" />
           <figcaption>Manual validation confirmed that the source of truth and the real router state matched after the pipeline.</figcaption>
         </figure>
       </section>
@@ -257,7 +259,7 @@ R3 GigabitEthernet3 172.16.20.3/24</code></pre>
           workflow.
         </p>
         <figure class="article-image">
-          <img src="img/gitlab-ci-network-config/08-pipeline-summary.png" alt="GitLab pipeline summary showing the deploy stage passed for the ENGINEERING subnet update" loading="lazy" decoding="async" />
+          <img src="img/gitlab-ci-network-config/08-pipeline-summary.webp" alt="GitLab pipeline summary showing the deploy stage passed for the ENGINEERING subnet update" loading="lazy" decoding="async" width="889" height="551" />
           <figcaption>The GitLab pipeline view became the evidence that the deployment job completed successfully.</figcaption>
         </figure>
       </section>
@@ -386,11 +388,12 @@ R3 GigabitEthernet3 172.16.20.3/24</code></pre>
         </script>
       </section>
     </article>
+    </main>
   </div>
 
   <button class="back-to-top" type="button" aria-label="Back to top">Top</button>
 
-  <script src="article.js"></script>
+  <script src="article.js?v=20261226a"></script>
   <script
     src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
     integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"

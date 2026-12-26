@@ -1,146 +1,86 @@
-<div align="center">
+# TechVortexHub
 
-#  TechVortexHub
+Source of [danielfonque.com](https://danielfonque.com/), the technical site of Daniel Fonque, Network
+Consulting Engineer with 14 years of professional experience in Service Provider, enterprise and
+multivendor networks.
 
-[![Static Site](https://img.shields.io/badge/site-static-0f172a?style=for-the-badge)](https://danielfonque.com/)
-[![Cloudflare Pages](https://img.shields.io/badge/Cloudflare%20Pages-Deployed-22c55e?style=for-the-badge&logo=cloudflare)](https://danielfonque.com/)
+It is a static site: HTML, CSS and JavaScript without a framework, plus a documentation section built
+with MkDocs. Cloudflare Pages publishes it.
 
-[![HTML](https://img.shields.io/badge/HTML-54.2%25-e34f26?style=for-the-badge&logo=html5&logoColor=white)](https://github.com/dfonquet/TechVortexHub/search?l=html)
-[![CSS](https://img.shields.io/badge/CSS-29.2%25-1572b6?style=for-the-badge&logo=css3&logoColor=white)](https://github.com/dfonquet/TechVortexHub/search?l=css)
-[![Python](https://img.shields.io/badge/Python-10.3%25-3776ab?style=for-the-badge&logo=python&logoColor=white)](https://github.com/dfonquet/TechVortexHub/search?l=python)
-[![JavaScript](https://img.shields.io/badge/JavaScript-4.5%25-f7df1e?style=for-the-badge&logo=javascript&logoColor=000)](https://github.com/dfonquet/TechVortexHub/search?l=javascript)
-[![Jinja](https://img.shields.io/badge/Jinja-1.5%25-b41717?style=for-the-badge&logo=jinja&logoColor=white)](https://github.com/dfonquet/TechVortexHub/search?l=jinja)
-[![PowerShell](https://img.shields.io/badge/PowerShell-0.3%25-5391fe?style=for-the-badge&logo=powershell&logoColor=white)](https://github.com/dfonquet/TechVortexHub/search?l=powershell)
+## Engineering Projects
 
-**Personal technical hub for Service Provider networking labs, blog posts, and certification study notes.**
+**[Multicarrier ISP — Multivendor Service Provider Engineering](https://danielfonque.com/labs/multicarrier-isp/)**
+is an independent, hands-on project inspired by my daily work. Three interconnected operators run on
+Cisco IOS XRd, Cisco IOL and Juniper cRPD in a controlled lab:
 
-[🌐 Live Site](https://danielfonque.com/) · [📋 Projects](#-main-sections) · [📝 Blog](#-main-sections) · [🏅 Certifications](#-main-sections)
+| Operator | AS | Architecture |
+|---|---|---|
+| SAPPHIRE | 65001 | Unified MPLS |
+| GARNET | 65002 | Traditional MPLS |
+| EMERALD | 65003 | Segment Routing |
 
-</div>
+It covers design, multivendor interoperability, implementation, verification and troubleshooting. Results
+are described as validated only where there is captured lab evidence. It is not a production network,
+and it is separate from certification study.
 
----
+The [Engineering Projects](https://danielfonque.com/Projects/) page also includes a campus network design case study.
 
-## About
+## Other sections
 
-**TechVortexHub** is my personal technical portfolio and study hub focused on **Service Provider networking**, lab documentation, and engineering notes.
+| Section | Content |
+|---|---|
+| [Service Provider Labs](https://danielfonque.com/Projects/projects) | Earlier lab topologies, configurations and technical projects |
+| [Certification Labs](https://danielfonque.com/certification-labs/) | Study environments for Cisco and Juniper Service Provider tracks |
+| [Technical Blog](https://danielfonque.com/Blog/archive) | Notes on routing, MPLS, multicast, Junos, network design, automation and web security research |
+| [Network automation](My_Website/Projects/labs/ccie-sp/automation/) | Python, Jinja2, Ansible and pyATS for the earlier EVE-NG lab |
 
-It brings together my personal website, technical blog posts, project pages, and certification-focused content covering topics such as:
+In this repository, only the offline part of the automation runs in CI: it checks change data and renders
+IOS XR configurations without contacting a device. The Ansible playbooks have not been tested yet with the
+`ansible-core` version now listed in their requirements.
 
-- **CCIE SP, JNCIE-SP, and CCDE** preparation notes and lab walkthroughs
-- **MPLS, L3VPN, MP-BGP** architecture and design
-- **Multicast ASM** — PIM, IGMP, RP design
-- **Segment Routing (SR/SR-TE)** with PCE
-- **Network automation** fundamentals, templating, and lab tooling
+## Repository layout
 
----
+| Path | Content |
+|---|---|
+| `My_Website/` | Everything that is published |
+| `My_Website/labs/multicarrier-isp/` | Compiled documentation. Do not edit it by hand |
+| `My_Website/Projects/labs/ccie-sp/` | Earlier lab: configurations, notes and automation |
+| `docs/multicarrier-isp/content/` | Documentation source, in Markdown |
+| `docs/multicarrier-isp/tools/` | Build, topology and validation scripts |
+| `.github/` | Workflows, Dependabot and security notes |
 
-##  Live Site
+## Build and check
 
-> **Cloudflare Pages:** [danielfonque.com](https://danielfonque.com/)
+Documentation needs Python 3.14 and the pinned versions in `docs/multicarrier-isp/requirements.txt`. The
+rest of the site has no build step. In PowerShell, from the repository root:
 
----
+```powershell
+# First time
+py -3.14 -m venv .venv-docs
+.\.venv-docs\Scripts\python.exe -m pip install -r docs\multicarrier-isp\requirements.txt
 
-##  Repository Structure
+# Preview the site at http://127.0.0.1:8765/
+.\.venv-docs\Scripts\python.exe -m http.server 8765 --bind 127.0.0.1 --directory My_Website
 
-```
-TechVortexHub/
-├── .github/
-│   └── workflows/         # Lab CI and inactive GitHub Pages workflow
-├── My_Website/
-│   ├── Blog/              # Technical articles and study notes
-│   ├── Projects/          # Lab summaries and SP project pages
-│   ├── certifications/    # Credentials and progress milestones
-│   ├── assets/            # Downloadable artifacts and references
-│   ├── img/               # Site images and diagrams
-│   ├── daftiel.html       # Homepage compatibility copy
-│   ├── styles.css         # Global stylesheet
-│   ├── home-particles.js  # Particle animation script
-│   ├── particles.min.js   # Particles.js library
-│   └── particlesjs-config.json
-├── README.md
-└── .gitignore
-```
+# After changing the documentation: build it, copy it into the site and update the CSP hashes
+.\.venv-docs\Scripts\python.exe docs\multicarrier-isp\tools\integrate_site.py
+.\.venv-docs\Scripts\python.exe docs\multicarrier-isp\tools\check_csp.py --write
 
----
-
-##  Main Sections
-
-###  Home
-Landing page introducing my profile, technical focus, credential highlights, and navigation to all site sections.
-
-###  Projects
-Technical project pages, lab summaries, and implementation-focused content related to Service Provider technologies — including MPLS topologies, VPN designs, and SR-TE scenarios.
-
-###  Blog
-Technical articles and study notes covering:
-
-| Topic | Description |
-|-------|-------------|
-| CCIE Service Provider | Lab notes, exam strategies, topology designs |
-| JNCIE-SP | Junos-based SP architecture and protocol walkthroughs |
-| MPLS & L3VPN | Control plane, forwarding, RD/RT design |
-| Multicast ASM | PIM-SM, RP placement, IGMP snooping |
-| Segment Routing | SR-MPLS, SR-TE with PCE, TI-LFA |
-| Network Automation | Infrastructure scripting and CI/CD for network configs |
-
-###  Certifications
-Certification milestones, progress tracking, and credential-related content supporting the overall technical profile.
-
----
-
-##  Technical Focus
-
-```
-Service Provider Architecture    MPLS & L3VPN
-MP-BGP                           Multicast ASM (PIM-SM/SSM)
-Segment Routing (SR/SR-TE)       BFD & TI-LFA Fast Reroute
-Routing Design (IS-IS, OSPF)     Network Automation & CI/CD
-Lab-Based Protocol Validation    EVPN / VPWS / L2VPN
-Network Design Patterns          Automation, Templating & Tooling
+# Before publishing
+.\.venv-docs\Scripts\python.exe docs\multicarrier-isp\tools\integrate_site.py --check
+.\.venv-docs\Scripts\python.exe docs\multicarrier-isp\tools\check_site.py
+.\.venv-docs\Scripts\python.exe docs\multicarrier-isp\tools\check_csp.py
 ```
 
----
+The [Site Checks](.github/workflows/site-checks.yml) workflow runs the last three commands on every push.
 
-##  Technologies Used
+## Publishing
 
+Cloudflare Pages is connected to this repository and publishes `My_Website/`. GitHub Actions only
+validates. Hosting, headers and rollback are described in [PAGES-DEPLOYMENT.md](PAGES-DEPLOYMENT.md).
 
-| Category | Stack |
-|----------|-------|
-| Front-end | HTML5, CSS3, JavaScript |
-| Automation | Python, PowerShell |
-| Templating | Jinja |
-| Diagrams | Mermaid.js |
-| Comments | Giscus (GitHub Discussions) |
-| Deployment | Cloudflare Pages |
-| Lab Platform | EVE-NG, Cisco XR/IOS, Juniper Junos |
-| Workflow | Static site structure, CI/CD, technical documentation |
+## More documentation
 
----
-
-##  Current Focus
-
-- [ ] Improving visual consistency, navigation flow, and overall site design
-- [ ] Publishing deeper technical notes for CCIE SP, JNCIE-SP, and CCDE topics
-- [ ] Organizing lab artifacts, references, and downloadable topology files
-- [ ] Expanding SR-TE, multicast, and routing design content with real lab configs
-- [ ] Strengthening network automation, templating, and CI/CD-oriented content
-- [ ] Keeping the front-end clean, scalable, and maintainable as the platform grows
----
-
-## 👤 Author
-
-**Daniel Fonque** — Network Engineer
-
-> Focused on Service Provider technologies, routing, MPLS, multicast, Segment Routing, and continuous technical learning through certifications such as CCIE SP, JNCIE-SP, and CCDE.
-
-[![GitHub](https://img.shields.io/badge/GitHub-dfonquet-181717?style=flat-square&logo=github)](https://github.com/dfonquet)
-
----
-
-<div align="center">
-
-*This project is actively evolving — ongoing improvements to structure, design, and technical content.*
-
-</div>
-
-Hosting and local preview: [PAGES-DEPLOYMENT.md](PAGES-DEPLOYMENT.md).
+- [Maintenance guide](docs/MAINTENANCE.md): adding projects and articles, dependencies and known technical debt.
+- [Repository security](.github/REPOSITORY-SECURITY.md): workflows, runners and GitHub settings.
+- [Documentation architecture](docs/multicarrier-isp/project/architecture.md): how the Multicarrier ISP section is built.

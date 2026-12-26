@@ -7,3 +7,23 @@ obj/
 # Multicarrier ISP documentation
 .venv-docs/
 /build/
+
+# Secrets and local environments
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+id_rsa*
+id_ed25519*
+.vault_pass*
+.venv/
+venv/
+__pycache__/
+
+# Local tools
+.playwright-mcp/
+.wrangler/
+node_modules/

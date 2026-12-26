@@ -1,0 +1,145 @@
+# Lab and production stages of the CCIE SP change flow. Kept as a technical reference.
+# Disabled: every job is skipped unless the repository variable CCIE_SP_RUNNERS_ENABLED
+# is "true", and no self-hosted runner is registered. The repository is public, so do not
+# register one here. Run these playbooks from the automation host instead.
+# See .github/REPOSITORY-SECURITY.md.
+name: CCIE SP Lab Operations (disabled)
+
+"on":
+  workflow_dispatch:
+    inputs:
+      change_file:
+        description: Change YAML file
+        required: true
+        default: My_Website/Projects/labs/ccie-sp/automation/change-data/customers/cust-new-vrf.yml
+      run_cml:
+        description: Run CML/EVE-NG live dry-run/deploy stages
+        required: true
+        default: false
+        type: boolean
+      run_production:
+        description: Run production deploy after environment approval
+        required: true
+        default: false
+        type: boolean
+
+env:
+  AUTOMATION_DIR: My_Website/Projects/labs/ccie-sp/automation
+  CHANGE_FILE: ${{ inputs.change_file }}
+
+permissions:
+  contents: read
+
+jobs:
+  validate-and-render:
+    name: Validate and Render
+    if: ${{ vars.CCIE_SP_RUNNERS_ENABLED == 'true' }}
+    uses: ./.github/workflows/ccie-sp-change-pipeline.yml
+    with:
+      change_file: ${{ inputs.change_file }}
+
+  cml-dry-run:
+    name: CML/EVE-NG Dry-run
+    needs: validate-and-render
+    if: ${{ vars.CCIE_SP_RUNNERS_ENABLED == 'true' && inputs.run_cml }}
+    runs-on:
+      - self-hosted
+      - linux
+      - netlab
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Install dependencies
+        run: |
+          python -m pip install -r "$AUTOMATION_DIR/requirements.txt"
+          python -m pip install -r "$AUTOMATION_DIR/requirements-pyats.txt"
+          ansible-galaxy collection install -r "$AUTOMATION_DIR/requirements.yml"
+
+      - name: Render configs on runner
+        run: python "$AUTOMATION_DIR/scripts/render_change.py" --change-file "$CHANGE_FILE"
+
+      - name: Ansible dry-run
+        run: ansible-playbook -i "$AUTOMATION_DIR/inventories/local/hosts.yml" "$AUTOMATION_DIR/playbooks/dry-run-cml.yml" --check --diff
+
+  cml-deploy-and-pyats:
+    name: CML/EVE-NG Deploy and pyATS
+    needs: cml-dry-run
+    if: ${{ vars.CCIE_SP_RUNNERS_ENABLED == 'true' && inputs.run_cml }}
+    runs-on:
+      - self-hosted
+      - linux
+      - netlab
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Install dependencies
+        run: |
+          python -m pip install -r "$AUTOMATION_DIR/requirements.txt"
+          python -m pip install -r "$AUTOMATION_DIR/requirements-pyats.txt"
+          ansible-galaxy collection install -r "$AUTOMATION_DIR/requirements.yml"
+
+      - name: Render configs on runner
+        run: python "$AUTOMATION_DIR/scripts/render_change.py" --change-file "$CHANGE_FILE"
+
+      - name: Deploy to CML/EVE-NG
+        run: ansible-playbook -i "$AUTOMATION_DIR/inventories/local/hosts.yml" "$AUTOMATION_DIR/playbooks/deploy-cml.yml"
+
+      - name: pyATS validation
+        run: pyats run easypy --testscript "$AUTOMATION_DIR/pyats/validate_sp_services.py" --testbed-file "$AUTOMATION_DIR/pyats/ccie_sp_testbed.yml"
+
+      - name: Collect evidence
+        if: always()
+        run: ansible-playbook -i "$AUTOMATION_DIR/inventories/local/hosts.yml" "$AUTOMATION_DIR/playbooks/post-validate.yml"
+
+      - name: Upload evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: cml-evidence
+          path: ${{ env.AUTOMATION_DIR }}/evidence/
+
+  production-deploy:
+    name: Production Deploy
+    needs: cml-deploy-and-pyats
+    if: ${{ vars.CCIE_SP_RUNNERS_ENABLED == 'true' && inputs.run_production }}
+    runs-on:
+      - self-hosted
+      - linux
+      - netlab
+    environment: production
+    env:
+      # ansible.cfg disables host key checking for the lab only.
+      ANSIBLE_HOST_KEY_CHECKING: "True"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Install dependencies
+        run: |
+          python -m pip install -r "$AUTOMATION_DIR/requirements.txt"
+          ansible-galaxy collection install -r "$AUTOMATION_DIR/requirements.yml"
+
+      - name: Render configs on runner
+        run: python "$AUTOMATION_DIR/scripts/render_change.py" --change-file "$CHANGE_FILE"
+
+      - name: Deploy to production
+        run: ansible-playbook -i "$AUTOMATION_DIR/inventories/local/hosts.yml" "$AUTOMATION_DIR/playbooks/deploy-production.yml" -e approve_production=true
+
+      - name: Post-validation
+        if: always()
+        run: ansible-playbook -i "$AUTOMATION_DIR/inventories/local/hosts.yml" "$AUTOMATION_DIR/playbooks/post-validate.yml"
+
+      - name: Upload CRQ evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: production-crq-evidence
+          path: ${{ env.AUTOMATION_DIR }}/evidence/

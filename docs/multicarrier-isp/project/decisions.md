@@ -38,6 +38,16 @@
 | 2026-12-25 | Home has two separate sections: Engineering Projects (Multicarrier ISP) and Service Provider Labs (the original featured labs, unchanged). Original cards, buttons and animations stay | Owner request |
 | 2026-12-25 | Main menu: About, Experience, Projects, Engineering Projects, Credentials, Blog, Contact. Inner pages keep their original menu plus Engineering Projects. `Projects/projects.html` keeps the earlier labs and projects | Owner correction |
 | 2026-12-26 | Home and About show Cisco Insider Champion 2026, the name on the badge. It replaces the 2025 card; that image file stays | Owner confirmed with the badge |
+| 2026-12-26 | Keep Web-Stat and Cloudflare Web Analytics. Full CSP in Report-Only, basic headers enforced | Owner decision. Cloudflare's inline bot script needs a nonce per response |
+| 2026-12-26 | Public lab validation runs on GitHub-hosted runners. Lab and production stages are a disabled reference | The repository is public |
+| 2026-12-26 | `ansible-core` 2.21 for the CCIE SP lab. It replaces 2.18, out of support since May 2026 | Not tested with the playbooks yet |
+| 2026-12-26 | Article images in WebP, lossless for screenshots. PNG originals stay | Speed without losing legibility or public addresses |
+| 2026-12-26 | Canonical addresses without `.html`, and a real 404 page | Matches how Cloudflare Pages serves the site |
+| 2026-12-26 | The Campus drawing shows "Author" above the owner's name, instead of "Classification" | Owner decision |
+| 2026-12-26 | One workflow, Site Checks, validates the site. It uses the same scripts as the local check and publishes nothing | Cloudflare Pages is the publishing platform |
+| 2026-12-26 | No framework migration, shared-navigation generator or license for now | Owner decision. Reasons are in `docs/MAINTENANCE.md` |
+| 2026-12-26 | The CCIE SP lab parser stops at the `end` line of each configuration | Notes after it were read as configuration. See `docs/MAINTENANCE.md` |
+| 2026-12-26 | Files without references stay in the repository | Owner decision |
 
 ## Open items
 
@@ -54,5 +64,5 @@
 - [ ] EMERALD has no route reflector in the inventory: confirm whether this is intentional.
 
 - [ ] Review Zensical in Q1 2027. Critical fixes for Material end on 2027-05-05.
-- [ ] Confirm the Cloudflare Pages production branch and output directory before publishing.
-- [ ] Confirm GitHub repository visibility before the first push.
+- [ ] Test the Ansible playbooks with 2.21 in the lab. Do not call them compatible before that.
+- [ ] GitHub settings in `.github/REPOSITORY-SECURITY.md`, to be applied by the owner.

@@ -12,7 +12,7 @@ try:
     from jinja2 import Environment, FileSystemLoader, StrictUndefined
 except ImportError as exc:
     raise SystemExit(
-        "Missing dependency. Install with: python -m pip install -r automation/requirements.txt"
+        "Missing dependency. Install with: python -m pip install -r automation/requirements-validate.txt"
     ) from exc
 
 

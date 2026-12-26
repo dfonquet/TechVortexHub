@@ -56,6 +56,7 @@ extra_css:
 
 extra_javascript:
   - assets/zoom.js
+  - assets/a11y.js
 
 plugins:
   - search

@@ -75,6 +75,10 @@ def parse_config(path: Path) -> dict:
         line = raw.rstrip()
         stripped = line.strip()
 
+        # "end" closes the running configuration. Working notes may follow it.
+        if line == "end":
+            break
+
         host_match = HOST_RE.match(stripped)
         if host_match and hostname is None:
             hostname = host_match.group(1).upper()

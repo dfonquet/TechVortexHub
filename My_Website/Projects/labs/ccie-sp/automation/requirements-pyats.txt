@@ -1,2 +1,4 @@
-pyats>=24.0
-genie>=24.0
+# pyATS and Genie are released together. Keep them on the same major version.
+# pyats.easypy requires setuptools <80.
+pyats>=26.11,<27
+genie>=26.11,<27

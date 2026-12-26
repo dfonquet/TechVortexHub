@@ -76,7 +76,8 @@ Archivos principales:
 Desde la raiz del repo `TechVortexHub`:
 
 ```powershell
-python -m pip install -r .\My_Website\Projects\labs\ccie-sp\automation\requirements.txt
+python -m pip install -r .\My_Website\Projects\labs\ccie-sp\automation\requirements-validate.txt
+python .\My_Website\Projects\labs\ccie-sp\automation\tests\test_lab_facts.py
 python .\My_Website\Projects\labs\ccie-sp\automation\scripts\build_lab_facts.py
 python .\My_Website\Projects\labs\ccie-sp\automation\scripts\validate_lab_facts.py
 python .\My_Website\Projects\labs\ccie-sp\automation\scripts\validate_change_data.py
@@ -98,11 +99,12 @@ El inventario generado usa `ansible_host` como TODO cuando no hay management IP 
 automation/inventories/local/hosts.yml
 ```
 
-Despues puedes correr:
+Despues puedes correr, desde el host de automatizacion (Ansible no soporta Windows como nodo de control):
 
-```powershell
-ansible-galaxy collection install -r .\My_Website\Projects\labs\ccie-sp\automation\requirements.yml
-ansible-playbook -i .\My_Website\Projects\labs\ccie-sp\automation\inventories\local\hosts.yml .\My_Website\Projects\labs\ccie-sp\automation\playbooks\validate-live.yml
+```bash
+python -m pip install -r My_Website/Projects/labs/ccie-sp/automation/requirements.txt
+ansible-galaxy collection install -r My_Website/Projects/labs/ccie-sp/automation/requirements.yml
+ansible-playbook -i My_Website/Projects/labs/ccie-sp/automation/inventories/local/hosts.yml My_Website/Projects/labs/ccie-sp/automation/playbooks/validate-live.yml
 ```
 
 ## Nota
