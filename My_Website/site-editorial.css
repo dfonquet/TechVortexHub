@@ -94,3 +94,9 @@ body .article-hero .hero-summary { margin-top: 24px; }
 .credential-champion .credential-media { border-color: rgba(77,163,255,.45); background: radial-gradient(circle at 50% 42%, #1a63b8 0%, #0b3569 55%, #061c3b 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 8px 24px rgba(0,0,0,.25); }
 .credential-juniper .credential-media { border-color: rgba(255,173,85,.45); background: radial-gradient(circle at 50% 42%, #8a4a12 0%, #4d2608 55%, #251204 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 8px 24px rgba(0,0,0,.25); }
 .credential-legendary .credential-media { border-color: rgba(167,216,121,.45); background: radial-gradient(circle at 50% 42%, #3f6b1c 0%, #1f3b0d 55%, #0d1c06 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 8px 24px rgba(0,0,0,.25); }
+
+/* Christmas hat on the logo. Seasonal: delete this block to remove it. */
+.brand { position: relative; }
+.brand::before { content: ""; position: absolute; left: -9px; top: -5px; width: 27px; height: 22px; background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 52%22%3E%3Cpath d=%22M10 40C13 20 24 6 38 6c10 0 17 8 19 20-5-5-10-7-15-6 4 6 6 13 6 20z%22 fill=%22%23d9232e%22/%3E%3Cpath d=%22M42 20c4 6 6 13 6 20h-9c1-8 0-14-3-19 2-1 4-1 6-1z%22 fill=%22%23a81520%22/%3E%3Crect x=%225%22 y=%2237%22 width=%2248%22 height=%2212%22 rx=%226%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2257%22 cy=%2228%22 r=%226.5%22 fill=%22%23fff%22/%3E%3C/svg%3E") center / contain no-repeat; transform: rotate(-16deg); transform-origin: 45% 90%; pointer-events: none; animation: brand-hat 2.4s ease-in-out infinite; }
+@keyframes brand-hat { 0%, 100% { transform: rotate(-22deg); } 50% { transform: rotate(-6deg); } }
+@media (prefers-reduced-motion: reduce) { .brand::before { animation: none; } }
