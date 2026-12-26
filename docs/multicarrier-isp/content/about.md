@@ -16,5 +16,5 @@ Multicarrier ISP is an independent engineering project inspired by the technical
 | | |
 |---|---|
 | **Certifications** | Cisco CCNP Service Provider<br>Juniper JNCIP-SP |
-| **Recognition** | Cisco Champion 2025<br>Juniper Champions Legendary 2026 |
+| **Recognition** | Cisco Insider Champion 2026<br>Juniper Champions Legendary 2026 |
 | **Website** | [danielfonque.com](https://danielfonque.com){ target=_blank rel=noopener } |

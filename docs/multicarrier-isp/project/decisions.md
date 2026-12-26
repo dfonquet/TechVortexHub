@@ -37,7 +37,7 @@
 | 2026-12-25 | Main site editorial styles live in `My_Website/site-editorial.css`, loaded last | One place for navigation and plain labels, without rewriting four stylesheets |
 | 2026-12-25 | Home has two separate sections: Engineering Projects (Multicarrier ISP) and Service Provider Labs (the original featured labs, unchanged). Original cards, buttons and animations stay | Owner request |
 | 2026-12-25 | Main menu: About, Experience, Projects, Engineering Projects, Credentials, Blog, Contact. Inner pages keep their original menu plus Engineering Projects. `Projects/projects.html` keeps the earlier labs and projects | Owner correction |
-| 2026-12-25 | Home shows Cisco Champion 2025. The 2026 Cisco card is out until the owner confirms its official name; its image file stays | Owner request |
+| 2026-12-26 | Home and About show Cisco Insider Champion 2026, the name on the badge. It replaces the 2025 card; that image file stays | Owner confirmed with the badge |
 
 ## Open items
 
@@ -55,5 +55,4 @@
 
 - [ ] Review Zensical in Q1 2027. Critical fixes for Material end on 2027-05-05.
 - [ ] Confirm the Cloudflare Pages production branch and output directory before publishing.
-- [ ] Official name of the 2026 Cisco recognition.
 - [ ] Confirm GitHub repository visibility before the first push.
