@@ -30,21 +30,26 @@ main{flex:1;display:flex;min-height:0;position:relative}#stage{flex:1;min-width:
 #hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);padding:6px 12px;background:#213044;color:#fff;border-radius:4px;pointer-events:none;white-space:nowrap}
 footer{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;padding:6px 10px;background:#f4f6f9;border-top:1px solid #c9d2dc;font-size:12px}
 footer span{display:inline-flex;align-items:center;gap:5px}footer svg{height:20px;width:26px}footer i{width:22px;border-top:3px solid #56687a}footer i.nni{border-color:#c2410c}footer i.bd{border-top-style:dashed}footer i.oob{border-top:2px dashed #64748b}
-@media(max-width:700px){header h1{display:none}#sw{flex:1 1 130px}.right{margin-left:0}footer{display:none}}
+#lu{flex:none;width:310px;overflow:auto;padding:10px 12px;background:#fff;border-right:1px solid #c9d2dc;font-size:12.5px}#lu h2{margin:0 0 4px;font-size:14px}#lu h2:not(:first-child){margin-top:14px;padding-top:10px;border-top:1px solid #dbe1e8}#lu h3{margin:12px 0 2px;font-size:13px}#lu select{width:100%}
+.lays label{display:flex;gap:6px;align-items:center;min-height:24px;cursor:pointer}.lays svg{width:34px;height:12px;flex:none}.lays .all{font-weight:600}.lb1{display:block;margin:6px 0 2px;color:#526077}.seg{display:flex;flex-wrap:wrap;gap:4px}.seg button[aria-pressed=true]{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:4px 0}dt{color:#526077}dd{margin:0;overflow-wrap:anywhere}#lu ol{margin:4px 0;padding-left:18px}#lu li{margin-bottom:6px}#lu p{margin:6px 0}#lu a{color:#1d4ed8}small{color:#526077}
+@media(max-width:860px){.bgp main{flex-direction:column}.bgp #stage{flex:none;height:56%}.bgp #lu{order:2;flex:1;width:auto;border:0;border-top:1px solid #c9d2dc}}
+@media(max-width:700px){.right{flex-wrap:wrap}header h1{display:none}#sw{flex:1 1 130px}.right{margin-left:0}footer{display:none}}
 </style></head><body>
 <header><h1><img src="../assets/logo.svg" alt="">Topology Atlas</h1>
-<div id="views" role="group" aria-label="Topology view"><button data-view="all">Complete</button><button data-view="sapphire">SAPPHIRE</button><button data-view="garnet">GARNET</button><button data-view="emerald">EMERALD</button></div>
+<div id="views" role="group" aria-label="Topology view"><button data-view="all">Complete</button><button data-view="sapphire">SAPPHIRE</button><button data-view="garnet">GARNET</button><button data-view="emerald">EMERALD</button><button data-view="bgp">BGP-LU</button></div>
 <select id="labels" aria-label="Link labels"><option value="none">Hostnames only</option><option value="ifs">Interfaces</option><option value="ip4">Interfaces + IPv4</option><option value="ip6">Interfaces + IPv6</option></select>
 <details id="layers"><summary>Filters</summary><div class="pop"></div></details>
 <span id="sw"><input type="search" id="q" placeholder="Find device, IP or link" aria-label="Find device, IP address or link" autocomplete="off"><div id="results" hidden></div></span>
-<div class="right"><button id="zout" aria-label="Zoom out">−</button><button id="zin" aria-label="Zoom in">+</button><button id="fit">Fit to screen</button><button id="full">Fullscreen</button><button id="save">Save SVG</button><a class="btn" id="open" target="_blank" rel="noopener">Open Atlas ↗</a></div></header>
-<main><div id="stage"><svg id="map" role="img" aria-label="Network topology" preserveAspectRatio="xMidYMid meet"></svg><div id="tip" hidden></div><div id="hint" hidden>Use Ctrl + scroll to zoom</div></div><aside id="info" aria-label="Selection details" hidden></aside></main>
+<div class="right"><button id="zout" aria-label="Zoom out">−</button><button id="zin" aria-label="Zoom in">+</button><button id="fit">Fit to screen</button><button id="reset" hidden>Reset layout</button><button id="full">Fullscreen</button><button id="save">Save SVG</button><a class="btn" id="open" target="_blank" rel="noopener">Open Atlas ↗</a></div></header>
+<main><aside id="lu" aria-label="Layers and prefix explorer" hidden></aside><div id="stage"><svg id="map" role="img" aria-label="Network topology" preserveAspectRatio="xMidYMid meet"></svg><div id="tip" hidden></div><div id="hint" hidden>Use Ctrl + scroll to zoom</div></div><aside id="info" aria-label="Selection details" hidden></aside></main>
 <footer id="legend"></footer>
 <script>
 'use strict';
 /* Read-only adaptation of the original lab Atlas engine: same data, coordinates, symbols and label placement. */
 const D = {"operators":{"1":{"asn":65001,"architecture":"Unified MPLS"},"2":{"asn":65002,"architecture":"Traditional MPLS"},"3":{"asn":65003,"architecture":"Segment Routing"}},"nodes":{"ISP1-PE1":{"isp":1,"role":"PE","platform":"crpd","asn":65001,"loopback":{"ipv4":"10.140.10.11/32","ipv6":"fd42:140:10::b/128"},"ports":[{"link":"L001","role":"ACCESS","peer":"ISP1-P1","interface":"eth1","ipv4":"10.141.10.2/31","ipv6":"fd42:141:10::2/127"},{"link":"L002","role":"ACCESS","peer":"ISP1-P3","interface":"eth2","ipv4":"10.141.10.4/31","ipv6":"fd42:141:10::4/127"},{"link":"L017","role":"UNI","peer":"ISP1-CE1","interface":"eth3","ipv4":"10.141.60.35/31","ipv6":"fd42:141:60::23/127"},{"link":"L018","role":"UNI","peer":"ISP1-CE2","interface":"eth4","ipv4":"10.141.60.37/31","ipv6":"fd42:141:60::25/127"}]},"ISP1-PE2":{"isp":1,"role":"PE","platform":"xrd","asn":65001,"loopback":{"ipv4":"10.140.10.12/32","ipv6":"fd42:140:10::c/128"},"ports":[{"link":"L003","role":"ACCESS","peer":"ISP1-P1","interface":"GigabitEthernet0/0/0/0","ipv4":"10.141.10.6/31","ipv6":"fd42:141:10::6/127"},{"link":"L004","role":"ACCESS","peer":"ISP1-P3","interface":"GigabitEthernet0/0/0/1","ipv4":"10.141.10.8/31","ipv6":"fd42:141:10::8/127"},{"link":"L019","role":"UNI","peer":"ISP1-CE3","interface":"GigabitEthernet0/0/0/2","ipv4":"10.141.60.39/31","ipv6":"fd42:141:60::27/127"}]},"ISP1-P1":{"isp":1,"role":"P","platform":"xrd","asn":65001,"loopback":{"ipv4":"10.140.10.21/32","ipv6":"fd42:140:10::15/128"},"ports":[{"link":"L001","role":"ACCESS","peer":"ISP1-PE1","interface":"GigabitEthernet0/0/0/0","ipv4":"10.141.10.3/31","ipv6":"fd42:141:10::3/127"},{"link":"L003","role":"ACCESS","peer":"ISP1-PE2","interface":"GigabitEthernet0/0/0/1","ipv4":"10.141.10.7/31","ipv6":"fd42:141:10::7/127"},{"link":"L005","role":"CORE","peer":"ISP1-P2","interface":"GigabitEthernet0/0/0/2","ipv4":"10.141.10.10/31","ipv6":"fd42:141:10::a/127"},{"link":"L007","role":"CORE","peer":"ISP1-P3","interface":"GigabitEthernet0/0/0/3","ipv4":"10.141.10.14/31","ipv6":"fd42:141:10::e/127"},{"link":"L009","role":"CORE","peer":"ISP1-P5","interface":"GigabitEthernet0/0/0/4","ipv4":"10.141.10.19/31","ipv6":"fd42:141:10::13/127"},{"link":"L013","role":"RR","peer":"ISP1-RR1","interface":"GigabitEthernet0/0/0/5","ipv4":"10.141.10.27/31","ipv6":"fd42:141:10::1b/127"}]},"ISP1-P2":{"isp":1,"role":"P","platform":"crpd","asn":65001,"loopback":{"ipv4":"10.140.10.22/32","ipv6":"fd42:140:10::16/128"},"ports":[{"link":"L005","role":"CORE","peer":"ISP1-P1","interface":"eth1","ipv4":"10.141.10.11/31","ipv6":"fd42:141:10::b/127"},{"link":"L008","role":"CORE","peer":"ISP1-P4","interface":"eth2","ipv4":"10.141.10.16/31","ipv6":"fd42:141:10::10/127"},{"link":"L010","role":"CORE","peer":"ISP1-P5","interface":"eth3","ipv4":"10.141.10.21/31","ipv6":"fd42:141:10::15/127"},{"link":"L014","role":"RR","peer":"ISP1-RR2","interface":"eth4","ipv4":"10.141.10.29/31","ipv6":"fd42:141:10::1d/127"},{"link":"L015","role":"EDGE","peer":"ISP1-ASBR1","interface":"eth5","ipv4":"10.141.10.31/31","ipv6":"fd42:141:10::1f/127"}]},"ISP1-P3":{"isp":1,"role":"P","platform":"crpd","asn":65001,"loopback":{"ipv4":"10.140.10.23/32","ipv6":"fd42:140:10::17/128"},"ports":[{"link":"L002","role":"ACCESS","peer":"ISP1-PE1","interface":"eth1","ipv4":"10.141.10.5/31","ipv6":"fd42:141:10::5/127"},{"link":"L004","role":"ACCESS","peer":"ISP1-PE2","interface":"eth2","ipv4":"10.141.10.9/31","ipv6":"fd42:141:10::9/127"},{"link":"L006","role":"CORE","peer":"ISP1-P4","interface":"eth3","ipv4":"10.141.10.12/31","ipv6":"fd42:141:10::c/127"},{"link":"L007","role":"CORE","peer":"ISP1-P1","interface":"eth4","ipv4":"10.141.10.15/31","ipv6":"fd42:141:10::f/127"},{"link":"L011","role":"CORE","peer":"ISP1-P5","interface":"eth5","ipv4":"10.141.10.23/31","ipv6":"fd42:141:10::17/127"}]},"ISP1-P4":{"isp":1,"role":"P","platform":"xrd","asn":65001,"loopback":{"ipv4":"10.140.10.24/32","ipv6":"fd42:140:10::18/128"},"ports":[{"link":"L006","role":"CORE","peer":"ISP1-P3","interface":"GigabitEthernet0/0/0/0","ipv4":"10.141.10.13/31","ipv6":"fd42:141:10::d/127"},{"link":"L008","role":"CORE","peer":"ISP1-P2","interface":"GigabitEthernet0/0/0/1","ipv4":"10.141.10.17/31","ipv6":"fd42:141:10::11/127"},{"link":"L012","role":"CORE","peer":"ISP1-P5","interface":"GigabitEthernet0/0/0/2","ipv4":"10.141.10.25/31","ipv6":"fd42:141:10::19/127"},{"link":"L016","role":"EDGE","peer":"ISP1-ASBR2","interface":"GigabitEthernet0/0/0/3","ipv4":"10.141.10.33/31","ipv6":"fd42:141:10::21/127"}]},"ISP1-P5":{"isp":1,"role":"P","platform":"crpd","asn":65001,"loopback":{"ipv4":"10.140.10.25/32","ipv6":"fd42:140:10::19/128"},"ports":[{"link":"L009","role":"CORE","peer":"ISP1-P1","interface":"eth1","ipv4":"10.141.10.18/31","ipv6":"fd42:141:10::12/127"},{"link":"L010","role":"CORE","peer":"ISP1-P2","interface":"eth2","ipv4":"10.141.10.20/31","ipv6":"fd42:141:10::14/127"},{"link":"L011","role":"CORE","peer":"ISP1-P3","interface":"eth3","ipv4":"10.141.10.22/31","ipv6":"fd42:141:10::16/127"},{"link":"L012","role":"CORE","peer":"ISP1-P4","interface":"eth4","ipv4":"10.141.10.24/31","ipv6":"fd42:141:10::18/127"}]},"ISP1-RR1":{"isp":1,"role":"RR","platform":"xrd","asn":65001,"loopback":{"ipv4":"10.140.10.91/32","ipv6":"fd42:140:10::5b/128"},"ports":[{"link":"L013","role":"RR","peer":"ISP1-P1","interface":"GigabitEthernet0/0/0/0","ipv4":"10.141.10.26/31","ipv6":"fd42:141:10::1a/127"}]},"ISP1-RR2":{"isp":1,"role":"RR","platform":"crpd","asn":65001,"loopback":{"ipv4":"10.140.10.92/32","ipv6":"fd42:140:10::5c/128"},"ports":[{"link":"L014","role":"RR","peer":"ISP1-P2","interface":"eth1","ipv4":"10.141.10.28/31","ipv6":"fd42:141:10::1c/127"}]},"ISP1-ASBR1":{"isp":1,"role":"ASBR","platform":"xrd","asn":65001,"loopback":{"ipv4":"10.140.10.31/32","ipv6":"fd42:140:10::1f/128"},"ports":[{"link":"L015","role":"EDGE","peer":"ISP1-P2","interface":"GigabitEthernet0/0/0/0","ipv4":"10.141.10.30/31","ipv6":"fd42:141:10::1e/127"},{"link":"L047","role":"NNI","peer":"ISP2-ASBR1","interface":"GigabitEthernet0/0/0/1","ipv4":"10.141.80.94/31","ipv6":"fd42:141:80::5e/127"},{"link":"L049","role":"NNI","peer":"ISP3-ASBR1","interface":"GigabitEthernet0/0/0/2","ipv4":"10.141.80.98/31","ipv6":"fd42:141:80::62/127"}]},"ISP1-ASBR2":{"isp":1,"role":"ASBR","platform":"crpd","asn":65001,"loopback":{"ipv4":"10.140.10.32/32","ipv6":"fd42:140:10::20/128"},"ports":[{"link":"L016","role":"EDGE","peer":"ISP1-P4","interface":"eth1","ipv4":"10.141.10.32/31","ipv6":"fd42:141:10::20/127"},{"link":"L020","role":"UNI","peer":"ISP1-CE4","interface":"eth2","ipv4":"10.141.60.41/31","ipv6":"fd42:141:60::29/127"},{"link":"L048","role":"NNI","peer":"ISP2-ASBR2","interface":"eth3","ipv4":"10.141.80.96/31","ipv6":"fd42:141:80::60/127"},{"link":"L050","role":"NNI","peer":"ISP3-ASBR2","interface":"eth4","ipv4":"10.141.80.100/31","ipv6":"fd42:141:80::64/127"}]},"ISP1-CE1":{"isp":1,"role":"CE","platform":"iol","asn":null,"loopback":{"ipv4":"10.140.10.41/32","ipv6":"fd42:140:10::29/128"},"ports":[{"link":"L017","role":"UNI","peer":"ISP1-PE1","interface":"Ethernet0/1","ipv4":"10.141.60.34/31","ipv6":"fd42:141:60::22/127"},{"link":"L021","role":"BACKDOOR","peer":"ISP1-CE2","interface":"Ethernet0/2","ipv4":"10.141.70.42/31","ipv6":"fd42:141:70::2a/127"}]},"ISP1-CE2":{"isp":1,"role":"CE","platform":"iol","asn":null,"loopback":{"ipv4":"10.140.10.42/32","ipv6":"fd42:140:10::2a/128"},"ports":[{"link":"L018","role":"UNI","peer":"ISP1-PE1","interface":"Ethernet0/1","ipv4":"10.141.60.36/31","ipv6":"fd42:141:60::24/127"},{"link":"L021","role":"BACKDOOR","peer":"ISP1-CE1","interface":"Ethernet0/2","ipv4":"10.141.70.43/31","ipv6":"fd42:141:70::2b/127"}]},"ISP1-CE3":{"isp":1,"role":"CE","platform":"iol","asn":null,"loopback":{"ipv4":"10.140.10.43/32","ipv6":"fd42:140:10::2b/128"},"ports":[{"link":"L019","role":"UNI","peer":"ISP1-PE2","interface":"Ethernet0/1","ipv4":"10.141.60.38/31","ipv6":"fd42:141:60::26/127"}]},"ISP1-CE4":{"isp":1,"role":"CE","platform":"iol","asn":null,"loopback":{"ipv4":"10.140.10.44/32","ipv6":"fd42:140:10::2c/128"},"ports":[{"link":"L020","role":"UNI","peer":"ISP1-ASBR2","interface":"Ethernet0/1","ipv4":"10.141.60.40/31","ipv6":"fd42:141:60::28/127"}]},"ISP2-ASBR1":{"isp":2,"role":"ASBR","platform":"crpd","asn":65002,"loopback":{"ipv4":"10.140.20.31/32","ipv6":"fd42:140:20::1f/128"},"ports":[{"link":"L022","role":"EDGE","peer":"ISP2-P1","interface":"eth1","ipv4":"10.141.20.44/31","ipv6":"fd42:141:20::2c/127"},{"link":"L024","role":"EDGE","peer":"ISP2-ASBR2","interface":"eth2","ipv4":"10.141.20.48/31","ipv6":"fd42:141:20::30/127"},{"link":"L047","role":"NNI","peer":"ISP1-ASBR1","interface":"eth3","ipv4":"10.141.80.95/31","ipv6":"fd42:141:80::5f/127"}]},"ISP2-ASBR2":{"isp":2,"role":"ASBR","platform":"xrd","asn":65002,"loopback":{"ipv4":"10.140.20.32/32","ipv6":"fd42:140:20::20/128"},"ports":[{"link":"L023","role":"EDGE","peer":"ISP2-P3","interface":"GigabitEthernet0/0/0/0","ipv4":"10.141.20.46/31","ipv6":"fd42:141:20::2e/127"},{"link":"L024","role":"EDGE","peer":"ISP2-ASBR1","interface":"GigabitEthernet0/0/0/1","ipv4":"10.141.20.49/31","ipv6":"fd42:141:20::31/127"},{"link":"L048","role":"NNI","peer":"ISP1-ASBR2","interface":"GigabitEthernet0/0/0/2","ipv4":"10.141.80.97/31","ipv6":"fd42:141:80::61/127"}]},"ISP2-P1":{"isp":2,"role":"P","platform":"crpd","asn":65002,"loopback":{"ipv4":"10.140.20.21/32","ipv6":"fd42:140:20::15/128"},"ports":[{"link":"L022","role":"EDGE","peer":"ISP2-ASBR1","interface":"eth1","ipv4":"10.141.20.45/31","ipv6":"fd42:141:20::2d/127"},{"link":"L025","role":"CORE","peer":"ISP2-P2","interface":"eth2","ipv4":"10.141.20.50/31","ipv6":"fd42:141:20::32/127"},{"link":"L027","role":"CORE","peer":"ISP2-P3","interface":"eth3","ipv4":"10.141.20.54/31","ipv6":"fd42:141:20::36/127"},{"link":"L028","role":"ACCESS","peer":"ISP2-PE1","interface":"eth4","ipv4":"10.141.20.57/31","ipv6":"fd42:141:20::39/127"}]},"ISP2-P2":{"isp":2,"role":"P","platform":"xrd","asn":65002,"loopback":{"ipv4":"10.140.20.22/32","ipv6":"fd42:140:20::16/128"},"ports":[{"link":"L025","role":"CORE","peer":"ISP2-P1","interface":"GigabitEthernet0/0/0/0","ipv4":"10.141.20.51/31","ipv6":"fd42:141:20::33/127"},{"link":"L026","role":"CORE","peer":"ISP2-P3","interface":"GigabitEthernet0/0/0/1","ipv4":"10.141.20.52/31","ipv6":"fd42:141:20::34/127"},{"link":"L029","role":"ACCESS","peer":"ISP2-PE1","interface":"GigabitEthernet0/0/0/2","ipv4":"10.141.20.59/31","ipv6":"fd42:141:20::3b/127"},{"link":"L031","role":"ACCESS","peer":"ISP2-PE2","interface":"GigabitEthernet0/0/0/3","ipv4":"10.141.20.63/31","ipv6":"fd42:141:20::3f/127"},{"link":"L032","role":"RR","peer":"ISP2-RR1","interface":"GigabitEthernet0/0/0/4","ipv4":"10.141.20.65/31","ipv6":"fd42:141:20::41/127"}]},"ISP2-P3":{"isp":2,"role":"P","platform":"crpd","asn":65002,"loopback":{"ipv4":"10.140.20.23/32","ipv6":"fd42:140:20::17/128"},"ports":[{"link":"L023","role":"EDGE","peer":"ISP2-ASBR2","interface":"eth1","ipv4":"10.141.20.47/31","ipv6":"fd42:141:20::2f/127"},{"link":"L026","role":"CORE","peer":"ISP2-P2","interface":"eth2","ipv4":"10.141.20.53/31","ipv6":"fd42:141:20::35/127"},{"link":"L027","role":"CORE","peer":"ISP2-P1","interface":"eth3","ipv4":"10.141.20.55/31","ipv6":"fd42:141:20::37/127"},{"link":"L030","role":"ACCESS","peer":"ISP2-PE2","interface":"eth4","ipv4":"10.141.20.61/31","ipv6":"fd42:141:20::3d/127"}]},"ISP2-RR1":{"isp":2,"role":"RR","platform":"crpd","asn":65002,"loopback":{"ipv4":"10.140.20.91/32","ipv6":"fd42:140:20::5b/128"},"ports":[{"link":"L032","role":"RR","peer":"ISP2-P2","interface":"eth1","ipv4":"10.141.20.64/31","ipv6":"fd42:141:20::40/127"}]},"ISP2-PE1":{"isp":2,"role":"PE","platform":"xrd","asn":65002,"loopback":{"ipv4":"10.140.20.11/32","ipv6":"fd42:140:20::b/128"},"ports":[{"link":"L028","role":"ACCESS","peer":"ISP2-P1","interface":"GigabitEthernet0/0/0/0","ipv4":"10.141.20.56/31","ipv6":"fd42:141:20::38/127"},{"link":"L029","role":"ACCESS","peer":"ISP2-P2","interface":"GigabitEthernet0/0/0/1","ipv4":"10.141.20.58/31","ipv6":"fd42:141:20::3a/127"},{"link":"L033","role":"UNI","peer":"ISP2-CE1","interface":"GigabitEthernet0/0/0/2","ipv4":"10.141.60.67/31","ipv6":"fd42:141:60::43/127"}]},"ISP2-PE2":{"isp":2,"role":"PE","platform":"crpd","asn":65002,"loopback":{"ipv4":"10.140.20.12/32","ipv6":"fd42:140:20::c/128"},"ports":[{"link":"L030","role":"ACCESS","peer":"ISP2-P3","interface":"eth1","ipv4":"10.141.20.60/31","ipv6":"fd42:141:20::3c/127"},{"link":"L031","role":"ACCESS","peer":"ISP2-P2","interface":"eth2","ipv4":"10.141.20.62/31","ipv6":"fd42:141:20::3e/127"},{"link":"L034","role":"UNI","peer":"ISP2-CE2","interface":"eth3","ipv4":"10.141.60.69/31","ipv6":"fd42:141:60::45/127"}]},"ISP2-CE1":{"isp":2,"role":"CE","platform":"iol","asn":null,"loopback":{"ipv4":"10.140.20.41/32","ipv6":"fd42:140:20::29/128"},"ports":[{"link":"L033","role":"UNI","peer":"ISP2-PE1","interface":"Ethernet0/1","ipv4":"10.141.60.66/31","ipv6":"fd42:141:60::42/127"}]},"ISP2-CE2":{"isp":2,"role":"CE","platform":"iol","asn":null,"loopback":{"ipv4":"10.140.20.42/32","ipv6":"fd42:140:20::2a/128"},"ports":[{"link":"L034","role":"UNI","peer":"ISP2-PE2","interface":"Ethernet0/1","ipv4":"10.141.60.68/31","ipv6":"fd42:141:60::44/127"}]},"ISP3-ASBR1":{"isp":3,"role":"ASBR","platform":"xrd","asn":65003,"loopback":{"ipv4":"10.140.30.31/32","ipv6":"fd42:140:30::1f/128"},"ports":[{"link":"L035","role":"EDGE","peer":"ISP3-P1","interface":"GigabitEthernet0/0/0/0","ipv4":"10.141.30.70/31","ipv6":"fd42:141:30::46/127"},{"link":"L037","role":"EDGE","peer":"ISP3-ASBR2","interface":"GigabitEthernet0/0/0/1","ipv4":"10.141.30.74/31","ipv6":"fd42:141:30::4a/127"},{"link":"L049","role":"NNI","peer":"ISP1-ASBR1","interface":"GigabitEthernet0/0/0/2","ipv4":"10.141.80.99/31","ipv6":"fd42:141:80::63/127"}]},"ISP3-ASBR2":{"isp":3,"role":"ASBR","platform":"crpd","asn":65003,"loopback":{"ipv4":"10.140.30.32/32","ipv6":"fd42:140:30::20/128"},"ports":[{"link":"L036","role":"EDGE","peer":"ISP3-P3","interface":"eth1","ipv4":"10.141.30.72/31","ipv6":"fd42:141:30::48/127"},{"link":"L037","role":"EDGE","peer":"ISP3-ASBR1","interface":"eth2","ipv4":"10.141.30.75/31","ipv6":"fd42:141:30::4b/127"},{"link":"L050","role":"NNI","peer":"ISP1-ASBR2","interface":"eth3","ipv4":"10.141.80.101/31","ipv6":"fd42:141:80::65/127"}]},"ISP3-P1":{"isp":3,"role":"P","platform":"xrd","asn":65003,"loopback":{"ipv4":"10.140.30.21/32","ipv6":"fd42:140:30::15/128"},"ports":[{"link":"L035","role":"EDGE","peer":"ISP3-ASBR1","interface":"GigabitEthernet0/0/0/0","ipv4":"10.141.30.71/31","ipv6":"fd42:141:30::47/127"},{"link":"L038","role":"CORE","peer":"ISP3-P2","interface":"GigabitEthernet0/0/0/1","ipv4":"10.141.30.76/31","ipv6":"fd42:141:30::4c/127"},{"link":"L040","role":"CORE","peer":"ISP3-P3","interface":"GigabitEthernet0/0/0/2","ipv4":"10.141.30.80/31","ipv6":"fd42:141:30::50/127"},{"link":"L041","role":"ACCESS","peer":"ISP3-PE1","interface":"GigabitEthernet0/0/0/3","ipv4":"10.141.30.83/31","ipv6":"fd42:141:30::53/127"}]},"ISP3-P2":{"isp":3,"role":"P","platform":"crpd","asn":65003,"loopback":{"ipv4":"10.140.30.22/32","ipv6":"fd42:140:30::16/128"},"ports":[{"link":"L038","role":"CORE","peer":"ISP3-P1","interface":"eth1","ipv4":"10.141.30.77/31","ipv6":"fd42:141:30::4d/127"},{"link":"L039","role":"CORE","peer":"ISP3-P3","interface":"eth2","ipv4":"10.141.30.78/31","ipv6":"fd42:141:30::4e/127"},{"link":"L042","role":"ACCESS","peer":"ISP3-PE1","interface":"eth3","ipv4":"10.141.30.85/31","ipv6":"fd42:141:30::55/127"},{"link":"L044","role":"ACCESS","peer":"ISP3-PE2","interface":"eth4","ipv4":"10.141.30.89/31","ipv6":"fd42:141:30::59/127"}]},"ISP3-P3":{"isp":3,"role":"P","platform":"crpd","asn":65003,"loopback":{"ipv4":"10.140.30.23/32","ipv6":"fd42:140:30::17/128"},"ports":[{"link":"L036","role":"EDGE","peer":"ISP3-ASBR2","interface":"eth1","ipv4":"10.141.30.73/31","ipv6":"fd42:141:30::49/127"},{"link":"L039","role":"CORE","peer":"ISP3-P2","interface":"eth2","ipv4":"10.141.30.79/31","ipv6":"fd42:141:30::4f/127"},{"link":"L040","role":"CORE","peer":"ISP3-P1","interface":"eth3","ipv4":"10.141.30.81/31","ipv6":"fd42:141:30::51/127"},{"link":"L043","role":"ACCESS","peer":"ISP3-PE2","interface":"eth4","ipv4":"10.141.30.87/31","ipv6":"fd42:141:30::57/127"}]},"ISP3-PE1":{"isp":3,"role":"PE","platform":"crpd","asn":65003,"loopback":{"ipv4":"10.140.30.11/32","ipv6":"fd42:140:30::b/128"},"ports":[{"link":"L041","role":"ACCESS","peer":"ISP3-P1","interface":"eth1","ipv4":"10.141.30.82/31","ipv6":"fd42:141:30::52/127"},{"link":"L042","role":"ACCESS","peer":"ISP3-P2","interface":"eth2","ipv4":"10.141.30.84/31","ipv6":"fd42:141:30::54/127"},{"link":"L045","role":"UNI","peer":"ISP3-CE1","interface":"eth3","ipv4":"10.141.60.91/31","ipv6":"fd42:141:60::5b/127"}]},"ISP3-PE2":{"isp":3,"role":"PE","platform":"xrd","asn":65003,"loopback":{"ipv4":"10.140.30.12/32","ipv6":"fd42:140:30::c/128"},"ports":[{"link":"L043","role":"ACCESS","peer":"ISP3-P3","interface":"GigabitEthernet0/0/0/0","ipv4":"10.141.30.86/31","ipv6":"fd42:141:30::56/127"},{"link":"L044","role":"ACCESS","peer":"ISP3-P2","interface":"GigabitEthernet0/0/0/1","ipv4":"10.141.30.88/31","ipv6":"fd42:141:30::58/127"},{"link":"L046","role":"UNI","peer":"ISP3-CE2","interface":"GigabitEthernet0/0/0/2","ipv4":"10.141.60.93/31","ipv6":"fd42:141:60::5d/127"}]},"ISP3-CE1":{"isp":3,"role":"CE","platform":"iol","asn":null,"loopback":{"ipv4":"10.140.30.41/32","ipv6":"fd42:140:30::29/128"},"ports":[{"link":"L045","role":"UNI","peer":"ISP3-PE1","interface":"Ethernet0/1","ipv4":"10.141.60.90/31","ipv6":"fd42:141:60::5a/127"}]},"ISP3-CE2":{"isp":3,"role":"CE","platform":"iol","asn":null,"loopback":{"ipv4":"10.140.30.42/32","ipv6":"fd42:140:30::2a/128"},"ports":[{"link":"L046","role":"UNI","peer":"ISP3-PE2","interface":"Ethernet0/1","ipv4":"10.141.60.92/31","ipv6":"fd42:141:60::5c/127"}]},"NETLAB-JUN-MGMT":{"isp":0,"role":"MGMT","platform":"crpd","asn":null,"ports":[]},"NETLAB-JUMP01":{"isp":0,"role":"MGMT","platform":"linux","asn":null,"ports":[]}},"links":[{"id":"L001","a":"ISP1-PE1","b":"ISP1-P1","role":"ACCESS"},{"id":"L002","a":"ISP1-PE1","b":"ISP1-P3","role":"ACCESS"},{"id":"L003","a":"ISP1-PE2","b":"ISP1-P1","role":"ACCESS"},{"id":"L004","a":"ISP1-PE2","b":"ISP1-P3","role":"ACCESS"},{"id":"L005","a":"ISP1-P1","b":"ISP1-P2","role":"CORE"},{"id":"L006","a":"ISP1-P3","b":"ISP1-P4","role":"CORE"},{"id":"L007","a":"ISP1-P1","b":"ISP1-P3","role":"CORE"},{"id":"L008","a":"ISP1-P2","b":"ISP1-P4","role":"CORE"},{"id":"L009","a":"ISP1-P5","b":"ISP1-P1","role":"CORE"},{"id":"L010","a":"ISP1-P5","b":"ISP1-P2","role":"CORE"},{"id":"L011","a":"ISP1-P5","b":"ISP1-P3","role":"CORE"},{"id":"L012","a":"ISP1-P5","b":"ISP1-P4","role":"CORE"},{"id":"L013","a":"ISP1-RR1","b":"ISP1-P1","role":"RR"},{"id":"L014","a":"ISP1-RR2","b":"ISP1-P2","role":"RR"},{"id":"L015","a":"ISP1-ASBR1","b":"ISP1-P2","role":"EDGE"},{"id":"L016","a":"ISP1-ASBR2","b":"ISP1-P4","role":"EDGE"},{"id":"L017","a":"ISP1-CE1","b":"ISP1-PE1","role":"UNI"},{"id":"L018","a":"ISP1-CE2","b":"ISP1-PE1","role":"UNI"},{"id":"L019","a":"ISP1-CE3","b":"ISP1-PE2","role":"UNI"},{"id":"L020","a":"ISP1-CE4","b":"ISP1-ASBR2","role":"UNI"},{"id":"L021","a":"ISP1-CE1","b":"ISP1-CE2","role":"BACKDOOR"},{"id":"L022","a":"ISP2-ASBR1","b":"ISP2-P1","role":"EDGE"},{"id":"L023","a":"ISP2-ASBR2","b":"ISP2-P3","role":"EDGE"},{"id":"L024","a":"ISP2-ASBR1","b":"ISP2-ASBR2","role":"EDGE"},{"id":"L025","a":"ISP2-P1","b":"ISP2-P2","role":"CORE"},{"id":"L026","a":"ISP2-P2","b":"ISP2-P3","role":"CORE"},{"id":"L027","a":"ISP2-P1","b":"ISP2-P3","role":"CORE"},{"id":"L028","a":"ISP2-PE1","b":"ISP2-P1","role":"ACCESS"},{"id":"L029","a":"ISP2-PE1","b":"ISP2-P2","role":"ACCESS"},{"id":"L030","a":"ISP2-PE2","b":"ISP2-P3","role":"ACCESS"},{"id":"L031","a":"ISP2-PE2","b":"ISP2-P2","role":"ACCESS"},{"id":"L032","a":"ISP2-RR1","b":"ISP2-P2","role":"RR"},{"id":"L033","a":"ISP2-CE1","b":"ISP2-PE1","role":"UNI"},{"id":"L034","a":"ISP2-CE2","b":"ISP2-PE2","role":"UNI"},{"id":"L035","a":"ISP3-ASBR1","b":"ISP3-P1","role":"EDGE"},{"id":"L036","a":"ISP3-ASBR2","b":"ISP3-P3","role":"EDGE"},{"id":"L037","a":"ISP3-ASBR1","b":"ISP3-ASBR2","role":"EDGE"},{"id":"L038","a":"ISP3-P1","b":"ISP3-P2","role":"CORE"},{"id":"L039","a":"ISP3-P2","b":"ISP3-P3","role":"CORE"},{"id":"L040","a":"ISP3-P1","b":"ISP3-P3","role":"CORE"},{"id":"L041","a":"ISP3-PE1","b":"ISP3-P1","role":"ACCESS"},{"id":"L042","a":"ISP3-PE1","b":"ISP3-P2","role":"ACCESS"},{"id":"L043","a":"ISP3-PE2","b":"ISP3-P3","role":"ACCESS"},{"id":"L044","a":"ISP3-PE2","b":"ISP3-P2","role":"ACCESS"},{"id":"L045","a":"ISP3-CE1","b":"ISP3-PE1","role":"UNI"},{"id":"L046","a":"ISP3-CE2","b":"ISP3-PE2","role":"UNI"},{"id":"L047","a":"ISP1-ASBR1","b":"ISP2-ASBR1","role":"NNI"},{"id":"L048","a":"ISP1-ASBR2","b":"ISP2-ASBR2","role":"NNI"},{"id":"L049","a":"ISP1-ASBR1","b":"ISP3-ASBR1","role":"NNI"},{"id":"L050","a":"ISP1-ASBR2","b":"ISP3-ASBR2","role":"NNI"}]};
 const DEFS = "<defs><symbol id=\"router-xr-symbol\" viewBox=\"0 0 64 48\">\n\n<path d=\"M11 10v29c0 4 9.4 7 21 7s21-3 21-7V10Z\" fill=\"#38b6e2\" stroke=\"#168bb9\" stroke-width=\"1.2\"/>\n<ellipse cx=\"32\" cy=\"10\" rx=\"21\" ry=\"7.5\" fill=\"#74d6f5\" stroke=\"#1694c5\" stroke-width=\"1.2\"/>\n<path d=\"m19 6 9 4-9 4m26-8-9 4 9 4M28 4l4 3 4-3m-8 12 4-3 4 3\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n<path d=\"M13 18v19\" stroke=\"#b5eeff\" stroke-width=\"1\" opacity=\".7\"/>\n<g fill=\"#f5fcff\" stroke=\"#168fbe\" stroke-width=\".65\">\n  <rect x=\"17\" y=\"21\" width=\"8\" height=\"4\" rx=\".6\"/>\n  <rect x=\"28\" y=\"22\" width=\"8\" height=\"4\" rx=\".6\"/>\n  <rect x=\"39\" y=\"21\" width=\"8\" height=\"4\" rx=\".6\"/>\n  <rect x=\"17\" y=\"28\" width=\"8\" height=\"4\" rx=\".6\"/>\n  <rect x=\"28\" y=\"29\" width=\"8\" height=\"4\" rx=\".6\"/>\n  <rect x=\"39\" y=\"28\" width=\"8\" height=\"4\" rx=\".6\"/>\n  <rect x=\"17\" y=\"35\" width=\"8\" height=\"4\" rx=\".6\"/>\n  <rect x=\"28\" y=\"36\" width=\"8\" height=\"4\" rx=\".6\"/>\n  <rect x=\"39\" y=\"35\" width=\"8\" height=\"4\" rx=\".6\"/>\n<\/g>\n<\/symbol><symbol id=\"router-xe-symbol\" viewBox=\"0 0 64 48\">\n<path d=\"M3 16v18c0 7 13 12 29 12s29-5 29-12V16\" fill=\"#078bb8\" stroke=\"#075d80\" stroke-width=\"1.5\"/>\n<ellipse cx=\"32\" cy=\"16\" rx=\"29\" ry=\"13\" fill=\"#16bce6\" stroke=\"#075d80\" stroke-width=\"1.5\"/>\n<path d=\"m17 12 9 4-9 4m30-8-9 4 9 4M28 8l4 5 4-5m-8 16 4-5 4 5\" fill=\"none\" stroke=\"white\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n<rect x=\"12\" y=\"32\" width=\"8\" height=\"5\" rx=\"1\" fill=\"#d9f5fc\"/><rect x=\"28\" y=\"35\" width=\"8\" height=\"5\" rx=\"1\" fill=\"#d9f5fc\"/><rect x=\"44\" y=\"32\" width=\"8\" height=\"5\" rx=\"1\" fill=\"#d9f5fc\"/>\n<\/symbol><symbol id=\"router-juniper-symbol\" viewBox=\"0 0 80 80\">\n\n\n<circle cx=\"40\" cy=\"40\" r=\"35\" fill=\"#8fa8ba\"/>\n<circle cx=\"40\" cy=\"40\" r=\"32.5\" fill=\"#17699b\" stroke=\"#285d7e\" stroke-width=\"1\"/>\n\n<g fill=\"none\" stroke=\"#093d61\" stroke-opacity=\".5\" stroke-width=\"5.5\" stroke-linejoin=\"miter\" transform=\"translate(0 1.2)\"><path d=\"M18 34H34V20M46 18V34H60M62 46H46V60M34 62V46H20\"/><\/g>\n<g fill=\"none\" stroke=\"#fff\" stroke-width=\"4.5\" stroke-linejoin=\"miter\"><path d=\"M18 34H34V20M46 18V34H60M62 46H46V60M34 62V46H20\"/><\/g>\n<g fill=\"#ffffff\"><path d=\"M34 12 28 22H40Z\"/><path d=\"M68 34 58 28V40Z\"/><path d=\"M46 68 40 58H52Z\"/><path d=\"M12 46 22 40V52Z\"/><\/g>\n<path d=\"M16 59A31 31 0 0 0 64 59\" fill=\"none\" stroke=\"#7bb9d9\" stroke-opacity=\".35\" stroke-width=\"1\"/>\n<\/symbol><\/defs>";
+const B = {"captured":"December 26 and 27, 2026 (UTC)","note":"SAPPHIRE BGP-LU facts. Router names omit the ISP1- prefix. ev: captured = in a screenshot; notes = owner's session notes, no screenshot; derived = follows from captured values, the inventory or the RFC; none = not captured.","sessions":{"EDGE-1":[["PE1","P1"],["PE1","P3"],["PE2","P1"],["PE2","P3"]],"EDGE-2":[["ASBR1","P2"],["ASBR2","P4"]],"RR1":[["RR1","P1"],["RR1","P2"],["RR1","P3"],["RR1","P4"],["RR1","P5"]],"RR2":[["RR2","P1"],["RR2","P2"],["RR2","P3"],["RR2","P4"],["RR2","P5"]]},"ldp":{"captured":["L001","L002","L003","L004","L006","L007","L008","L011","L012","L015","L016"],"notes":["L005","L010"]},"nodes":{"PE1":{"role":"Provider Edge","igp":["EDGE-1"],"groups":null,"cluster":null,"rr":"Client of ISP1-P1 and ISP1-P3","docs":[["Paths","verification",29],["Tables","forwarding",20]]},"PE2":{"role":"Provider Edge","igp":["EDGE-1"],"groups":null,"cluster":null,"rr":"Client of ISP1-P1 and ISP1-P3","docs":[["Paths","verification",27],["CEF","forwarding",19]]},"P1":{"role":"Aggregation router and hierarchical reflector","igp":["EDGE-1","BACKBONE"],"groups":["RR","CUST"],"cluster":"10.140.10.21","rr":"Reflector for the EDGE-1 PEs, client of RR1 and RR2","docs":[["Configuration","ios-xr",3]]},"P2":{"role":"Aggregation router and hierarchical reflector","igp":["BACKBONE","EDGE-2"],"groups":["RR","CUST"],"cluster":"10.140.10.22","rr":"Reflector for ISP1-ASBR1, client of RR1 and RR2","final":[["advertise-inactive","In RR and CUST, final state"],["Advertised to ASBR1","8 prefixes, 4 before the correction"]],"docs":[["Correction","troubleshooting",52],["Configuration","crpd",8],["Advertisement","route-reflection",10]]},"P3":{"role":"Aggregation router and hierarchical reflector","igp":["EDGE-1","BACKBONE"],"groups":["RR","CUST"],"cluster":"10.140.10.23","rr":"Reflector for the EDGE-1 PEs, client of RR1 and RR2","final":[["advertise-inactive","In RR and CUST, final state"],["Advertised to PE1","8 prefixes, 3 before the correction"],["Advertised to PE2","8 prefixes, 3 before the correction"]],"docs":[["Correction","troubleshooting",44],["Configuration","crpd",6],["Label operations","label-distribution",15]]},"P4":{"role":"Aggregation router and hierarchical reflector","igp":["BACKBONE","EDGE-2"],"groups":["RR","CUST"],"cluster":"10.140.10.24","rr":"Reflector for ISP1-ASBR2, client of RR1 and RR2","final":[["Advertised to ASBR2","8 prefixes. IOS XR reference, not changed"],["LDP neighbors","4 operational: P2, P3, P5 and ASBR2"],["LDP sync to ASBR2","Achieved"]],"docs":[["Configuration","ios-xr",4],["Advertisement to ASBR2","troubleshooting",56],["Cluster ID in the Cluster List","route-reflection",11]]},"P5":{"role":"Backbone P router","igp":["BACKBONE"],"groups":null,"cluster":null,"rr":"Client of RR1 and RR2. No BGP clients of its own","docs":[["Routes it receives","route-reflection",12]]},"RR1":{"role":"Backbone route reflector","igp":["BACKBONE"],"groups":["RR-CLIENT"],"cluster":"10.140.10.91","rr":"Reflector for the five P routers. Not an MPLS transit router","docs":[["Configuration","ios-xr",5],["Sessions","verification",23]]},"RR2":{"role":"Backbone route reflector","igp":["BACKBONE"],"groups":["RR-CLIENT"],"cluster":"10.140.10.91","rr":"Reflector for the five P routers. Not an MPLS transit router","final":[["advertise-inactive","In RR-CLIENT, final state"],["Advertised to P5","8 prefixes, 4 before the correction"]],"docs":[["Correction","troubleshooting",39],["Advertisement to P5","route-reflection",11],["Configuration","crpd",9],["Sessions","verification",24]]},"ASBR1":{"role":"Autonomous System Boundary Router","igp":["EDGE-2"],"groups":null,"cluster":null,"rr":"Client of ISP1-P2","final":[["Received from P2","8 prefixes, all BGP best paths. RIB not captured"]],"docs":[["Routes it receives","troubleshooting",55],["Its prefix, step by step","label-distribution",14]]},"ASBR2":{"role":"Autonomous System Boundary Router","igp":["EDGE-2"],"groups":null,"cluster":null,"rr":"Client of ISP1-P4","final":[["Received from P4","8 prefixes, 7 active in inet.0"],["LDP","Operational with P4 over eth1. Missing before the correction"],["IS-IS metric to P4","360, 16777394 before the correction"]],"docs":[["LDP correction","troubleshooting",61],["Routes it receives","troubleshooting",57],["Paths to it","verification",28]]}},"prefixes":{"ASBR1":{"hops":[[1,"ASBR1","P2",3,"captured"],[2,"P2","RR1",45,"captured"],[2,"P2","RR2",45,"captured"],[3,"RR1","P1",45,"derived"],[3,"RR2","P1",45,"derived"],[3,"RR1","P3",45,"captured"],[3,"RR2","P3",45,"derived"],[3,"RR2","P5",45,"captured"],[4,"P1","PE1",24018,"captured"],[4,"P1","PE2",24018,"captured"],[4,"P3","PE1",41,"captured"],[4,"P3","PE2",41,"captured"]],"seen":{"PE1":[{"via":"P1","label":24018,"resolved":"10.141.10.3 via eth1","cluster":["10.140.10.21","10.140.10.91","10.140.10.22"],"state":"Active","fig":["verification",29]},{"via":"P3","label":41,"resolved":"10.141.10.5 via eth2","cluster":["10.140.10.23","10.140.10.91","10.140.10.22"],"state":"Inactive: Not Best in its group - Update source","fig":["verification",29]}],"PE2":[{"via":"P1","label":24018,"resolved":"10.141.10.7 via Gi0/0/0/0","cluster":["10.140.10.21","10.140.10.91","10.140.10.22"],"state":"Best. Local label 24010","fig":["verification",27]},{"via":"P3","label":41,"resolved":null,"cluster":["10.140.10.23","10.140.10.91","10.140.10.22"],"state":"Valid, not best","fig":["verification",27]}],"RR1":[{"via":"P2","label":45,"resolved":null,"cluster":["10.140.10.22"],"state":"Best, only path. IGP metric 660","fig":["route-reflection",13]}],"RR2":[{"via":"P2","label":45,"resolved":null,"cluster":["10.140.10.22"],"state":"Active, only path. Adds 10.140.10.91 when it reflects","fig":["route-reflection",11]}]},"fwd":{"P1":{"segments":[["PE","P1"],["P1","P2"],["P2","ASBR1"]],"steps":[["PE","Push 24018","captured","No transport label: the PE and ISP1-P1 are neighbors, and CEF on ISP1-PE2 shows Implicit Null for that hop."],["P1","Swap 24018 to 45","derived","ISP1-P1 replaces its own label with the one ISP1-P2 advertised. Its forwarding table was not captured."],["P2","Pop 45","derived","ISP1-ASBR1 advertises label 3, so ISP1-P2 removes the label and sends IPv4."]]},"P3":{"segments":[["PE","P3"],["P3","P5"],["P5","P2"],["P2","ASBR1"]],"steps":[["PE","Push 41","captured","Label of the alternate path. It is in the table and not in use."],["P3","Swap 45, Push 20","captured","ISP1-P3 reaches ISP1-P2 through ISP1-P5, so it adds LDP label 20 on top."],["P5","Pop 20","derived","Penultimate hop toward ISP1-P2. It only looks at the LDP label."],["P2","Pop 45","derived","ISP1-ASBR1 advertises label 3, so ISP1-P2 removes the label and sends IPv4."]]}}},"ASBR2":{"hops":[[1,"ASBR2","P4",null,"none"],[2,"P4","RR1",24000,"notes"],[2,"P4","RR2",24000,"captured"],[3,"RR1","P1",24000,"derived"],[3,"RR2","P1",24000,"derived"],[3,"RR1","P3",24000,"captured"],[3,"RR2","P3",24000,"derived"],[3,"RR2","P5",24000,"captured"],[4,"P1","PE1",24017,"captured"],[4,"P1","PE2",24017,"captured"],[4,"P3","PE1",31,"captured"],[4,"P3","PE2",31,"captured"]],"seen":{"PE1":[{"via":"P1","label":24017,"resolved":"10.141.10.3 via eth1","cluster":["10.140.10.21","10.140.10.91","10.140.10.24"],"state":"Active","fig":["verification",30]},{"via":"P3","label":31,"resolved":"10.141.10.5 via eth2","cluster":["10.140.10.23","10.140.10.91","10.140.10.24"],"state":"Inactive: Not Best in its group - Update source","fig":["verification",30]}],"PE2":[{"via":"P1","label":24017,"resolved":"10.141.10.7 via Gi0/0/0/0","cluster":["10.140.10.21","10.140.10.91","10.140.10.24"],"state":"Best. Local label 24009","fig":["verification",28]},{"via":"P3","label":31,"resolved":null,"cluster":["10.140.10.23","10.140.10.91","10.140.10.24"],"state":"Valid, not best","fig":["verification",28]}],"RR2":[{"via":"P4","label":24000,"resolved":null,"cluster":["10.140.10.24"],"state":"Active, only path. Adds 10.140.10.91 when it reflects","fig":["route-reflection",11]}]},"fwd":{"P1":{"segments":[["PE","P1"],["P1","P4"],["P4","ASBR2"]],"steps":[["PE","Push 24017","captured","No transport label: the PE and ISP1-P1 are neighbors, and CEF on ISP1-PE2 shows Implicit Null for that hop."],["P1","Swap 24017 to 24000","derived","ISP1-P1 and ISP1-P4 share no link, so an LDP label toward ISP1-P4 is also needed. Neither that label nor the backbone path was captured."],["P4","Pop 24000","derived","Expected for a prefix of a directly connected neighbor. Not captured."]]},"P3":{"segments":[["PE","P3"],["P3","P4"],["P4","ASBR2"]],"steps":[["PE","Push 31","captured","Label of the alternate path. It is in the table and not in use."],["P3","Swap 31 to 24000","captured","ISP1-P4 is a direct neighbor of ISP1-P3, so no LDP label is added."],["P4","Pop 24000","derived","Expected for a prefix of a directly connected neighbor. Not captured."]]}}},"PE1":{"hops":[[1,"PE1","P1",null,"none"],[1,"PE1","P3",3,"derived"],[2,"P1","RR1",24000,"notes"],[2,"P1","RR2",24000,"captured"],[2,"P3","RR1",42,"notes"],[2,"P3","RR2",42,"notes"],[3,"RR2","P5",24000,"captured"],[3,"RR1","P2",24000,"derived"],[3,"RR2","P2",24000,"derived"],[3,"RR1","P4",24000,"derived"],[3,"RR2","P4",24000,"derived"],[4,"P3","PE2",null,"captured"],[4,"P2","ASBR1",42,"captured"],[4,"P4","ASBR2",null,"captured"]],"seen":{"RR2":[{"via":"P1","label":24000,"resolved":null,"cluster":["10.140.10.21"],"state":"Active, one of two entries","fig":["route-reflection",11]},{"via":"P3","label":42,"resolved":null,"cluster":null,"state":"Second entry. Label from my notes and from mpls.0 on ISP1-P3","fig":["label-distribution",15]}],"ASBR1":[{"via":"P2","label":42,"resolved":null,"from":"P1","cluster":["10.140.10.22","10.140.10.91","10.140.10.21"],"state":"Best, only path. Label and Cluster List read on ISP1-P2, which advertises it","fig":["troubleshooting",52]}]},"fwd":{"P2":{"segments":[["ASBR1","P2"],["P2","P1"],["P1","PE1"]],"steps":[["ASBR1","Push 42","derived","ISP1-P2 advertised this label. The CEF entry on ISP1-ASBR1 was not captured."],["P2","Swap 42 to 24000","derived","ISP1-P1 is a direct neighbor of ISP1-P2, so no LDP label is added. Not captured in mpls.0."],["P1","Pop 24000","derived","Last part of the path toward ISP1-PE1. Not captured on ISP1-P1."]]},"P1":{"segments":[["P1","PE1"]],"steps":[["P1","Pop 24000","derived","Last part of the path toward ISP1-PE1. Not captured on ISP1-P1."]]},"P3":{"segments":[["P3","PE1"]],"steps":[["P3","Pop 42","captured","Last part of the path toward ISP1-PE1, over eth1."]]}}},"PE2":{"hops":[[1,"PE2","P1",null,"none"],[1,"PE2","P3",3,"derived"],[2,"P1","RR1",24001,"notes"],[2,"P1","RR2",24001,"captured"],[2,"P3","RR1",43,"notes"],[2,"P3","RR2",43,"notes"],[3,"RR2","P5",24001,"captured"],[3,"RR1","P2",24001,"derived"],[3,"RR2","P2",24001,"derived"],[3,"RR1","P4",24001,"derived"],[3,"RR2","P4",24001,"derived"],[4,"P3","PE1",null,"captured"],[4,"P2","ASBR1",43,"captured"],[4,"P4","ASBR2",null,"captured"]],"seen":{"RR2":[{"via":"P1","label":24001,"resolved":null,"cluster":["10.140.10.21"],"state":"Active, one of two entries","fig":["route-reflection",11]},{"via":"P3","label":43,"resolved":null,"cluster":null,"state":"Second entry. Label from my notes and from mpls.0 on ISP1-P3","fig":["label-distribution",15]}],"ASBR1":[{"via":"P2","label":43,"resolved":null,"from":"P1","cluster":["10.140.10.22","10.140.10.91","10.140.10.21"],"state":"Best, only path. Label and Cluster List read on ISP1-P2, which advertises it","fig":["troubleshooting",52]}]},"fwd":{"P2":{"segments":[["ASBR1","P2"],["P2","P1"],["P1","PE2"]],"steps":[["ASBR1","Push 43","derived","ISP1-P2 advertised this label. The CEF entry on ISP1-ASBR1 was not captured."],["P2","Swap 43 to 24001","derived","ISP1-P1 is a direct neighbor of ISP1-P2, so no LDP label is added. Not captured in mpls.0."],["P1","Pop 24001","derived","Last part of the path toward ISP1-PE2. Not captured on ISP1-P1."]]},"P1":{"segments":[["P1","PE2"]],"steps":[["P1","Pop 24001","derived","Last part of the path toward ISP1-PE2. Not captured on ISP1-P1."]]},"P3":{"segments":[["P3","PE2"]],"steps":[["P3","Pop 43","captured","Last part of the path toward ISP1-PE2, over eth2."]]}}}}};
 const N = D.nodes, L = D.links, ids = Object.keys(N);
 const $ = id => document.getElementById(id), svg = $('map');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -53,7 +58,7 @@ const disp = id => ALIAS[id] || id;
 const PLAT = {xrd:'Cisco IOS XRd 24.2.11', crpd:'Juniper cRPD 26.2R1.7', iol:'Cisco IOL 17.12.01', linux:'Linux'};
 const PSHORT = {xrd:'IOS XRd', crpd:'cRPD', iol:'IOL', linux:'Linux'};
 const SP = {1:'SAPPHIRE',2:'GARNET',3:'EMERALD'};
-const VIEWS = {all:0, sapphire:1, garnet:2, emerald:3};
+const VIEWS = {all:0, sapphire:1, garnet:2, emerald:3, bgp:1};
 
 /* ---------- original layout ---------- */
 const BASE = {}, at = (id,x,y) => BASE[id] = [x,y];
@@ -83,17 +88,20 @@ function setView(name){
   if (!(name in VIEWS)) name = 'all';
   focus = VIEWS[name]; const t = {}; ALL.forEach(k => t[k] = true);
   t.lo6 = t.platform = false; t.lo4 = !!focus; t.oob = !focus; t.lids = !focus;
-  S = {name, t, labels: focus ? 'ip4' : 'none'}; pick = null;
-  panel(); draw(); info(); fit();
+  const bgp = name==='bgp'; if (bgp) t.zones = false;
+  S = {name, t, bgp, labels: focus && !bgp ? 'ip4' : 'none'}; pick = null;
+  document.body.classList.toggle('bgp', bgp); $('reset').hidden = !bgp;
+  legend(); luPanel(); panel(); draw(); info(); fit();
 }
 /* Labels are larger in views with fewer of them. */
 const F = () => S.labels === 'none' ? 34 : focus ? 27 : 24;
 const NS = () => focus ? 1.3 : 1.55;
 
 /* ---------- geometry ---------- */
-const P = id => PEERPOS[focus]?.[id] || BASE[id];
+const P = id => S.bgp ? BPOS[id] : PEERPOS[focus]?.[id] || BASE[id];
 const peerOf = id => L.some(l => l.role==='NNI' && (l.a===id && N[l.b].isp===focus || l.b===id && N[l.a].isp===focus));
 function nodeVisible(id){
+  if (S.bgp) return id in BPOS;
   const n = N[id];
   if (n.role==='MGMT') return !focus && S.t.oob;
   if (!S.t['r_'+n.role]) return false;
@@ -101,7 +109,7 @@ function nodeVisible(id){
   return S.t['isp'+n.isp];
 }
 const isNNI = l => l.role==='NNI';
-const linkVisible = l => nodeVisible(l.a) && nodeVisible(l.b) && S.t['k_'+l.role] && (!focus || N[l.a].isp===focus || N[l.b].isp===focus);
+const linkVisible = l => S.bgp ? lay.phy && igpLink(l) : nodeVisible(l.a) && nodeVisible(l.b) && S.t['k_'+l.role] && (!focus || N[l.a].isp===focus || N[l.b].isp===focus);
 const route = l => [P(l.a), ...(WAY[l.id]||[]), P(l.b)];
 const dist = (a,b) => Math.hypot(b[0]-a[0],b[1]-a[1]);
 const length = pts => pts.reduce((s,p,i) => i ? s+dist(pts[i-1],p) : 0, 0);
@@ -130,7 +138,7 @@ function layoutLabels(){
   vis.forEach(id => used.push(nodeBox(id)));
   links.forEach(l => { const r=route(l), n=length(r); for(let d=0;d<=n;d+=14){ const q=along(r,d).p; samples.push([q[0]-4,q[1]-4,8,8,l.id]); } });
   zoneList().forEach(z => { const w=z.name.length*22+16; used.push([z.tx-w/2,z.ty-30,w,38]); });
-  if (focus) for (const i of [1,2,3]) { const b=i!==focus&&S.t['isp'+i]&&box(i); if(b) used.push([b[0]+40,b[1]+10,b[2]-80,84]); }
+  if (focus && !S.bgp) for (const i of [1,2,3]) { const b=i!==focus&&S.t['isp'+i]&&box(i); if(b) used.push([b[0]+40,b[1]+10,b[2]-80,84]); }
   const hard=used.slice(); let gid=0;
   const push=(items,x,y)=>{ gid++; const [w]=size(items); items.forEach((it,i)=>LABELS.push({...it,gid,x,y:y+(i+.5)*LH(),w:it.text.length*F()*CH+12})); used.push([x-w/2,y,w,items.length*LH()]); };
   const best=(cands,items)=>{ const [w,h]=size(items); let win,cost=1e18; for(const [cx,cy,pen] of cands){ const box=[cx-w/2,cy,w,h]; let c=pen; for(const u of used) c+=hit(box,u)*20; for(const s of samples) if(s[4]!==items[0].link) c+=hit(box,s)*(items[0].link?14:.3); if(c<cost){cost=c;win=[cx,cy];} if(c===0)break; } return win; };
@@ -233,13 +241,15 @@ function oobDomain(){
 }
 function related(){
   if(!pick) return null;
+  if(pick.t==='sess'){ const s=sess(pick.id); return {n:new Set([s.a,s.b]),l:new Set(s.link?[s.link]:[])}; }
   if(pick.t==='link'){ const l=L.find(x=>x.id===pick.id); return {n:new Set([l.a,l.b]),l:new Set([l.id])}; }
   const ls=L.filter(l=>l.a===pick.id||l.b===pick.id); return {n:new Set([pick.id,...ls.flatMap(l=>[l.a,l.b])]),l:new Set(ls.map(l=>l.id))};
 }
 function render(){
   const rel=related(), dimN=id=>rel&&!rel.n.has(id)?' dim':'', dimL=id=>rel&&!rel.l.has(id)?' dim':'', pk=id=>pick?.id===id?' pk':'';
   let h=`<style>${CSS()}</style>${DEFS}`;
-  for (const i of [1,2,3]) if (S.t['isp'+i]){
+  if (S.bgp && lay.dom) h+=domainAreas();
+  if (!S.bgp) for (const i of [1,2,3]) if (S.t['isp'+i]){
     const b=box(i), p=PAL[i], o=D.operators[i]; if(!b) continue; const [x,y,w,ht]=b;
     h+=`<rect class="bx" data-isp="${i}" x="${x}" y="${y}" width="${w}" height="${ht}" rx="6" fill="${p.box}" stroke="${p.line}"/>`;
     h+= focus&&i!==focus ? `<text x="${x+w/2}" y="${y+48}" text-anchor="middle" font-size="36" font-weight="700" style="fill:${p.ink}">${SP[i]}</text><text x="${x+w/2}" y="${y+84}" text-anchor="middle" font-size="28" style="fill:${p.ink}">AS${o.asn}</text>`
@@ -251,12 +261,14 @@ function render(){
     const d='M'+route(l).map(p=>p.join(' ')).join('L');
     h+=`<g class="edge ${l.role}${dimL(l.id)}${pk(l.id)}" data-link="${l.id}"><path class="lk" d="${d}"/><path class="hitl" d="${d}"/></g>`;
   }
+  if (S.bgp) h+=bgpLayers(rel);
   for (const id of ids.filter(nodeVisible)){
     const n=N[id], p=P(id), w=plate(id), ph=S.t.platform?52:34;
     h+=`<g class="nd${dimN(id)}${pk(id)}" data-node="${id}" transform="translate(${p[0]} ${p[1]}) scale(${NS()})"><rect class="body" x="${-Math.max(w,94)/2-4}" y="-42" width="${Math.max(w,94)+8}" height="${ph+82}"/>${icon(n)}<rect class="plate" x="${-w/2}" y="38" width="${w}" height="${ph-4}" rx="3"/><text class="nm" x="0" y="62" text-anchor="middle">${esc(disp(id))}</text>${S.t.platform?`<text class="pf" x="0" y="80" text-anchor="middle">${PSHORT[n.platform]}</text>`:''}</g>`;
   }
   const hh=LH()/2;
   for (const b of LABELS) h+=`<g class="lb ${b.cls}${b.link?dimL(b.link):dimN(b.node)}" data-key="${b.key}" ${b.link?`data-link="${b.link}"`:`data-node="${b.node}"`}><rect x="${b.x-b.w/2}" y="${b.y-hh}" width="${b.w}" height="${hh*2}"/><text x="${b.x}" y="${b.y+F()*.36}" text-anchor="middle">${esc(b.text)}</text></g>`;
+  if (S.bgp) h+=bgpTop();
   svg.innerHTML=h;
 }
 function draw(){ layoutLabels(); render(); }
@@ -274,13 +286,13 @@ svg.addEventListener('wheel',e=>{
   if(EMBED && !document.fullscreenElement && !e.ctrlKey && !e.metaKey){ $('hint').hidden=false; clearTimeout(hintTimer); hintTimer=setTimeout(()=>$('hint').hidden=true,1100); return; }
   e.preventDefault(); zoom(e.deltaY>0?1.15:1/1.15,pt(e));
 },{passive:false});
-/* Drag pans, two fingers zoom, a click selects. */
+/* Drag pans, or moves a router in the BGP-LU view. Two fingers zoom, a click selects. */
 const touches=new Map(); let drag=null, gap=0;
 svg.addEventListener('pointerdown',e=>{
   if(e.button) return; touches.set(e.pointerId,e);
   if(touches.size===2){ const [a,b]=[...touches.values()]; gap=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY); drag=null; return; }
-  const node=e.target.closest('[data-node]'), link=e.target.closest('[data-link]');
-  drag={sx:e.clientX,sy:e.clientY,view:V.slice(),ctm:svg.getScreenCTM().a,moved:false,click:node?{t:'node',id:node.dataset.node}:link?{t:'link',id:link.dataset.link}:null};
+  const node=e.target.closest('[data-node]'), link=e.target.closest('[data-link]'), ses=e.target.closest('[data-sess]');
+  drag={sx:e.clientX,sy:e.clientY,view:V.slice(),ctm:svg.getScreenCTM().a,moved:false,node:S.bgp&&node?{id:node.dataset.node,from:pt(e),at:P(node.dataset.node).slice()}:null,click:node?{t:'node',id:node.dataset.node}:link?{t:'link',id:link.dataset.link}:ses?{t:'sess',id:ses.dataset.sess}:null};
   svg.setPointerCapture(e.pointerId);
 });
 svg.addEventListener('pointermove',e=>{
@@ -289,13 +301,15 @@ svg.addEventListener('pointermove',e=>{
   if(!drag) return tipFor(e);
   if(!drag.moved && Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)<4) return;
   drag.moved=true; $('tip').hidden=true;
+  if(drag.node){ const q=pt(e), n=drag.node; BPOS[n.id]=[n.at[0]+q[0]-n.from[0],n.at[1]+q[1]-n.from[1]]; draw(); return; }
   V=[drag.view[0]-(e.clientX-drag.sx)/drag.ctm,drag.view[1]-(e.clientY-drag.sy)/drag.ctm,drag.view[2],drag.view[3]]; applyView();
 });
 const release=e=>{ touches.delete(e.pointerId); const d=drag; drag=null; if(d && !d.moved && e.type==='pointerup'){ pick=d.click; render(); info(); } };
 svg.addEventListener('pointerup',release); svg.addEventListener('pointercancel',release); svg.addEventListener('pointerleave',()=>$('tip').hidden=true);
 function tipFor(e){
-  const node=e.target.closest('[data-node]'), link=e.target.closest('[data-link]'), tip=$('tip'); if(!node&&!link){ tip.hidden=true; return; }
+  const node=e.target.closest('[data-node]'), link=e.target.closest('[data-link]'), ses=e.target.closest('[data-sess]'), tip=$('tip'); if(!node&&!link&&!ses){ tip.hidden=true; return; }
   if(node){ const id=node.dataset.node, n=N[id]; tip.innerHTML=`<b>${disp(id)}</b><br>${n.isp?SP[n.isp]+' · ':''}${PLAT[n.platform]}${n.loopback?'<br>Lo0 '+n.loopback.ipv4:''}`; }
+  else if(ses){ const s=sess(ses.dataset.sess); tip.innerHTML=`<b>${short(s.a)} to ${short(s.b)}</b><br>${BL[s.k][3]}${s.bgp?'<br>iBGP, AFI 1 / SAFI 4':''}`; }
   else { const l=L.find(x=>x.id===link.dataset.link); tip.innerHTML=`<b>${l.id}</b> · ${l.role}<br>`+[l.a,l.b].map(id=>{const p=port(id,l.id); return `${id} ${esc(p.interface)} ${p.ipv4}`;}).join('<br>'); }
   tip.hidden=false; const r=$('stage').getBoundingClientRect();
   tip.style.left=Math.max(4,Math.min(e.clientX-r.left+14,r.width-tip.offsetWidth-4))+'px'; tip.style.top=Math.max(4,Math.min(e.clientY-r.top+14,r.height-tip.offsetHeight-4))+'px';
@@ -306,10 +320,12 @@ function info(){
   const el=$('info'); el.hidden=!pick; if(!pick) return;
   const go=(t,id)=>`<button class="go" data-t="${t}" data-id="${id}">${disp(id)}</button>`.replace('<button','<a role="button" tabindex="0"').replace('</button>','</a>');
   let h='<button id="close" class="x" aria-label="Close details">✕</button>';
-  if(pick.t==='node'){
+  if(pick.t==='sess') h+=sessInfo(sess(pick.id));
+  else if(pick.t==='node'){
     const n=N[pick.id];
     h+=`<h2>${disp(pick.id)}</h2><p>${PLAT[n.platform]}</p><p>${n.isp?`${SP[n.isp]} · AS${n.asn} · ${n.role}`:'Out-of-band management. Not part of any operator.'}</p>`;
     if(n.loopback) h+=`<h3>Loopback</h3><code>${n.loopback.ipv4}<br>${n.loopback.ipv6}</code>`;
+    if(S.bgp) h+=nodeInfo(pick.id);
     if(n.ports.length) h+=`<h3>Interfaces (${n.ports.length})</h3>`+n.ports.map(p=>`<div class="if"><b>${esc(p.interface)}</b> to ${go('node',p.peer)}<br>${p.ipv4}<br>${p.ipv6}<br>${go('link',p.link)} · ${p.role}</div>`).join('');
     else h+='<p>No data-plane links in the inventory.</p>';
   } else {
@@ -319,8 +335,9 @@ function info(){
   el.innerHTML=h; el.scrollTop=0;
 }
 function goTo(target){
-  const l=target.t==='link'&&L.find(x=>x.id===target.id), nodes=l?[l.a,l.b]:[target.id];
-  pick=null; if(nodes.some(id=>!nodeVisible(id)) || l&&!linkVisible(l)) setView('all');
+  const s=target.t==='sess'&&sess(target.id), l=target.t==='link'&&L.find(x=>x.id===target.id), nodes=s?[s.a,s.b]:l?[l.a,l.b]:[target.id];
+  pick=null; if(s&&!lay[s.k]){ lay[s.k]=true; luPanel(); } if(S.bgp&&l&&igpLink(l)) lay.phy=true;
+  if(nodes.some(id=>!nodeVisible(id)) || l&&!linkVisible(l)) setView('all');
   pick=target; render(); info();
   const ps=nodes.map(P), cx=ps.reduce((s,p)=>s+p[0],0)/ps.length, cy=ps.reduce((s,p)=>s+p[1],0)/ps.length, w=Math.max(1700,Math.abs(ps[0][0]-ps[ps.length-1][0])+900), r=svg.clientHeight/svg.clientWidth;
   V=[cx-w/2,cy-w*r/2,w,w*r]; applyView();
@@ -343,12 +360,173 @@ function results(){
 $('q').oninput=results; $('q').onkeydown=e=>{ if(e.key==='Enter'){ const r=results(); if(r.length){ goTo(r[0][1]); $('results').hidden=true; } } };
 function panel(){
   document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===S.name));
-  document.querySelector('#layers .pop').innerHTML=Object.entries(LAYERS).map(([g,items])=>`<b>${g}</b>`+items.filter(([k])=>!(focus&&k==='oob')).map(([k,n])=>`<label><input type="checkbox" data-t="${k}"${S.t[k]?' checked':''}>${n}</label>`).join('')).join('');
+  document.querySelector('#layers .pop').innerHTML=Object.entries(LAYERS).filter(([g])=>!S.bgp||g==='Labels').map(([g,items])=>`<b>${g}</b>`+items.filter(([k])=>!(focus&&k==='oob')).map(([k,n])=>`<label><input type="checkbox" data-t="${k}"${S.t[k]?' checked':''}>${n}</label>`).join('')).join('');
   $('labels').value=S.labels; $('open').href='viewer.html?view='+S.name;
 }
 $('views').onclick=e=>{ const v=e.target.dataset.view; if(v) setView(v); };
 $('labels').onchange=e=>{ S.labels=e.target.value; draw(); };
 $('layers').onchange=e=>{ S.t[e.target.dataset.t]=e.target.checked; pick=null; info(); draw(); if(fitted) fit(); };
+/* ---------- BGP-LU view of SAPPHIRE. Facts come from tools/bgp_lu.json ---------- */
+const X = s => 'ISP1-'+s, short = id => id.replace('ISP1-','');
+/* Boundary routers sit on the border between the two IGP domains they join. */
+const HOME = {PE1:[430,1010],PE2:[430,1960],P1:[1010,1010],P3:[1010,1960],P5:[1440,1485],P2:[1870,1010],P4:[1870,1960],RR1:[1200,330],RR2:[1680,330],ASBR1:[2450,1010],ASBR2:[2450,1960]};
+const BPOS = {};
+const placeHome = () => { for (const k in HOME) BPOS[X(k)] = HOME[k].slice(); };
+placeHome();
+const EV = {captured:'Captured',notes:'My notes, no capture',derived:'Derived',none:'Not captured'};
+const BL = { /* color, dash, width, name */
+  phy:['#56687a','',3.4,'Physical links'], isis:['#0f766e','18 7',4,'IS-IS adjacencies'], ldp:['#92400e','4 9',5,'LDP sessions'],
+  e1:['#be185d','20 11',5,'EDGE-1 BGP-LU'], e2:['#a16207','20 11',5,'EDGE-2 BGP-LU'], r1:['#6d28d9','2 11',6,'RR1 sessions'], r2:['#0369a1','2 11',6,'RR2 sessions'],
+  ppx:['#c2410c','',7,'Prefix propagation'], mlb:['#111827','',0,'MPLS labels'], fwd:['#15803d','',11,'Data plane path'], dom:['#7fa3dc','',0,'IGP domains']
+};
+const BGPK = ['e1','e2','r1','r2'], GROUPK = {'EDGE-1':'e1','EDGE-2':'e2',RR1:'r1',RR2:'r2'};
+const SESS = [];
+for (const [g,list] of Object.entries(B.sessions)) for (const [a,b] of list) SESS.push({id:`B:${a}:${b}`,k:GROUPK[g],a:X(a),b:X(b),bgp:true});
+const IGPROLE = {ACCESS:'EDGE-1',CORE:'BACKBONE',RR:'BACKBONE',EDGE:'EDGE-2'};
+const igpLink = l => l.role in IGPROLE && l.a in BPOS && l.b in BPOS;
+for (const l of L.filter(igpLink)){
+  SESS.push({id:'I:'+l.id,k:'isis',a:l.a,b:l.b,link:l.id,inst:IGPROLE[l.role]});
+  if (l.role!=='RR') SESS.push({id:'D:'+l.id,k:'ldp',a:l.a,b:l.b,link:l.id,ev:B.ldp.captured.includes(l.id)?'captured':B.ldp.notes.includes(l.id)?'notes':'none'});
+}
+const sess = id => SESS.find(s => s.id===id);
+const bgpSess = (a,b) => SESS.find(s => s.bgp && (s.a===X(a)&&s.b===X(b) || s.a===X(b)&&s.b===X(a)));
+const LU = {pfx:'ASBR1',obs:'PE1',via:'P1'};
+const lay = {phy:true,dom:true,e1:true,e2:true,r1:true,r2:true,ppx:true,mlb:true,isis:false,ldp:false,fwd:false};
+const luPath = () => B.prefixes[LU.pfx].seen[LU.obs].find(p => p.via===LU.via);
+function setLu(o){
+  Object.assign(LU,o); const seen=B.prefixes[LU.pfx].seen;
+  if(!seen[LU.obs]) LU.obs=Object.keys(seen)[0];
+  if(!seen[LU.obs].some(p=>p.via===LU.via)) LU.via=seen[LU.obs][0].via;
+  luPanel(); render(); if(pick?.t==='sess') info();
+}
+const isRR = s => s.startsWith('RR');
+const forwarding = () => isRR(LU.obs) && B.prefixes[LU.pfx].seen.PE1 ? null : B.prefixes[LU.pfx].fwd[LU.via];
+const real = s => s==='PE' ? LU.obs : s;
+/* A hop is highlighted when it lies between the origin and the selected router through the selected path. */
+function onPath([step,from,to]){
+  const {pfx,obs,via}=LU;
+  const src=luPath().from; /* PE prefix seen from an ASBR: PE, src, RR1, via, ASBR */
+  if (src) return step===1 ? to===src : step===2 ? from===src&&to==='RR1' : step===3 ? from==='RR1'&&to===via : from===via&&to===obs;
+  if (!pfx.startsWith('ASBR')) return step===1 ? to===via : step===2 && from===via && to===obs;
+  if (isRR(obs)) return step===1 || step===2 && to===obs;
+  return step<3 || step===3 && to===via || step===4 && from===via && to===obs;
+}
+
+/* ---------- geometry ---------- */
+const lerp = (a,b,k) => [a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k];
+const dOf = pts => 'M'+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L');
+const linkOf = (a,b) => L.find(l => l.a===X(a)&&l.b===X(b) || l.a===X(b)&&l.b===X(a));
+function shifted(pts,d){ const [a,b]=pts, n=dist(a,b)||1, o=[-(b[1]-a[1])/n*d,(b[0]-a[0])/n*d]; return pts.map(p=>[p[0]+o[0],p[1]+o[1]]); }
+/* One curve per BGP session. It avoids the other routers and the curves already drawn. */
+let curveKey='', CURVES={};
+function curves(){
+  const key=Object.values(BPOS).join('|'); if(key===curveKey) return CURVES;
+  curveKey=key; CURVES={}; const done=[];
+  for (const s of SESS.filter(x=>x.bgp)){
+    const a=P(s.a), b=P(s.b), n=dist(a,b)||1, nx=-(b[1]-a[1])/n, ny=(b[0]-a[0])/n, others=Object.keys(BPOS).filter(id=>id!==s.a&&id!==s.b).map(P);
+    let best, cost=1e18;
+    for (const m of [80,-80,120,-120,175,-175,240,-240,310,-310,390,-390]){
+      const o=[nx*m,ny*m], c1=lerp(a,b,.3), c2=lerp(a,b,.7), pts=[];
+      for (let i=0;i<=32;i++){ const t=i/32,u=1-t; pts.push([0,1].map(k=>u*u*u*a[k]+3*u*u*t*(c1[k]+o[k])+3*u*t*t*(c2[k]+o[k])+t*t*t*b[k])); }
+      let c=Math.abs(m);
+      for (const q of pts) for (const w of others) if(Math.abs(q[0]-w[0])<135&&q[1]-w[1]>-70&&q[1]-w[1]<135) c+=900;
+      for (let i=6;i<27;i++) for (const q of done) if(Math.abs(q[0]-pts[i][0])<22&&Math.abs(q[1]-pts[i][1])<22) c+=70;
+      if(c<cost){ cost=c; best=pts; }
+    }
+    CURVES[s.id]=best; done.push(...best.slice(6,27));
+  }
+  return CURVES;
+}
+const curveFrom = (s,from) => s.a===X(from) ? curves()[s.id] : [...curves()[s.id]].reverse();
+
+/* ---------- drawing ---------- */
+function domainAreas(){
+  const q=n=>BPOS[X(n)], box=(name,sub,x1,y1,x2,y2,fill,end)=>`<rect class="bx" data-dom="${name}" x="${x1}" y="${y1}" width="${x2-x1}" height="${y2-y1}" rx="6" fill="${fill}" stroke="#7fa3dc"/><text x="${end?x2-28:x1+28}" y="${y1+58}" font-size="42" font-weight="700" text-anchor="${end?'end':'start'}" style="fill:#1e3a8a">${name}</text><text x="${end?x2-28:x1+28}" y="${y1+96}" font-size="27" text-anchor="${end?'end':'start'}" style="fill:#1e3a8a">${sub}</text>`;
+  const min=Math.min, max=Math.max, w=(...n)=>n.map(q);
+  const lx=(q('P1')[0]+q('P3')[0])/2, rx=(q('P2')[0]+q('P4')[0])/2;
+  const e1=w('PE1','PE2','P1','P3'), bb=w('P1','P2','P3','P4','P5','RR1','RR2');
+  const ys=p=>p.map(v=>v[1]), xs=p=>p.map(v=>v[0]);
+  const bTop=min(...ys(bb))-190, bBot=max(...ys(bb))+190;
+  let h=box('EDGE-1','IS-IS L2 + LDP',min(...xs(e1))-240,min(...ys(e1))-260,lx,max(...ys(e1))+190,'#EFF6FF');
+  h+=box('BACKBONE','IS-IS L2 + LDP',lx,bTop,rx,bBot,'#DBEAFE');
+  for (const [p,a] of [['P2','ASBR1'],['P4','ASBR2']]){ const e=w(p,a); h+=box('EDGE-2',`${p} and ${a}`,rx,min(...ys(e))-260,max(...xs(e))+240,max(...ys(e))+190,'#EFF6FF',true); }
+  return h;
+}
+function bgpLayers(rel){
+  const dim=s=>rel&&(pick.t==='sess'?s.id!==pick.id:!(pick.t==='node'&&(s.a===pick.id||s.b===pick.id)))?' dim':'';
+  let h=''; const f=lay.fwd&&forwarding();
+  if(f) for (const seg of f.segments){ const [a,b]=seg.map(real), l=linkOf(a,b);
+    h+=`<path data-fwd="${a}:${b}" d="${dOf([P(X(a)),P(X(b))])}" fill="none" stroke="${BL.fwd[0]}" stroke-width="${BL.fwd[2]}" stroke-opacity=".7"${l?'':' stroke-dasharray="26 16"'} pointer-events="none"/>`; }
+  for (const s of SESS.filter(s=>lay[s.k])){
+    const pts=s.bgp?curves()[s.id]:shifted([P(s.a),P(s.b)],s.k==='isis'?12:-12), [c,dash,w0]=BL[s.k], w=w0+(pick?.id===s.id?4:0), d=dOf(pts);
+    h+=`<g class="ses${dim(s)}" data-sess="${s.id}"><path d="${d}" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="${w+4}"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-dasharray="${dash}" stroke-linecap="round"/><path class="hitl" d="${d}"/></g>`;
+  }
+  if(lay.ppx) for (const x of B.prefixes[LU.pfx].hops){
+    const s=bgpSess(x[1],x[2]), on=onPath(x), pts=curveFrom(s,x[1]), n=length(pts); if(!lay[s.k]) continue;
+    h+=`<g data-hop="${x[1]}:${x[2]}" data-on="${+on}" opacity="${on?1:.2}" pointer-events="none"><path d="${dOf(pts)}" fill="none" stroke="${BL.ppx[0]}" stroke-width="${on?7:4}"${x[4]==='none'?' stroke-dasharray="10 9"':''}/>`;
+    for (const k of [.3,.72]){ const {p,u}=along(pts,n*k); h+=`<path d="M-13 -14L15 0L-13 14Z" fill="${BL.ppx[0]}" stroke="#fff" stroke-width="2" transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)}) rotate(${(Math.atan2(u[1],u[0])*180/Math.PI).toFixed(1)})"/>`; }
+    h+='</g>';
+  }
+  return h;
+}
+/* Label values go above routers and links, where they cover the least. */
+function bgpTop(){
+  const boxes=Object.keys(BPOS).map(nodeBox); LABELS.forEach(b=>boxes.push([b.x-b.w/2,b.y-LH()/2,b.w,LH()]));
+  const H=46, wide=t=>t.length*18+18, put=c=>{ let best,m=1e18; c.forEach((b,i)=>{ const q=boxes.reduce((s,o)=>s+hit(b,o),0)+i*30; if(q<m){ m=q; best=b; } }); boxes.push(best); return best; };
+  const tag=(b,t,c,o,attr)=>`<g ${attr} opacity="${o?1:.55}" pointer-events="none"><rect x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${H}" rx="5" fill="#fff" stroke="${o?c:'#8292a3'}" stroke-width="${o?3:1.5}"/><text x="${b[0]+b[2]/2}" y="${b[1]+34}" text-anchor="middle" font-size="32" font-weight="700" style="fill:${o?c:'#526077'}">${esc(t)}</text></g>`;
+  let h=''; const f=lay.fwd&&forwarding();
+  if(f) for (const [who,op] of f.steps){ const n=real(who), p=P(X(n)), w=wide(op); h+=tag(put([[0,-118],[0,170],[w/2+130,20],[-w/2-130,20]].map(([x,y])=>[p[0]+x-w/2,p[1]+y-H/2,w,H])),op,BL.fwd[0],true,`data-op="${n}"`); }
+  if(lay.mlb||lay.ppx) for (const x of [...B.prefixes[LU.pfx].hops].sort((a,b)=>onPath(b)-onPath(a))){
+    const [step,from,to,lab,ev]=x, s=bgpSess(from,to), on=onPath(x), pts=curveFrom(s,from), n=length(pts); if(!lay[s.k]||!on&&lab===null) continue;
+    const t=[lay.ppx?step+'.':'',lay.mlb?(lab===3?'3 (Impl-Null)':lab??'not captured'):''].join(' ').trim(), w=wide(t);
+    h+=tag(put([.5,.42,.58,.34,.66,.26,.74,.2,.8].map(k=>{ const p=along(pts,n*k).p; return [p[0]-w/2,p[1]-H/2,w,H]; })),t,BL.ppx[0],on,`data-lab="${from}:${to}" data-ev="${ev}"`);
+  }
+  return h;
+}
+
+/* ---------- panels ---------- */
+const swatch = k => k==='dom' ? '<svg viewBox="0 0 34 12"><rect x="2" y="1" width="30" height="10" rx="2" fill="#DBEAFE" stroke="#7fa3dc"/></svg>' : k==='mlb' ? '<svg viewBox="0 0 34 12"><rect x="5" y="1" width="24" height="10" rx="2" fill="#fff" stroke="#c2410c" stroke-width="1.5"/></svg>'
+  : `<svg viewBox="0 0 34 12"><path d="M3 6H31" stroke="${BL[k][0]}" stroke-width="${k==='fwd'?5:3}" stroke-linecap="round" stroke-dasharray="${{isis:'8 4',ldp:'2 5',e1:'9 6',e2:'9 6',r1:'.5 6',r2:'.5 6'}[k]||''}"/></svg>`;
+const docLink = ([page,fig],t) => `<a href="../lab/sapphire/bgp-lu/${page}/#figure-${String(fig).padStart(2,'0')}" target="_top">${t||'Figure '+String(fig).padStart(2,'0')}</a>`;
+const lo = s => N[X(s)].loopback.ipv4;
+function luPanel(){
+  const el=$('lu'); el.hidden=!S.bgp; if(el.hidden) return;
+  const {pfx,obs,via}=LU, seen=B.prefixes[pfx].seen, p=luPath(), f=forwarding(), had=document.activeElement?.dataset?.f, bare=c=>c.split('/')[0];
+  const seg=(attr,list,cur,name)=>`<div class="seg">${list.map(v=>`<button data-${attr}="${v}" data-f="${attr}${v}" aria-pressed="${v===cur}">${name(v)}</button>`).join('')}</div>`;
+  const check=k=>`<label><input type="checkbox" data-lay="${k}" data-f="l${k}"${lay[k]?' checked':''}>${swatch(k)}${BL[k][3]}</label>`;
+  el.innerHTML=`<h2>Layers</h2><div class="lays">${['phy','dom','isis','ldp'].map(check).join('')}<label class="all"><input type="checkbox" data-all data-f="all"${BGPK.every(k=>lay[k])?' checked':''}>All BGP sessions (16)</label>${BGPK.map(check).join('')}${['ppx','mlb','fwd'].map(check).join('')}</div>
+  <h2>Prefix explorer</h2><label class="lb1" for="pfx">Prefix</label><select id="pfx" data-f="pfx">${Object.keys(B.prefixes).map(k=>`<option value="${k}"${k===pfx?' selected':''}>${lo(k)} · ${k}</option>`).join('')}</select>
+  <span class="lb1">Seen from</span>${seg('obs',Object.keys(seen),obs,v=>v)}<span class="lb1">Path</span>${seg('via',seen[obs].map(x=>x.via),via,v=>`via ${v} · ${seen[obs].find(x=>x.via===v).label}`)}
+  <h3>Control plane</h3><dl><dt>Originator ID</dt><dd>${bare(lo(pfx))}</dd><dt>BGP next hop</dt><dd>${bare(lo(via))} (${via})</dd><dt>Received label</dt><dd>${p.label}</dd><dt>Resolved next hop</dt><dd>${p.resolved||'Not in the capture'}</dd><dt>Cluster List</dt><dd>${p.cluster?p.cluster.join('<br>'):'Not captured'}</dd><dt>State</dt><dd>${p.state}</dd><dt>Source</dt><dd>${X(obs)}, ${PSHORT[N[X(obs)].platform]}, ${docLink(p.fig)}</dd></dl>
+  <h3>Data plane</h3>${f?`<ol>${f.steps.map(([n,op,ev,tx])=>`<li><b>${real(n)}: ${op}</b> <small>${EV[ev]}</small><br>${tx}</li>`).join('')}</ol>${via==='P3'&&seen.PE1?'<p>Failover to this path has not been tested.</p>':''}`:'<p>Route reflectors do not forward this traffic. Select a PE to see the packet path.</p>'}
+  <p class="nt">Labels observed on ${B.captured}. They are not live, and each one only has meaning on the router that assigned it.</p>`;
+  if(had) el.querySelector(`[data-f="${had}"]`)?.focus();
+}
+function sessInfo(s){
+  let h=`<h2>${short(s.a)} to ${short(s.b)}</h2><p>${BL[s.k][3]}</p>`;
+  if(s.bgp){ const x=B.prefixes[LU.pfx].hops.filter(x=>bgpSess(x[1],x[2])===s);
+    h+='<p>iBGP, AS65001, IPv4 labeled unicast (AFI 1, SAFI 4), between loopbacks.</p>'+`<h3>${lo(LU.pfx)}</h3>`+(x.length?x.map(([n,a,b,lab,ev])=>`<p>${a} to ${b}: ${lab===null?'label not captured':lab===3?'label 3, Implicit Null':'label '+lab}. <small>${lab===null?(ev==='captured'?'Route captured':''):EV[ev]}</small></p>`).join(''):'<p>Not shown on this session by the captures.</p>'); }
+  else if(s.k==='isis') h+=`<p>Level 2, IPv4 and IPv6 topologies. Domain ${s.inst}.</p>`+`<p><a href="../lab/sapphire/isis/verification/" target="_top">IS-IS verification</a></p>`;
+  else h+=`<p>${{captured:'Confirmed in the captures, by the session itself or by LDP labels learned over this link.',notes:'Established according to my notes. No capture yet.',none:'Part of the design. No capture of this session.'}[s.ev]}</p>`;
+  return h+`<h3>Routers</h3>`+[s.a,s.b].map(id=>`<div class="if"><a role="button" tabindex="0" data-t="node" data-id="${id}">${id}</a><br>${PLAT[N[id].platform]}<br>${N[id].loopback.ipv4}</div>`).join('')+(s.link?`<p>Physical link <a role="button" tabindex="0" data-t="link" data-id="${s.link}">${s.link}</a></p>`:'');
+}
+const CMD = {
+  xrd:{all:['show bgp ipv4 labeled-unicast summary','show bgp ipv4 labeled-unicast <prefix>'],lsr:['show cef <prefix> detail','show mpls forwarding','show mpls ldp neighbor brief']},
+  crpd:{all:['show bgp summary','show route <prefix> exact detail','show route advertising-protocol bgp <neighbor> detail'],lsr:['show route table inet.3','show route table mpls.0','show ldp session']}
+};
+function nodeInfo(id){
+  const s=short(id), n=B.nodes[s]; if(!n) return '';
+  const list=SESS.filter(x=>x.bgp&&(x.a===id||x.b===id)), c=CMD[N[id].platform];
+  return `<h3>BGP-LU</h3><dl><dt>Role</dt><dd>${n.role}</dd><dt>Router ID</dt><dd>${N[id].loopback.ipv4.split('/')[0]}</dd><dt>IGP domains</dt><dd>${n.igp.join(', ')}</dd><dt>BGP groups</dt><dd>${n.groups?n.groups.join(', '):'Not captured'}</dd><dt>Reflection</dt><dd>${n.rr}</dd>${n.cluster?`<dt>Cluster ID</dt><dd>${n.cluster}</dd>`:''}${(n.final||[]).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>${n.final?`<p class="nt">Captured on ${B.captured}, not live.</p>`:''}<h3>BGP neighbors (${list.length})</h3><p>${list.map(x=>`<a role="button" tabindex="0" data-t="sess" data-id="${x.id}">${short(x.a===id?x.b:x.a)}</a>`).join(', ')}</p><h3>Commands</h3><code>${[...c.all,...(isRR(s)?[]:c.lsr)].map(esc).join('<br>')}</code><h3>In this chapter</h3><p>${n.docs.map(([t,page,fig])=>docLink([page,fig],t)).join('<br>')}</p>`;
+}
+$('lu').addEventListener('change',e=>{ const d=e.target.dataset;
+  if(e.target.id==='pfx') return setLu({pfx:e.target.value});
+  if(d.lay) lay[d.lay]=e.target.checked; else if('all' in d) BGPK.forEach(k=>lay[k]=e.target.checked); else return;
+  if(pick?.t==='sess'&&!lay[sess(pick.id).k]) { pick=null; info(); } luPanel(); draw(); if(fitted) fit(); });
+$('lu').addEventListener('click',e=>{ const b=e.target.closest('button'); if(b?.dataset.obs) setLu({obs:b.dataset.obs}); else if(b?.dataset.via) setLu({via:b.dataset.via}); });
+$('reset').onclick=()=>{ placeHome(); draw(); fit(); };
+const bgpLegend = () => '<span>Click a session or router for details. Drag a router to move it.</span><span>Arrows show the direction of the advertisement, and numbers show the order.</span><span>Faded labels belong to other paths.</span>';
+
 $('zin').onclick=()=>zoom(.8); $('zout').onclick=()=>zoom(1.25); $('fit').onclick=fit;
 $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
 document.addEventListener('fullscreenchange',()=>{ $('full').textContent=document.fullscreenElement?'Exit fullscreen':'Fullscreen'; fitted=true; });
@@ -362,7 +540,8 @@ $('save').onclick=()=>{
 document.body.classList.toggle('embed',EMBED); $('open').hidden=!EMBED; $('save').hidden=EMBED;
 /* An operator chapter embeds one view, so the selector would only take readers out of context. */
 $('views').hidden=EMBED && (params.get('view')||'all')!=='all';
-$('legend').innerHTML=[['router-xr-symbol','Cisco IOS XRd'],['router-xe-symbol','Cisco IOL'],['router-juniper-symbol','Juniper cRPD']].map(([i,t])=>`<span><svg viewBox="0 0 64 48"><use href="#${i}" width="64" height="48"/></svg>${t}</span>`).join('')+'<span><i></i>Internal or UNI link</span><span><i class="nni"></i>NNI</span><span><i class="bd"></i>Backdoor</span>'+(VIEWS[params.get('view')]?'':'<span><i class="oob"></i>OOB, logical</span>');
+const ICONS=[['router-xr-symbol','Cisco IOS XRd'],['router-xe-symbol','Cisco IOL'],['router-juniper-symbol','Juniper cRPD']].map(([i,t])=>`<span><svg viewBox="0 0 64 48"><use href="#${i}" width="64" height="48"/></svg>${t}</span>`).join('');
+function legend(){ $('legend').innerHTML=ICONS.replace(S.bgp?/<span>(?:(?!<\/span>).)*IOL<\/span>/:/$^/,'')+(S.bgp?bgpLegend():'<span><i></i>Internal or UNI link</span><span><i class="nni"></i>NNI</span><span><i class="bd"></i>Backdoor</span>'+(focus?'':'<span><i class="oob"></i>OOB, logical</span>')); }
 setView(params.get('view'));
 new ResizeObserver(()=>{ if(fitted) fit(); }).observe($('stage'));
 </script></body></html>

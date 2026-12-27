@@ -1,0 +1,2447 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Operational commands for BGP Labeled Unicast on Cisco IOS XR and Juniper Junos, with what to read and what it means.">
+      
+      
+        <meta name="author" content="Daniel Fonque">
+      
+      
+        <link rel="canonical" href="https://danielfonque.com/labs/multicarrier-isp/lab/sapphire/bgp-lu/commands/">
+      
+      
+        <link rel="prev" href="../troubleshooting/">
+      
+      
+        <link rel="next" href="../references/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../assets/logo.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>BGP-LU Command Reference - Multicarrier ISP</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap">
+    
+      <link rel="stylesheet" href="../../../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#command-reference" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../.." title="Multicarrier ISP" class="md-header__button md-logo" aria-label="Multicarrier ISP" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Multicarrier ISP
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              BGP-LU Command Reference
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://danielfonque.com" title="Daniel Fonque's website" aria-label="Daniel Fonque's website, danielfonque.com" class="md-source mc-site" target="_blank" rel="noopener">
+  <div class="md-source__icon md-icon">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2m-5.15 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56M14.34 14H9.66c-.1-.66-.16-1.32-.16-2s.06-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2M12 19.96c-.83-1.2-1.5-2.53-1.91-3.96h3.82c-.41 1.43-1.08 2.76-1.91 3.96M8 8H5.08A7.92 7.92 0 0 1 9.4 4.44C8.8 5.55 8.35 6.75 8 8m-2.92 8H8c.35 1.25.8 2.45 1.4 3.56A8 8 0 0 1 5.08 16m-.82-2C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2M12 4.03c.83 1.2 1.5 2.54 1.91 3.97h-3.82c.41-1.43 1.08-2.77 1.91-3.97M18.92 8h-2.95a15.7 15.7 0 0 0-1.38-3.56c1.84.63 3.37 1.9 4.33 3.56M12 2C6.47 2 2 6.5 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    danielfonque.com
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="Multicarrier ISP" class="md-nav__button md-logo" aria-label="Multicarrier ISP" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.svg" alt="logo">
+
+    </a>
+    Multicarrier ISP
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://danielfonque.com" title="Daniel Fonque's website" aria-label="Daniel Fonque's website, danielfonque.com" class="md-source mc-site" target="_blank" rel="noopener">
+  <div class="md-source__icon md-icon">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2m-5.15 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56M14.34 14H9.66c-.1-.66-.16-1.32-.16-2s.06-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2M12 19.96c-.83-1.2-1.5-2.53-1.91-3.96h3.82c-.41 1.43-1.08 2.76-1.91 3.96M8 8H5.08A7.92 7.92 0 0 1 9.4 4.44C8.8 5.55 8.35 6.75 8 8m-2.92 8H8c.35 1.25.8 2.45 1.4 3.56A8 8 0 0 1 5.08 16m-.82-2C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2M12 4.03c.83 1.2 1.5 2.54 1.91 3.97h-3.82c.41-1.43 1.08-2.77 1.91-3.97M18.92 8h-2.95a15.7 15.7 0 0 0-1.38-3.56c1.84.63 3.37 1.9 4.33 3.56M12 2C6.47 2 2 6.5 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    danielfonque.com
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../purpose/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab Infrastructure & Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Network Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../design-background/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design Background
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../topology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Topology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../addressing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Addressing & OOB Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../intercarrier/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Intercarrier Connectivity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Service Provider Engineering
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Service Provider Engineering
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5_1" id="__nav_5_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ISP 1 — SAPPHIRE
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ISP 1 — SAPPHIRE
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../topology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_1_3" id="__nav_5_1_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IS-IS Multi-Topology
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_1_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_1_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    IS-IS Multi-Topology
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../isis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../isis/implementation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Implementation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../isis/multi-topology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-Topology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../isis/verification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../isis/troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5_1_4" id="__nav_5_1_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BGP Labeled Unicast
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_1_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5_1_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    BGP Labeled Unicast
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../topology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BGP Topology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration-strategy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration Strategy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ios-xr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cisco IOS XR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../crpd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Juniper cRPD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../route-reflection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Route Reflection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../label-distribution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Label Distribution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../forwarding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Routing & Forwarding
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../verification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command Reference
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#platform-and-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Platform and configuration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bgp-sessions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BGP sessions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#received-and-advertised-routes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Received and advertised routes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#best-path-and-reflection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Best path and reflection
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#installation-in-the-routing-tables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installation in the routing tables
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ldp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LDP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mpls-operations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MPLS operations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#connectivity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Connectivity
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../references/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    References
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ISP 2 — GARNET
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ISP 2 — GARNET
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../garnet/topology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../garnet/architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ISP 3 — EMERALD
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ISP 3 — EMERALD
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../emerald/topology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../emerald/architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project Resources
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Project Resources
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Engineering Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../conventions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Engineering Methodology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../references/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technical References
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About the Author
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#platform-and-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Platform and configuration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bgp-sessions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        BGP sessions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#received-and-advertised-routes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Received and advertised routes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#best-path-and-reflection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Best path and reflection
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#installation-in-the-routing-tables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installation in the routing tables
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ldp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        LDP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#mpls-operations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        MPLS operations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#connectivity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Connectivity
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 class="mc-heading--sapphire" id="command-reference">Command Reference<a class="headerlink" href="#command-reference" title="Permanent link">&para;</a></h1>
+<p class="mc-subtitle">Cisco IOS XR 24.2.11 · Juniper cRPD 26.2R1.7</p>
+
+<p>The commands are in the order of the questions I ask, from <em>which router is this</em> to <em>does the packet arrive</em>. The addresses are the ones in the lab. Where the site has a capture, there is a link to it.</p>
+<h2 id="platform-and-configuration">Platform and configuration<a class="headerlink" href="#platform-and-configuration" title="Permanent link">&para;</a></h2>
+<details class="example">
+<summary>Identify the platform and version</summary>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Cisco IOS XR</label><label for="__tabbed_1_2">Juniper Junos</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>show version
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>show install active summary
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>show version
+</code></pre></div>
+</div>
+</div>
+</div>
+<ul>
+<li><strong>Shows:</strong> software release, platform and uptime.</li>
+<li><strong>Why:</strong> defaults and available commands change between releases and platforms. A documentation page is only useful for the version in front of you.</li>
+<li><strong>Key fields:</strong> <code>Version</code> on IOS XR, <code>Junos</code> on cRPD, and the uptime.</li>
+<li><strong>Healthy:</strong> the version matches the inventory, and the uptime matches the last change.</li>
+<li><strong>Symptom:</strong> a short uptime explains missing labels, new label values and young BGP sessions.</li>
+<li><strong>Platform limits:</strong> both are containers. A restart also resets the settings that live in the network namespace.</li>
+</ul>
+</details>
+<details class="example">
+<summary>Read the BGP configuration, with inheritance</summary>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Cisco IOS XR</label><label for="__tabbed_2_2">Juniper Junos</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>show running-config router bgp
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>show running-config inheritance router bgp
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>show bgp neighbor-group CUST configuration
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>show configuration protocols bgp
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>show configuration protocols bgp | display inheritance no-comments
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>show configuration policy-options policy-statement BGP-LU-EXPORT
+</code></pre></div>
+</div>
+</div>
+</div>
+<ul>
+<li><strong>Shows:</strong> the configuration as written, and after groups are expanded.</li>
+<li><strong>Why:</strong> a group that matches nothing gives no error.</li>
+<li><strong>Key fields:</strong> address family, next-hop-self, client status, Cluster ID and export policy.</li>
+<li><strong>Healthy:</strong> each neighbor has one role, and only the address and the Cluster ID change between routers with the same role.</li>
+<li><strong>Symptom:</strong> a statement is in the group and not in the expanded output.</li>
+<li><strong>Captures:</strong> <a href="../ios-xr/#figure-03">Figure 03</a>, <a href="../crpd/#figure-06">Figure 06</a>.</li>
+<li><strong>Platform limits:</strong> none for the configuration.</li>
+</ul>
+</details>
+<details class="example">
+<summary>Apply a change and confirm it</summary>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Cisco IOS XR</label><label for="__tabbed_3_2">Juniper Junos</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>show commit changes diff
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>commit confirmed 300
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>commit
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>show configuration commit list
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>show | compare
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>commit check
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>commit confirmed 5
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>commit
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>show system commit
+</code></pre></div>
+</div>
+</div>
+</div>
+<ul>
+<li><strong>Shows:</strong> the difference before the change, and who changed what afterward.</li>
+<li><strong>Why:</strong> an unconfirmed change disappears on its own, and the checks done before that look correct.</li>
+<li><strong>Key fields:</strong> <code>commit confirmed, rollback in 5mins</code>, the user and the time in <code>show system commit</code>.</li>
+<li><strong>Healthy:</strong> entry 0 is a plain commit from the person who made the change.</li>
+<li><strong>Symptom:</strong> a commit by <code>root via other</code> a few minutes after a confirmed commit fits an automatic rollback.</li>
+<li><strong>Next step:</strong> if the configuration is not what you applied, read the history before you apply it again.</li>
+<li><strong>Captures:</strong> <a href="../troubleshooting/#figure-39">Figure 39</a>, <a href="../troubleshooting/#figure-43">Figure 43</a>, <a href="../troubleshooting/#figure-54">Figure 54</a>.</li>
+<li><strong>Vendor difference:</strong> the timer is in seconds on IOS XR and in minutes on Junos. The first three commands run in configuration mode.</li>
+</ul>
+</details>
+<h2 id="bgp-sessions">BGP sessions<a class="headerlink" href="#bgp-sessions" title="Permanent link">&para;</a></h2>
+<details class="example">
+<summary>Session summary</summary>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio" /><input id="__tabbed_4_2" name="__tabbed_4" type="radio" /><div class="tabbed-labels"><label for="__tabbed_4_1">Cisco IOS XR</label><label for="__tabbed_4_2">Juniper Junos</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>show bgp ipv4 labeled-unicast summary
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>show bgp summary
+</code></pre></div>
+</div>
+</div>
+</div>
+<ul>
+<li><strong>Shows:</strong> neighbors, state, uptime and number of prefixes.</li>
+<li><strong>Why:</strong> it is the first check, and it answers <em>is it up</em> and <em>is it sending anything</em>.</li>
+<li><strong>Key fields:</strong> <code>Up/Down</code> and <code>St/PfxRcd</code> on IOS XR. <code>Establ</code> and <code>Active/Received/Accepted/Damped</code> on Junos.</li>
+<li><strong>Healthy:</strong> a number under <code>St/PfxRcd</code>, or <code>Establ</code>, with the expected number of prefixes.</li>
+<li><strong>Symptom:</strong> <code>Idle</code> or <code>Active</code> in the state column. Zero received prefixes with the session up points to the sender's export or address family.</li>
+<li><strong>Do not confuse:</strong> <code>BGP table state: Active</code> on IOS XR is normal. Zero <em>active</em> prefixes on Junos means that other routes were better, not that the neighbor failed.</li>
+<li><strong>Captures:</strong> <a href="../verification/#figure-23">Figure 23</a>, <a href="../verification/#figure-24">Figure 24</a>.</li>
+</ul>
+</details>
+<details class="example">
+<summary>Negotiated capabilities</summary>
+<div class="tabbed-set tabbed-alternate" data-tabs="5:2"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio" /><input id="__tabbed_5_2" name="__tabbed_5" type="radio" /><div class="tabbed-labels"><label for="__tabbed_5_1">Cisco IOS XR</label><label for="__tabbed_5_2">Juniper Junos</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>show bgp neighbors 10.140.10.22
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>show bgp neighbor 10.140.10.21
+</code></pre></div>
+</div>
+</div>
+</div>
+<ul>
+<li><strong>Shows:</strong> everything about one session, including the address families that both sides agreed on.</li>
+<li><strong>Why:</strong> a session can be up with IPv4 unicast only. BGP-LU needs AFI 1, SAFI 4 on both ends.</li>
+<li><strong>Key fields:</strong> <code>Address family IPv4 Labeled-unicast</code> advertised <em>and</em> received on IOS XR. <code>NLRI for this session</code> on Junos, with <code>inet-labeled-unicast</code>.</li>
+<li><strong>Healthy:</strong> the labeled family appears on both sides.</li>
+<li><strong>Symptom:</strong> the family is advertised and not received. The other end does not have it configured.</li>
+</ul>
+</details>
+<h2 id="received-and-advertised-routes">Received and advertised routes<a class="headerlink" href="#received-and-advertised-routes" title="Permanent link">&para;</a></h2>
+<details class="example">
+<summary>What a neighbor sends</summary>
+<div class="tabbed-set tabbed-alternate" data-tabs="6:2"><input checked="checked" id="__tabbed_6_1" name="__tabbed_6" type="radio" /><input id="__tabbed_6_2" name="__tabbed_6" type="radio" /><div class="tabbed-labels"><label for="__tabbed_6_1">Cisco IOS XR</label><label for="__tabbed_6_2">Juniper Junos</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>show bgp ipv4 labeled-unicast neighbors 10.140.10.21 routes
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>show bgp ipv4 labeled-unicast received-label
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>show route receive-protocol bgp 10.140.10.21 detail
+</code></pre></div>
+</div>
+</div>
+</div>
+<ul>
+<li><strong>Shows:</strong> the prefixes from one neighbor, and the label of each one.</li>
+<li><strong>Why:</strong> it separates <em>they did not send it</em> from <em>I did not use it</em>.</li>
+<li><strong>Key fields:</strong> prefix, next hop, <code>Rcvd Label</code> or <code>Route Label</code>.</li>
+<li><strong>Healthy:</strong> the next hop is the neighbor when it is an aggregation router, and another P router when it is a reflector.</li>
+<li><strong>Symptom:</strong> the next hop is the address of a route reflector, which would attract traffic to it.</li>
+<li><strong>Next step:</strong> compare the count with a second router in the same role. A difference points to the sender, and its advertised routes are the next command.</li>
+<li><strong>Do not confuse:</strong> received, accepted, best and installed are four states. <code>&gt;</code> on IOS XR and <code>*</code> on Junos mark the selected route.</li>
+<li><strong>Captures:</strong> <a href="../route-reflection/#figure-12">Figure 12</a>, <a href="../troubleshooting/#figure-46">Figure 46</a>, <a href="../troubleshooting/#figure-47">Figure 47</a>, <a href="../troubleshooting/#figure-55">Figure 55</a>, <a href="../troubleshooting/#figure-57">Figure 57</a>.</li>
+<li><strong>Vendor difference:</strong> the Junos command shows routes before the import policy changes them. On IOS XR, seeing them before the policy needs <code>soft-reconfiguration inbound</code>.</li>
+</ul>
+</details>
+<details class="example">
+<summary>What this router advertises</summary>
+<div class="tabbed-set tabbed-alternate" data-tabs="7:2"><input checked="checked" id="__tabbed_7_1" name="__tabbed_7" type="radio" /><input id="__tabbed_7_2" name="__tabbed_7" type="radio" /><div class="tabbed-labels"><label for="__tabbed_7_1">Cisco IOS XR</label><label for="__tabbed_7_2">Juniper Junos</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>show bgp ipv4 labeled-unicast neighbors 10.140.10.91 advertised-routes
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>show route advertising-protocol bgp 10.140.10.91 detail
+</code></pre></div>
+</div>
+</div>
+</div>
+<ul>
+<li><strong>Shows:</strong> the routes that go to one neighbor, after the export policy.</li>
+<li><strong>Why:</strong> this is where a missing prefix usually appears.</li>
+<li><strong>Key fields:</strong> <code>Nexthop: Self</code>, <code>Route Label</code>, <code>Cluster ID</code> and <code>Originator ID</code> on Junos.</li>
+<li><strong>Healthy:</strong> an aggregation router shows itself as next hop. A reflector shows the original one.</li>
+<li><strong>Symptom:</strong> the prefix is in the BGP table and not in this output. On Junos, check if it is active.</li>
+<li><strong>Reading tip:</strong> on Junos, a route without <code>*</code> is inactive and is only here because of <code>advertise-inactive</code>.</li>
+<li><strong>Next step:</strong> if a prefix is missing here, <code>show route &lt;prefix&gt; exact detail</code> on the same router gives the reason.</li>
+<li><strong>Captures:</strong> <a href="../route-reflection/#figure-10">Figure 10</a>, <a href="../route-reflection/#figure-11">Figure 11</a>, <a href="../troubleshooting/#figure-44">Figure 44</a>, <a href="../troubleshooting/#figure-52">Figure 52</a>, <a href="../troubleshooting/#figure-56">Figure 56</a>.</li>
+</ul>
+</details>
+<h2 id="best-path-and-reflection">Best path and reflection<a class="headerlink" href="#best-path-and-reflection" title="Permanent link">&para;</a></h2>
+<details class="example">
+<summary>All the paths to a prefix</summary>
+<div class="tabbed-set tabbed-alternate" data-tabs="8:2"><input checked="checked" id="__tabbed_8_1" name="__tabbed_8" type="radio" /><input id="__tabbed_8_2" name="__tabbed_8" type="radio" /><div class="tabbed-labels"><label for="__tabbed_8_1">Cisco IOS XR</label><label for="__tabbed_8_2">Juniper Junos</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>show bgp ipv4 labeled-unicast 10.140.10.31/32
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>show bgp ipv4 labeled-unicast 10.140.10.31/32 bestpath-compare
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>show route 10.140.10.31/32 exact detail
+</code></pre></div>
+</div>
+</div>
+</div>
+<ul>
+<li><strong>Shows:</strong> every path, which one won and its attributes.</li>
+<li><strong>Why:</strong> it answers most BGP-LU questions by itself.</li>
+<li><strong>Key fields:</strong> <code>Received Label</code>, <code>best</code>, <code>Originator</code> and <code>Cluster list</code> on IOS XR. <code>Protocol next hop</code>, <code>Label operation</code>, <code>State</code> and <code>Inactive reason</code> on Junos.</li>
+<li><strong>Healthy:</strong> two paths on a PE, with different first Cluster IDs.</li>
+<li><strong>Symptom:</strong> a single path where there should be two, or <code>inaccessible</code> on IOS XR when the next hop does not resolve.</li>
+<li><strong>Vendor difference:</strong> Junos gives the reason in the output. IOS XR gives it with <code>bestpath-compare</code>.</li>
+<li><strong>Captures:</strong> <a href="../verification/#figure-27">Figure 27</a>, <a href="../verification/#figure-29">Figure 29</a>.</li>
+</ul>
+</details>
+<details class="example">
+<summary>Routes that cannot be used</summary>
+<div class="tabbed-set tabbed-alternate" data-tabs="9:2"><input checked="checked" id="__tabbed_9_1" name="__tabbed_9" type="radio" /><input id="__tabbed_9_2" name="__tabbed_9" type="radio" /><div class="tabbed-labels"><label for="__tabbed_9_1">Cisco IOS XR</label><label for="__tabbed_9_2">Juniper Junos</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>show bgp ipv4 labeled-unicast 10.140.10.31/32
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>show route hidden detail
+</code></pre></div>
+</div>
+</div>
+</div>
+<ul>
+<li><strong>Shows:</strong> routes that were received and are not eligible.</li>
+<li><strong>Why:</strong> a hidden route is not in the normal output, so it looks as if it never arrived.</li>
+<li><strong>Key fields:</strong> <code>Next hop type: Unusable</code> on Junos.</li>
+<li><strong>Healthy:</strong> no hidden routes. The captured <code>inet.0</code> tables have <code>0 hidden</code>.</li>
+<li><strong>Symptom:</strong> after losing LDP or the IGP route to a next hop, its BGP routes become hidden.</li>
+<li><strong>Vendor difference:</strong> IOS XR has no separate list. The path stays in the BGP table without <code>best</code>.</li>
+</ul>
+</details>
+<h2 id="installation-in-the-routing-tables">Installation in the routing tables<a class="headerlink" href="#installation-in-the-routing-tables" title="Permanent link">&para;</a></h2>
+<details class="example">
+<summary>The selected route</summary>
+<div class="tabbed-set tabbed-alternate" data-tabs="10:2"><input checked="checked" id="__tabbed_10_1" name="__tabbed_10" type="radio" /><input id="__tabbed_10_2" name="__tabbed_10" type="radio" /><div class="tabbed-labels"><label for="__tabbed_10_1">Cisco IOS XR</label><label for="__tabbed_10_2">Juniper Junos</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>show route 10.140.10.31/32
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>show route ipv4 bgp
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a>show route table inet.0 10.140.10.31/32
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a>show route protocol bgp table inet.0
+</code></pre></div>
+</div>
+</div>
+</div>
+<ul>
+<li><strong>Shows:</strong> the winner between protocols.</li>
+<li><strong>Why:</strong> the best BGP path can lose against the IGP.</li>
+<li><strong>Key fields:</strong> <code>Known via</code>, <code>distance</code> and <code>Local Label</code> on IOS XR. <code>*</code> and the preference in brackets on Junos.</li>
+<li><strong>Healthy:</strong> BGP for loopbacks in other domains, and IS-IS for loopbacks in this one.</li>
+<li><strong>Symptom:</strong> IS-IS or a static route for a prefix that belongs to another domain. Something is redistributing.</li>
+<li><strong>Vendor difference:</strong> iBGP is 200 on IOS XR and 170 on Junos, and the values cannot be compared across vendors.</li>
+<li><strong>Captures:</strong> <a href="../forwarding/#figure-18">Figure 18</a>, <a href="../forwarding/#figure-20">Figure 20</a>.</li>
+</ul>
+</details>
+<details class="example">
+<summary>Recursive resolution of the BGP next hop</summary>
+<div class="tabbed-set tabbed-alternate" data-tabs="11:2"><input checked="checked" id="__tabbed_11_1" name="__tabbed_11" type="radio" /><input id="__tabbed_11_2" name="__tabbed_11" type="radio" /><div class="tabbed-labels"><label for="__tabbed_11_1">Cisco IOS XR</label><label for="__tabbed_11_2">Juniper Junos</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a>show cef 10.140.10.31/32 detail
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a>show route table inet.3
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a>show route 10.140.10.31/32 exact detail | match "Protocol next hop|Metric2|Label operation"
+</code></pre></div>
+</div>
+</div>
+</div>
+<ul>
+<li><strong>Shows:</strong> how a loopback next hop becomes an interface and a label stack.</li>
+<li><strong>Why:</strong> BGP can be perfect with a next hop that has no label.</li>
+<li><strong>Key fields:</strong> <code>labels imposed {transport BGP-LU}</code> on IOS XR. The next hop in <code>inet.3</code>, and <code>Metric2</code>, on Junos.</li>
+<li><strong>Healthy:</strong> <code>ImplNull</code> or a real label in the first position. An LDP route in <code>inet.3</code> for every BGP next hop.</li>
+<li><strong>Symptom:</strong> the next hop is missing from <code>inet.3</code>, or CEF does not show a transport label.</li>
+<li><strong>Captures:</strong> <a href="../forwarding/#figure-19">Figure 19</a>, <a href="../forwarding/#figure-21">Figure 21</a>.</li>
+<li><strong>Platform limits:</strong> on XRd Control Plane, CEF is software. It describes the entry, not a hardware program.</li>
+</ul>
+</details>
+<h2 id="ldp">LDP<a class="headerlink" href="#ldp" title="Permanent link">&para;</a></h2>
+<details class="example">
+<summary>LDP neighbors and sessions</summary>
+<div class="tabbed-set tabbed-alternate" data-tabs="12:2"><input checked="checked" id="__tabbed_12_1" name="__tabbed_12" type="radio" /><input id="__tabbed_12_2" name="__tabbed_12" type="radio" /><div class="tabbed-labels"><label for="__tabbed_12_1">Cisco IOS XR</label><label for="__tabbed_12_2">Juniper Junos</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>show mpls ldp neighbor brief
+<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>show mpls ldp interface brief
+<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>show mpls ldp igp sync
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>show ldp neighbor
+<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>show ldp session
+<a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>show ldp interface
+</code></pre></div>
+</div>
+</div>
+</div>
+<ul>
+<li><strong>Shows:</strong> discovery, sessions, and the interfaces where LDP runs.</li>
+<li><strong>Why:</strong> discovery and session are two steps. Hellos can work while the TCP session does not come up.</li>
+<li><strong>Key fields:</strong> <code>Up Time</code> and <code>Discovery</code> on IOS XR. <code>State: Operational</code> on Junos.</li>
+<li><strong>Healthy:</strong> one session per directly connected MPLS router, on the same interfaces as IS-IS.</li>
+<li><strong>Symptom:</strong> an interface that is in IS-IS and not in LDP, as in <a href="../troubleshooting/#case-2-ldp-was-missing-on-isp1-p2">Case 2</a> and <a href="../troubleshooting/#case-9-missing-ldp-configuration-and-igp-synchronization">Case 9</a>. An IS-IS metric near 16777214 is the other sign.</li>
+<li><strong>Next step:</strong> on IOS XR, <code>show isis interface &lt;interface&gt;</code> has <code>LDPv4 Sync Status</code>. On Junos, look at the metric in <code>show route &lt;loopback&gt; exact detail</code>.</li>
+<li><strong>Expected absence:</strong> the links to RR1 and RR2 have no LDP.</li>
+<li><strong>Captures:</strong> <a href="../troubleshooting/#figure-59">Figure 59</a>, <a href="../troubleshooting/#figure-60">Figure 60</a>.</li>
+</ul>
+</details>
+<details class="example">
+<summary>Label bindings</summary>
+<div class="tabbed-set tabbed-alternate" data-tabs="13:2"><input checked="checked" id="__tabbed_13_1" name="__tabbed_13" type="radio" /><input id="__tabbed_13_2" name="__tabbed_13" type="radio" /><div class="tabbed-labels"><label for="__tabbed_13_1">Cisco IOS XR</label><label for="__tabbed_13_2">Juniper Junos</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>show mpls ldp bindings 10.140.10.22/32
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>show ldp database
+</code></pre></div>
+</div>
+</div>
+</div>
+<ul>
+<li><strong>Shows:</strong> the local label of each prefix and the labels received from the neighbors.</li>
+<li><strong>Why:</strong> it gives the transport label, the top one in the stack.</li>
+<li><strong>Key fields:</strong> <code>local binding</code> and <code>remote bindings</code> on IOS XR. <code>Input label database</code> and <code>Output label database</code> on Junos.</li>
+<li><strong>Healthy:</strong> the neighbor on the IGP path has given a label for the prefix.</li>
+<li><strong>Symptom:</strong> labels only for connected prefixes. The IGP does not have the others.</li>
+<li><strong>Vendor difference:</strong> by default, IOS XR gives labels to its IGP prefixes, and Junos only to its loopback and to what it learned from LDP. Their tables have different sizes.</li>
+</ul>
+</details>
+<h2 id="mpls-operations">MPLS operations<a class="headerlink" href="#mpls-operations" title="Permanent link">&para;</a></h2>
+<details class="example">
+<summary>Label forwarding table</summary>
+<div class="tabbed-set tabbed-alternate" data-tabs="14:2"><input checked="checked" id="__tabbed_14_1" name="__tabbed_14" type="radio" /><input id="__tabbed_14_2" name="__tabbed_14" type="radio" /><div class="tabbed-labels"><label for="__tabbed_14_1">Cisco IOS XR</label><label for="__tabbed_14_2">Juniper Junos</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a>show mpls forwarding
+<a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a>show mpls forwarding labels 24010 detail
+<a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a>show mpls label table detail
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a>show route table mpls.0
+<a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a>show route table mpls.0 label 41 detail
+</code></pre></div>
+</div>
+</div>
+</div>
+<ul>
+<li><strong>Shows:</strong> what the router does with each incoming label.</li>
+<li><strong>Why:</strong> it is the only view of a transit router. A P router has no reason to look at the IP prefix.</li>
+<li><strong>Key fields:</strong> <code>Local</code>, <code>Outgoing Label</code> and <code>Bytes Switched</code> on IOS XR. The operation, <code>Pop</code>, <code>Swap</code> or <code>Swap, Push(top)</code>, on Junos.</li>
+<li><strong>Healthy:</strong> the outgoing label matches the label that the next router advertised.</li>
+<li><strong>Symptom:</strong> <code>Unlabelled</code> on IOS XR for a loopback that should have a label. The LSP ends there.</li>
+<li><strong>Reading tip:</strong> on Junos, <code>(S=0)</code> is the entry for packets with more labels below. <code>VPN</code> is the name for labels that BGP allocated.</li>
+<li><strong>Captures:</strong> <a href="../label-distribution/#figure-15">Figure 15</a>, <a href="../forwarding/#figure-22">Figure 22</a>.</li>
+<li><strong>Platform limits:</strong> on cRPD, <code>mpls.0</code> shows what <code>rpd</code> calculated. <code>show route forwarding-table</code> is not available, so there is no CLI proof of the kernel entry.</li>
+</ul>
+</details>
+<h2 id="connectivity">Connectivity<a class="headerlink" href="#connectivity" title="Permanent link">&para;</a></h2>
+<details class="example">
+<summary>Ping and traceroute between loopbacks</summary>
+<div class="tabbed-set tabbed-alternate" data-tabs="15:2"><input checked="checked" id="__tabbed_15_1" name="__tabbed_15" type="radio" /><input id="__tabbed_15_2" name="__tabbed_15" type="radio" /><div class="tabbed-labels"><label for="__tabbed_15_1">Cisco IOS XR</label><label for="__tabbed_15_2">Juniper Junos</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a>ping 10.140.10.31 source Loopback0
+<a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a>traceroute 10.140.10.31 source Loopback0
+</code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a>ping 10.140.10.31 source 10.140.10.11 count 5
+<a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a>traceroute 10.140.10.31 source 10.140.10.11
+</code></pre></div>
+</div>
+</div>
+</div>
+<ul>
+<li><strong>Shows:</strong> reachability in both directions, and the visible hops.</li>
+<li><strong>Why:</strong> it is the only check on this page that sends a packet.</li>
+<li><strong>Key fields:</strong> success rate and TTL in the ping. <code>MPLS: Label</code> in the IOS XR traceroute.</li>
+<li><strong>Healthy:</strong> the label at the first hop is the one received in BGP-LU.</li>
+<li><strong>Symptom:</strong> the ping works without the loopback source and fails with it. The return route is missing.</li>
+<li><strong>Do not confuse:</strong> <code>* * *</code> in the middle with an answer after it is a router that does not reply, not packet loss.</li>
+<li><strong>Captures:</strong> <a href="../verification/#figure-31">Figure 31</a>, <a href="../verification/#figure-33">Figure 33</a>.</li>
+<li><strong>Platform limits:</strong> the RTT belongs to virtual routers on a shared host.</li>
+</ul>
+</details>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../troubleshooting/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Troubleshooting">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Troubleshooting
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../references/" class="md-footer__link md-footer__link--next" aria-label="Next: References">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                References
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      &copy; 2026 Daniel Fonque <span class="mc-brand">/ Daftiel</span> &middot; <a href="https://danielfonque.com" target="_blank" rel="noopener">danielfonque.com</a> &middot; <a href="https://danielfonque.com/projects/" target="_blank" rel="noopener">Engineering Projects</a>
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "navigation.tracking", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate", "content.tabs.link"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../../assets/zoom.js"></script>
+      
+        <script src="../../../../assets/a11y.js"></script>
+      
+    
+  </body>
+</html>

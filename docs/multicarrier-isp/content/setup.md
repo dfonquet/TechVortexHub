@@ -58,7 +58,7 @@ printf 'fs.inotify.max_user_instances=64000\nfs.inotify.max_user_watches=64000\n
 sudo sysctl --system
 ```
 
-A file in `/etc/sysctl.d/` keeps the lab settings separate from those of the distribution. MPLS forwarding with cRPD also depends on kernel modules, which I will cover with the LDP work.
+A file in `/etc/sysctl.d/` keeps the lab settings separate from those of the distribution. MPLS forwarding with cRPD also depends on kernel modules, as I explain in [BGP-LU Troubleshooting](lab/sapphire/bgp-lu/troubleshooting.md#case-1-mpls-was-not-enabled-in-the-crpd-namespaces).
 
 ## Docker
 

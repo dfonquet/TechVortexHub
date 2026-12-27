@@ -190,5 +190,5 @@ Forwarding after the migration works in both families. ISP1-P4 is the only other
 
 - **Convergence.** I have not failed a link or measured detection and recovery in either family.
 - **Equal-cost paths.** The LSDB gives two equal IPv4 paths from ISP1-PE1 to ISP1-PE2, which is not evidence of ECMP in the RIB, in the FIB or in forwarding.
-- **Reachability between domains.** There is none, by design, until BGP Labeled Unicast is in place.
-- **LDP.** The metrics on this page belong to a network without LDP and will change when it synchronizes.
+- **Reachability between domains.** There is none, by design, until BGP Labeled Unicast is in place. The [BGP Labeled Unicast chapter](../bgp-lu/index.md) covers it now.
+- **LDP.** The metrics on this page belong to a network without LDP and will change when it synchronizes. LDP came up on December 26, 2026, and the new metrics match the [prediction](multi-topology.md#what-happens-after-ldp).

@@ -1,0 +1,30 @@
+router bgp 65001
+ bgp router-id 10.140.10.91
+ bgp cluster-id 10.140.10.91
+ address-family ipv4 unicast
+ !
+ address-family vpnv4 unicast
+ !
+ neighbor-group RR-CLIENT
+  remote-as 65001
+  update-source Loopback0
+  address-family ipv4 labeled-unicast
+   route-reflector-client
+  !
+ !
+ neighbor 10.140.10.21
+  use neighbor-group RR-CLIENT
+ !
+ neighbor 10.140.10.22
+  use neighbor-group RR-CLIENT
+ !
+ neighbor 10.140.10.23
+  use neighbor-group RR-CLIENT
+ !
+ neighbor 10.140.10.24
+  use neighbor-group RR-CLIENT
+ !
+ neighbor 10.140.10.25
+  use neighbor-group RR-CLIENT
+ !
+!

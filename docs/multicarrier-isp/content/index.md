@@ -39,7 +39,7 @@ GARNET and EMERALD have no direct link, so any traffic between them crosses SAPP
 
 ## Current work
 
-SAPPHIRE is the first operator in implementation. Its dual-stack IS-IS underlay is running on IOS XR and cRPD, and the [IS-IS Multi-Topology](lab/sapphire/isis/index.md) chapter covers the design, configuration, verification and troubleshooting. MPLS LDP comes next. The [Engineering Roadmap](roadmap.md) shows the complete sequence.
+SAPPHIRE is the first operator in implementation. Its dual-stack IS-IS underlay and its labeled transport are running on IOS XR and cRPD. The [IS-IS Multi-Topology](lab/sapphire/isis/index.md) and [BGP Labeled Unicast](lab/sapphire/bgp-lu/index.md) chapters cover the design, configuration, verification and troubleshooting. Failure tests come next. The [Engineering Roadmap](roadmap.md) shows the complete sequence.
 
 ## Where to start
 

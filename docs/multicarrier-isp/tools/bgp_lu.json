@@ -1,0 +1,115 @@
+{
+  "captured": "December 26 and 27, 2026 (UTC)",
+  "note": "SAPPHIRE BGP-LU facts. Router names omit the ISP1- prefix. ev: captured = in a screenshot; notes = owner's session notes, no screenshot; derived = follows from captured values, the inventory or the RFC; none = not captured.",
+  "sessions": {
+    "EDGE-1": [["PE1", "P1"], ["PE1", "P3"], ["PE2", "P1"], ["PE2", "P3"]],
+    "EDGE-2": [["ASBR1", "P2"], ["ASBR2", "P4"]],
+    "RR1": [["RR1", "P1"], ["RR1", "P2"], ["RR1", "P3"], ["RR1", "P4"], ["RR1", "P5"]],
+    "RR2": [["RR2", "P1"], ["RR2", "P2"], ["RR2", "P3"], ["RR2", "P4"], ["RR2", "P5"]]
+  },
+  "ldp": {
+    "captured": ["L001", "L002", "L003", "L004", "L006", "L007", "L008", "L011", "L012", "L015", "L016"],
+    "notes": ["L005", "L010"]
+  },
+  "nodes": {
+    "PE1": {"role": "Provider Edge", "igp": ["EDGE-1"], "groups": null, "cluster": null, "rr": "Client of ISP1-P1 and ISP1-P3", "docs": [["Paths", "verification", 29], ["Tables", "forwarding", 20]]},
+    "PE2": {"role": "Provider Edge", "igp": ["EDGE-1"], "groups": null, "cluster": null, "rr": "Client of ISP1-P1 and ISP1-P3", "docs": [["Paths", "verification", 27], ["CEF", "forwarding", 19]]},
+    "P1": {"role": "Aggregation router and hierarchical reflector", "igp": ["EDGE-1", "BACKBONE"], "groups": ["RR", "CUST"], "cluster": "10.140.10.21", "rr": "Reflector for the EDGE-1 PEs, client of RR1 and RR2", "docs": [["Configuration", "ios-xr", 3]]},
+    "P2": {"role": "Aggregation router and hierarchical reflector", "igp": ["BACKBONE", "EDGE-2"], "groups": ["RR", "CUST"], "cluster": "10.140.10.22", "rr": "Reflector for ISP1-ASBR1, client of RR1 and RR2", "final": [["advertise-inactive", "In RR and CUST, final state"], ["Advertised to ASBR1", "8 prefixes, 4 before the correction"]], "docs": [["Correction", "troubleshooting", 52], ["Configuration", "crpd", 8], ["Advertisement", "route-reflection", 10]]},
+    "P3": {"role": "Aggregation router and hierarchical reflector", "igp": ["EDGE-1", "BACKBONE"], "groups": ["RR", "CUST"], "cluster": "10.140.10.23", "rr": "Reflector for the EDGE-1 PEs, client of RR1 and RR2", "final": [["advertise-inactive", "In RR and CUST, final state"], ["Advertised to PE1", "8 prefixes, 3 before the correction"], ["Advertised to PE2", "8 prefixes, 3 before the correction"]], "docs": [["Correction", "troubleshooting", 44], ["Configuration", "crpd", 6], ["Label operations", "label-distribution", 15]]},
+    "P4": {"role": "Aggregation router and hierarchical reflector", "igp": ["BACKBONE", "EDGE-2"], "groups": ["RR", "CUST"], "cluster": "10.140.10.24", "rr": "Reflector for ISP1-ASBR2, client of RR1 and RR2", "final": [["Advertised to ASBR2", "8 prefixes. IOS XR reference, not changed"], ["LDP neighbors", "4 operational: P2, P3, P5 and ASBR2"], ["LDP sync to ASBR2", "Achieved"]], "docs": [["Configuration", "ios-xr", 4], ["Advertisement to ASBR2", "troubleshooting", 56], ["Cluster ID in the Cluster List", "route-reflection", 11]]},
+    "P5": {"role": "Backbone P router", "igp": ["BACKBONE"], "groups": null, "cluster": null, "rr": "Client of RR1 and RR2. No BGP clients of its own", "docs": [["Routes it receives", "route-reflection", 12]]},
+    "RR1": {"role": "Backbone route reflector", "igp": ["BACKBONE"], "groups": ["RR-CLIENT"], "cluster": "10.140.10.91", "rr": "Reflector for the five P routers. Not an MPLS transit router", "docs": [["Configuration", "ios-xr", 5], ["Sessions", "verification", 23]]},
+    "RR2": {"role": "Backbone route reflector", "igp": ["BACKBONE"], "groups": ["RR-CLIENT"], "cluster": "10.140.10.91", "rr": "Reflector for the five P routers. Not an MPLS transit router", "final": [["advertise-inactive", "In RR-CLIENT, final state"], ["Advertised to P5", "8 prefixes, 4 before the correction"]], "docs": [["Correction", "troubleshooting", 39], ["Advertisement to P5", "route-reflection", 11], ["Configuration", "crpd", 9], ["Sessions", "verification", 24]]},
+    "ASBR1": {"role": "Autonomous System Boundary Router", "igp": ["EDGE-2"], "groups": null, "cluster": null, "rr": "Client of ISP1-P2", "final": [["Received from P2", "8 prefixes, all BGP best paths. RIB not captured"]], "docs": [["Routes it receives", "troubleshooting", 55], ["Its prefix, step by step", "label-distribution", 14]]},
+    "ASBR2": {"role": "Autonomous System Boundary Router", "igp": ["EDGE-2"], "groups": null, "cluster": null, "rr": "Client of ISP1-P4", "final": [["Received from P4", "8 prefixes, 7 active in inet.0"], ["LDP", "Operational with P4 over eth1. Missing before the correction"], ["IS-IS metric to P4", "360, 16777394 before the correction"]], "docs": [["LDP correction", "troubleshooting", 61], ["Routes it receives", "troubleshooting", 57], ["Paths to it", "verification", 28]]}
+  },
+  "prefixes": {
+    "ASBR1": {
+      "hops": [
+        [1, "ASBR1", "P2", 3, "captured"], [2, "P2", "RR1", 45, "captured"], [2, "P2", "RR2", 45, "captured"],
+        [3, "RR1", "P1", 45, "derived"], [3, "RR2", "P1", 45, "derived"], [3, "RR1", "P3", 45, "captured"], [3, "RR2", "P3", 45, "derived"], [3, "RR2", "P5", 45, "captured"],
+        [4, "P1", "PE1", 24018, "captured"], [4, "P1", "PE2", 24018, "captured"], [4, "P3", "PE1", 41, "captured"], [4, "P3", "PE2", 41, "captured"]
+      ],
+      "seen": {
+        "PE1": [{"via": "P1", "label": 24018, "resolved": "10.141.10.3 via eth1", "cluster": ["10.140.10.21", "10.140.10.91", "10.140.10.22"], "state": "Active", "fig": ["verification", 29]},
+                {"via": "P3", "label": 41, "resolved": "10.141.10.5 via eth2", "cluster": ["10.140.10.23", "10.140.10.91", "10.140.10.22"], "state": "Inactive: Not Best in its group - Update source", "fig": ["verification", 29]}],
+        "PE2": [{"via": "P1", "label": 24018, "resolved": "10.141.10.7 via Gi0/0/0/0", "cluster": ["10.140.10.21", "10.140.10.91", "10.140.10.22"], "state": "Best. Local label 24010", "fig": ["verification", 27]},
+                {"via": "P3", "label": 41, "resolved": null, "cluster": ["10.140.10.23", "10.140.10.91", "10.140.10.22"], "state": "Valid, not best", "fig": ["verification", 27]}],
+        "RR1": [{"via": "P2", "label": 45, "resolved": null, "cluster": ["10.140.10.22"], "state": "Best, only path. IGP metric 660", "fig": ["route-reflection", 13]}],
+        "RR2": [{"via": "P2", "label": 45, "resolved": null, "cluster": ["10.140.10.22"], "state": "Active, only path. Adds 10.140.10.91 when it reflects", "fig": ["route-reflection", 11]}]
+      },
+      "fwd": {
+        "P1": {"segments": [["PE", "P1"], ["P1", "P2"], ["P2", "ASBR1"]], "steps": [
+          ["PE", "Push 24018", "captured", "No transport label: the PE and ISP1-P1 are neighbors, and CEF on ISP1-PE2 shows Implicit Null for that hop."],
+          ["P1", "Swap 24018 to 45", "derived", "ISP1-P1 replaces its own label with the one ISP1-P2 advertised. Its forwarding table was not captured."],
+          ["P2", "Pop 45", "derived", "ISP1-ASBR1 advertises label 3, so ISP1-P2 removes the label and sends IPv4."]]},
+        "P3": {"segments": [["PE", "P3"], ["P3", "P5"], ["P5", "P2"], ["P2", "ASBR1"]], "steps": [
+          ["PE", "Push 41", "captured", "Label of the alternate path. It is in the table and not in use."],
+          ["P3", "Swap 45, Push 20", "captured", "ISP1-P3 reaches ISP1-P2 through ISP1-P5, so it adds LDP label 20 on top."],
+          ["P5", "Pop 20", "derived", "Penultimate hop toward ISP1-P2. It only looks at the LDP label."],
+          ["P2", "Pop 45", "derived", "ISP1-ASBR1 advertises label 3, so ISP1-P2 removes the label and sends IPv4."]]}
+      }
+    },
+    "ASBR2": {
+      "hops": [
+        [1, "ASBR2", "P4", null, "none"], [2, "P4", "RR1", 24000, "notes"], [2, "P4", "RR2", 24000, "captured"],
+        [3, "RR1", "P1", 24000, "derived"], [3, "RR2", "P1", 24000, "derived"], [3, "RR1", "P3", 24000, "captured"], [3, "RR2", "P3", 24000, "derived"], [3, "RR2", "P5", 24000, "captured"],
+        [4, "P1", "PE1", 24017, "captured"], [4, "P1", "PE2", 24017, "captured"], [4, "P3", "PE1", 31, "captured"], [4, "P3", "PE2", 31, "captured"]
+      ],
+      "seen": {
+        "PE1": [{"via": "P1", "label": 24017, "resolved": "10.141.10.3 via eth1", "cluster": ["10.140.10.21", "10.140.10.91", "10.140.10.24"], "state": "Active", "fig": ["verification", 30]},
+                {"via": "P3", "label": 31, "resolved": "10.141.10.5 via eth2", "cluster": ["10.140.10.23", "10.140.10.91", "10.140.10.24"], "state": "Inactive: Not Best in its group - Update source", "fig": ["verification", 30]}],
+        "PE2": [{"via": "P1", "label": 24017, "resolved": "10.141.10.7 via Gi0/0/0/0", "cluster": ["10.140.10.21", "10.140.10.91", "10.140.10.24"], "state": "Best. Local label 24009", "fig": ["verification", 28]},
+                {"via": "P3", "label": 31, "resolved": null, "cluster": ["10.140.10.23", "10.140.10.91", "10.140.10.24"], "state": "Valid, not best", "fig": ["verification", 28]}],
+        "RR2": [{"via": "P4", "label": 24000, "resolved": null, "cluster": ["10.140.10.24"], "state": "Active, only path. Adds 10.140.10.91 when it reflects", "fig": ["route-reflection", 11]}]
+      },
+      "fwd": {
+        "P1": {"segments": [["PE", "P1"], ["P1", "P4"], ["P4", "ASBR2"]], "steps": [
+          ["PE", "Push 24017", "captured", "No transport label: the PE and ISP1-P1 are neighbors, and CEF on ISP1-PE2 shows Implicit Null for that hop."],
+          ["P1", "Swap 24017 to 24000", "derived", "ISP1-P1 and ISP1-P4 share no link, so an LDP label toward ISP1-P4 is also needed. Neither that label nor the backbone path was captured."],
+          ["P4", "Pop 24000", "derived", "Expected for a prefix of a directly connected neighbor. Not captured."]]},
+        "P3": {"segments": [["PE", "P3"], ["P3", "P4"], ["P4", "ASBR2"]], "steps": [
+          ["PE", "Push 31", "captured", "Label of the alternate path. It is in the table and not in use."],
+          ["P3", "Swap 31 to 24000", "captured", "ISP1-P4 is a direct neighbor of ISP1-P3, so no LDP label is added."],
+          ["P4", "Pop 24000", "derived", "Expected for a prefix of a directly connected neighbor. Not captured."]]}
+      }
+    },
+    "PE1": {
+      "hops": [
+        [1, "PE1", "P1", null, "none"], [1, "PE1", "P3", 3, "derived"], [2, "P1", "RR1", 24000, "notes"], [2, "P1", "RR2", 24000, "captured"], [2, "P3", "RR1", 42, "notes"], [2, "P3", "RR2", 42, "notes"],
+        [3, "RR2", "P5", 24000, "captured"], [3, "RR1", "P2", 24000, "derived"], [3, "RR2", "P2", 24000, "derived"], [3, "RR1", "P4", 24000, "derived"], [3, "RR2", "P4", 24000, "derived"],
+        [4, "P3", "PE2", null, "captured"], [4, "P2", "ASBR1", 42, "captured"], [4, "P4", "ASBR2", null, "captured"]
+      ],
+      "seen": {"RR2": [{"via": "P1", "label": 24000, "resolved": null, "cluster": ["10.140.10.21"], "state": "Active, one of two entries", "fig": ["route-reflection", 11]},
+                       {"via": "P3", "label": 42, "resolved": null, "cluster": null, "state": "Second entry. Label from my notes and from mpls.0 on ISP1-P3", "fig": ["label-distribution", 15]}],
+               "ASBR1": [{"via": "P2", "label": 42, "resolved": null, "from": "P1", "cluster": ["10.140.10.22", "10.140.10.91", "10.140.10.21"], "state": "Best, only path. Label and Cluster List read on ISP1-P2, which advertises it", "fig": ["troubleshooting", 52]}]},
+      "fwd": {
+        "P2": {"segments": [["ASBR1", "P2"], ["P2", "P1"], ["P1", "PE1"]], "steps": [
+          ["ASBR1", "Push 42", "derived", "ISP1-P2 advertised this label. The CEF entry on ISP1-ASBR1 was not captured."],
+          ["P2", "Swap 42 to 24000", "derived", "ISP1-P1 is a direct neighbor of ISP1-P2, so no LDP label is added. Not captured in mpls.0."],
+          ["P1", "Pop 24000", "derived", "Last part of the path toward ISP1-PE1. Not captured on ISP1-P1."]]},
+        "P1": {"segments": [["P1", "PE1"]], "steps": [["P1", "Pop 24000", "derived", "Last part of the path toward ISP1-PE1. Not captured on ISP1-P1."]]},
+        "P3": {"segments": [["P3", "PE1"]], "steps": [["P3", "Pop 42", "captured", "Last part of the path toward ISP1-PE1, over eth1."]]}
+      }
+    },
+    "PE2": {
+      "hops": [
+        [1, "PE2", "P1", null, "none"], [1, "PE2", "P3", 3, "derived"], [2, "P1", "RR1", 24001, "notes"], [2, "P1", "RR2", 24001, "captured"], [2, "P3", "RR1", 43, "notes"], [2, "P3", "RR2", 43, "notes"],
+        [3, "RR2", "P5", 24001, "captured"], [3, "RR1", "P2", 24001, "derived"], [3, "RR2", "P2", 24001, "derived"], [3, "RR1", "P4", 24001, "derived"], [3, "RR2", "P4", 24001, "derived"],
+        [4, "P3", "PE1", null, "captured"], [4, "P2", "ASBR1", 43, "captured"], [4, "P4", "ASBR2", null, "captured"]
+      ],
+      "seen": {"RR2": [{"via": "P1", "label": 24001, "resolved": null, "cluster": ["10.140.10.21"], "state": "Active, one of two entries", "fig": ["route-reflection", 11]},
+                       {"via": "P3", "label": 43, "resolved": null, "cluster": null, "state": "Second entry. Label from my notes and from mpls.0 on ISP1-P3", "fig": ["label-distribution", 15]}],
+               "ASBR1": [{"via": "P2", "label": 43, "resolved": null, "from": "P1", "cluster": ["10.140.10.22", "10.140.10.91", "10.140.10.21"], "state": "Best, only path. Label and Cluster List read on ISP1-P2, which advertises it", "fig": ["troubleshooting", 52]}]},
+      "fwd": {
+        "P2": {"segments": [["ASBR1", "P2"], ["P2", "P1"], ["P1", "PE2"]], "steps": [
+          ["ASBR1", "Push 43", "derived", "ISP1-P2 advertised this label. The CEF entry on ISP1-ASBR1 was not captured."],
+          ["P2", "Swap 43 to 24001", "derived", "ISP1-P1 is a direct neighbor of ISP1-P2, so no LDP label is added. Not captured in mpls.0."],
+          ["P1", "Pop 24001", "derived", "Last part of the path toward ISP1-PE2. Not captured on ISP1-P1."]]},
+        "P1": {"segments": [["P1", "PE2"]], "steps": [["P1", "Pop 24001", "derived", "Last part of the path toward ISP1-PE2. Not captured on ISP1-P1."]]},
+        "P3": {"segments": [["P3", "PE2"]], "steps": [["P3", "Pop 43", "captured", "Last part of the path toward ISP1-PE2, over eth2."]]}
+      }
+    }
+  }
+}

@@ -8,6 +8,7 @@ Reads the original (never writes to it) and creates in content/atlas/:
   intercarrier.svg   the six ASBRs and four NNIs
   legend.svg         platforms, link types and domain colors
   isis-*.svg         SAPPHIRE IS-IS domains and observed forwarding paths
+  bgp-lu-*.svg       SAPPHIRE BGP Labeled Unicast, from tools/bgp_lu.json
 
 Only an explicit list of fields is copied. If a check fails, nothing is written.
 """
@@ -316,6 +317,137 @@ def isis_figures(data, defs):
     }
 
 
+# ---------- SAPPHIRE BGP Labeled Unicast ----------
+BGP_COLOUR = {"EDGE-1": ("#be185d", "10 6"), "EDGE-2": ("#a16207", "10 6"), "RR1": ("#6d28d9", "1 6"), "RR2": ("#0369a1", "1 6")}
+
+
+def check_bgp(data, bgp):
+    """The sessions, prefixes and labels in bgp_lu.json have to agree with each other and with the inventory."""
+    problems, seen = [], set()
+    count = {group: len(pairs) for group, pairs in bgp["sessions"].items()}
+    if count != {"EDGE-1": 4, "EDGE-2": 2, "RR1": 5, "RR2": 5}:
+        problems.append(f"unexpected BGP sessions: {count}")
+    for a, b in (pair for pairs in bgp["sessions"].values() for pair in pairs):
+        seen |= {(a, b), (b, a)}
+        problems += [f"unknown router {n}" for n in (a, b) if f"ISP1-{n}" not in data["nodes"]]
+    if ("RR1", "RR2") in seen:
+        problems.append("there is no session between the route reflectors")
+    links = {frozenset((x["a"], x["b"])) for x in igp_links(data)}
+    for name, prefix in bgp["prefixes"].items():
+        labels = {}
+        for _, a, b, label, _ in prefix["hops"]:
+            if (a, b) not in seen:
+                problems.append(f"{name}: no BGP session {a}-{b}")
+            labels[a, b] = label
+        for router, paths in prefix["seen"].items():
+            problems += [f"{name}: {router} via {p['via']} differs from the hop" for p in paths if labels.get((p["via"], router)) != p["label"]]
+        for via, path in prefix["fwd"].items():
+            for a, b in path["segments"]:
+                ends = frozenset(f"ISP1-{'PE1' if n == 'PE' else n}" for n in (a, b))
+                if any("RR" in n for n in ends):
+                    problems.append(f"{name}: a route reflector is not a transit router")
+                if ends not in links and (a, b) != ("P1", "P4"):  # the only segment that is not one link
+                    problems.append(f"{name}: no link {a}-{b}")
+    if problems:
+        sys.exit("ERROR: bgp_lu.json\n  " + "\n  ".join(problems))
+
+
+def curve(a, b, bend, colour, dash="", width=3.0):
+    """Curved line. Returns the path and its midpoint."""
+    n = ((b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2) ** .5
+    cx, cy = (a[0] + b[0]) / 2 - (b[1] - a[1]) / n * bend * 2, (a[1] + b[1]) / 2 + (b[0] - a[0]) / n * bend * 2
+    style = f' stroke-dasharray="{dash}" stroke-linecap="round"' if dash else ""
+    mid = (a[0] + 2 * cx + b[0]) / 4, (a[1] + 2 * cy + b[1]) / 4
+    return f'<path d="M{a[0]} {a[1]}Q{cx:.1f} {cy:.1f} {b[0]} {b[1]}" fill="none" stroke="{colour}" stroke-width="{width}"{style}/>', mid
+
+
+def arrow(a, b, colour, gap=0, width=3.5):
+    """Straight arrow that stops `gap` units before each end."""
+    n = ((b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2) ** .5
+    ux, uy = (b[0] - a[0]) / n, (b[1] - a[1]) / n
+    x1, y1, x2, y2 = a[0] + ux * gap, a[1] + uy * gap, b[0] - ux * gap, b[1] - uy * gap
+    return (f'<path d="M{x1:.1f} {y1:.1f}L{x2 - ux * 12:.1f} {y2 - uy * 12:.1f}" stroke="{colour}" stroke-width="{width}" fill="none"/>'
+            f'<path d="M{x2:.1f} {y2:.1f}L{x2 - ux * 16 - uy * 8:.1f} {y2 - uy * 16 + ux * 8:.1f}L{x2 - ux * 16 + uy * 8:.1f} {y2 - uy * 16 - ux * 8:.1f}Z" fill="{colour}"/>')
+
+
+def bgp_hierarchy(data, defs, bgp):
+    """Two levels of reflection over the three IGP domains. BGP sessions only, no physical links."""
+    pos = {"RR1": (560, 130), "RR2": (880, 130), "PE1": (150, 390), "PE2": (150, 720), "P1": (430, 390), "P3": (430, 720), "P5": (720, 555),
+           "P2": (1010, 390), "P4": (1010, 720), "ASBR1": (1290, 390), "ASBR2": (1290, 720)}
+    body = area(30, 280, 400, 540, "EDGE-1", "Clients of P1 and P3")
+    body += area(430, 20, 580, 800, "BACKBONE", "Clients of RR1 and RR2", "#DBEAFE")
+    body += area(1010, 280, 400, 215, "EDGE-2", "Client of P2", tx=1394, anchor="end")
+    body += area(1010, 610, 400, 210, "EDGE-2", "Client of P4", tx=1394, anchor="end")
+    bends = {("RR1", "P3"): 30, ("RR2", "P4"): -30, ("RR1", "P4"): -26, ("RR2", "P3"): 26}
+    for group, pairs in bgp["sessions"].items():
+        colour, dash = BGP_COLOUR[group]
+        for a, b in pairs:
+            body += curve(pos[a], pos[b], bends.get((a, b), 0), colour, dash, 3.4)[0]
+    for name, (x, y) in pos.items():
+        body += router(data, f"ISP1-{name}", x, y, 1.05)
+    for i, (group, (colour, dash)) in enumerate(BGP_COLOUR.items()):
+        x = 60 + i * 345
+        body += curve((x, 868), (x + 70, 868), 0, colour, dash, 3.4)[0] + text(x + 84, 874, f"{group}: {len(bgp['sessions'][group])} sessions", 17, anchor="start")
+    return svg(1440, 900, "SAPPHIRE hierarchical BGP Labeled Unicast",
+               "Ten sessions join RR1 and RR2 to the five P routers. PE1 and PE2 peer with P1 and P3, ASBR1 peers with P2 and ASBR2 peers with P4. There is no session between RR1 and RR2.", defs, body)
+
+
+def bgp_prefix(data, defs, bgp):
+    """Life of the ISP1-ASBR1 loopback: the advertisement on top, a packet to it below."""
+    names = ["PE1", "P1", "RR1", "P2", "ASBR1"]
+    x = dict(zip(names, (140, 440, 740, 1040, 1340)))
+    c, d, soft = "#c2410c", "#15803d", "#526077"
+    label = {(a, b): v for _, a, b, v, _ in bgp["prefixes"]["ASBR1"]["hops"]}
+    body = f'<rect x="20" y="20" width="1440" height="345" rx="4" fill="#EFF6FF" stroke="#7fa3dc" stroke-width="1.6"/><rect x="20" y="385" width="1440" height="300" rx="4" fill="#fff" stroke="#a3b1c2" stroke-width="1.6"/>'
+    body += text(38, 54, "Control plane: 10.140.10.31/32 travels from right to left", 21, c, 700, "start")
+    body += text(38, 419, "Data plane: a packet from ISP1-PE1 travels from left to right", 21, d, 700, "start")
+    for name in names:
+        body += router(data, f"ISP1-{name}", x[name], 150, 1.1)
+    for a, b, hop in (("ASBR1", "P2", "ASBR1"), ("P2", "RR1", "P2"), ("RR1", "P1", "P2"), ("P1", "PE1", "P1")):
+        value, mid = label[a, b], (x[a] + x[b]) / 2
+        body += arrow((x[a], 150), (x[b], 150), c, 52)
+        body += text(mid, 128, "Label 3 (Implicit Null)" if value == 3 else f"Label {value}", 17, c, 700) + text(mid, 180, f"Next hop {hop}", 16)
+    for name, first, second in (("P2", "Next-hop-self", "New label: 45"), ("RR1", "Next hop unchanged", "Label unchanged"), ("P1", "Next-hop-self", "New label: 24018")):
+        body += text(x[name], 268, first, 16, weight=700) + text(x[name], 291, second, 16)
+    for name, cluster in (("P2", "10.140.10.22"), ("RR1", "10.140.10.91"), ("P1", "10.140.10.21")):
+        body += text(x[name], 332, f"Adds cluster {cluster}", 15, soft)
+    body += text(x["ASBR1"], 268, "Originator ID", 16, weight=700) + text(x["ASBR1"], 291, "10.140.10.31", 16)
+    for name in ("PE1", "P1", "P2", "ASBR1"):
+        body += router(data, f"ISP1-{name}", x[name], 520, 1.1)
+    for a, b, stack in (("PE1", "P1", "24018"), ("P1", "P2", "45"), ("P2", "ASBR1", "IPv4")):
+        body += arrow((x[a], 520), (x[b], 520), d, 52) + pad((x[a] + x[b]) / 2, 526, stack, 19, d, 700)
+    for name, op in (("PE1", "Push 24018"), ("P1", "Swap 24018 to 45"), ("P2", "Pop 45"), ("ASBR1", "Receives IPv4")):
+        body += text(x[name], 632, op, 17, weight=700)
+    body += text(740, 667, "RR1 is not in this path. The swap on P1 and the pop on P2 are derived from the advertised labels.", 16, soft)
+    return svg(1480, 705, "Life of the ISP1-ASBR1 loopback",
+               "ASBR1 advertises label 3 to P2. P2 sets itself as next hop and advertises label 45. RR1 reflects it unchanged. P1 sets itself as next hop and advertises 24018 to PE1. A packet is pushed 24018 at PE1, swapped to 45 at P1 and popped at P2.", defs, body)
+
+
+def bgp_alternate(data, defs, bgp):
+    """Label stack on the alternate path through ISP1-P3, from the captured mpls.0."""
+    names = ["PE1", "P3", "P5", "P2", "ASBR1"]
+    x = dict(zip(names, (140, 440, 740, 1040, 1340)))
+    d, soft = "#15803d", "#526077"
+    body = '<rect x="20" y="20" width="1440" height="350" rx="4" fill="#fff" stroke="#a3b1c2" stroke-width="1.6"/>'
+    for a, b in zip(names, names[1:]):
+        body += arrow((x[a], 170), (x[b], 170), d, 52)
+    cell = lambda cx, cy, value, fill: f'<rect x="{cx - 58}" y="{cy}" width="116" height="30" fill="{fill}" stroke="#56687a" stroke-width="1.4"/>' + text(cx, cy + 21, value, 16, weight=700)
+    for a, b, stack in (("PE1", "P3", ["41"]), ("P3", "P5", ["LDP 20", "45"]), ("P5", "P2", ["45"]), ("P2", "ASBR1", [])):
+        rows = stack + ["IPv4"]
+        for i, value in enumerate(rows):
+            body += cell((x[a] + x[b]) / 2, 150 - 30 * (len(rows) - i), value, {"LDP": "#fbd9b8", "IPv": "#F1F5F9"}.get(value[:3], "#D1FAE5"))
+    for name, op, ev in (("PE1", "Push 41", "Captured"), ("P3", "Swap 45, Push 20", "Captured"), ("P5", "Pop 20", "Derived"), ("P2", "Pop 45", "Derived"), ("ASBR1", "Receives IPv4", "")):
+        body += router(data, f"ISP1-{name}", x[name], 170, 1.1) + text(x[name], 290, op, 17, weight=700) + text(x[name], 314, ev, 15, soft)
+    body += text(740, 350, "Top label first. This path is installed as an alternate and has not carried test traffic.", 16, soft)
+    return svg(1480, 390, "Label stack on the alternate path to ISP1-ASBR1",
+               "PE1 pushes 41. P3 swaps 41 for 45 and pushes LDP label 20 on top because it reaches P2 through P5. P5 pops 20 and P2 pops 45.", defs, body)
+
+
+def bgp_figures(data, defs, bgp):
+    return {"bgp-lu-hierarchy.svg": bgp_hierarchy(data, defs, bgp), "bgp-lu-prefix.svg": bgp_prefix(data, defs, bgp),
+            "bgp-lu-alternate.svg": bgp_alternate(data, defs, bgp)}
+
+
 def check(raw, data, files):
     problems = []
     if len(data["nodes"]) != 36 or len(data["links"]) != 50:
@@ -345,14 +477,18 @@ def main():
     source = Path(sys.argv[1]).read_text(encoding="utf-8")
     raw, defs = constant(source, "D"), flat_symbols(constant(source, "DEFS"))
     data = sanitize(raw)
+    bgp = json.loads((HERE / "bgp_lu.json").read_text(encoding="utf-8"))
+    check_bgp(data, bgp)
     template = (HERE / "viewer.template.html").read_text(encoding="utf-8")
     dump = lambda value: json.dumps(value, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     files = {
-        "viewer.html": template.replace("/*DATA*/", dump(data)).replace("/*SYMBOLS*/", dump(defs)),
+        "viewer.html": template.replace("/*BGPCODE*/", (HERE / "viewer.bgp.js").read_text(encoding="utf-8"))
+        .replace("/*BGPDATA*/", dump(bgp)).replace("/*DATA*/", dump(data)).replace("/*SYMBOLS*/", dump(defs)),
         "architecture.svg": architecture(data, defs.replace("</defs>", SERVER + "</defs>")),
         "intercarrier.svg": intercarrier(data, defs),
         "legend.svg": legend(data, defs.replace("</defs>", SERVER + "</defs>")),
         **isis_figures(data, defs),
+        **bgp_figures(data, defs, bgp),
     }
     check(raw, data, files)
     OUT.mkdir(parents=True, exist_ok=True)

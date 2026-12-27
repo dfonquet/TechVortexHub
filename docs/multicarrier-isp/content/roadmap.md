@@ -37,11 +37,13 @@ The initial deployment is validated for the SAPPHIRE routers used in Phase 2. Th
 | IPv4 and IPv6 Multi-Topology | Lab-validated |
 | Route reflector connectivity | Lab-validated |
 | IS-IS metric consistency review | In progress |
-| MPLS LDP and LDP-IGP synchronization | Planned |
-| BGP Labeled Unicast | Planned |
-| End-to-end transport validation | Planned |
+| MPLS LDP and LDP-IGP synchronization | Implemented |
+| BGP Labeled Unicast and hierarchical route reflection | Lab-validated |
+| Labeled transport between PE and ASBR loopbacks | Lab-validated |
+| Failure of aggregation routers and route reflectors | Planned |
+| LDP label filtering | Planned |
 
-Validation covers adjacencies, databases and the reachability tests in the [IS-IS chapter](lab/sapphire/isis/index.md). Transport between domains needs LDP and BGP Labeled Unicast. Convergence has not been tested.
+Validation covers adjacencies, databases and the reachability tests in the [IS-IS chapter](lab/sapphire/isis/index.md). The [BGP Labeled Unicast chapter](lab/sapphire/bgp-lu/index.md) covers the transport between domains. Convergence has not been tested.
 
 </div>
 

@@ -48,8 +48,21 @@
 | 2026-12-26 | No framework migration, shared-navigation generator or license for now | Owner decision. Reasons are in `docs/MAINTENANCE.md` |
 | 2026-12-26 | The CCIE SP lab parser stops at the `end` line of each configuration | Notes after it were read as configuration. See `docs/MAINTENANCE.md` |
 | 2026-12-26 | Files without references stay in the repository | Owner decision |
+| 2026-12-26 | BGP Labeled Unicast is a chapter of its own, after IS-IS inside SAPPHIRE, with 12 pages and 62 figures | Owner decision |
+| 2026-12-26 | RR2 and ISP1-P3 corrected by the owner with `advertise-inactive`. The captures from before stay in Cases 6 and 7 as history, and the final ones are in the configuration pages | Owner decision |
+| 2026-12-26 | ISP1-P2 corrected by the owner in the same way (Case 8). ISP1-P4 checked and not changed | Owner decision |
+| 2026-12-26 | LDP added by the owner on ISP1-ASBR2 `eth1` (Case 9). The values from before the change are the owner's notes | Owner decision |
+| 2026-12-26 | The first milestone is intra-AS BGP-LU inside SAPPHIRE. Failure, convergence, persistence, LDP filtering and Inter-AS MPLS are later phases and do not block publication | Owner decision |
+| 2026-12-26 | The owner authorized updating the CSP hash of the topology viewer in `_headers`, and nothing else in that file | Owner decision |
+| 2026-12-26 | New captures keep the username `daniel` | Owner decision |
+| 2026-12-26 | Two captures of ISP1-PE1 and ISP1-PE2 contain management addresses. `show route table inet.0` is cropped before them, and `show mpls forwarding` is a text extract | Management addressing is never published |
 
 ## Open items
+
+- [ ] BGP-LU evidence to capture: LDP sessions, label tables of ISP1-P1, P2 and P4, return path from the ASBRs, configurations of ISP1-P5, PE1, PE2 and both ASBRs, cRPD kernel settings, metric of the ISP1-P2 link to RR2.
+- [ ] BGP-LU: one router between ISP1-P1 and ISP1-P4 does not appear in traceroute or in the TTL. The TTL hypothesis is not confirmed.
+- [ ] BGP-LU tests: failure of ISP1-P1, ISP1-P3 and each RR, cRPD MPLS settings after recreating a container, LDP label filtering, Inter-AS MPLS.
+- [ ] LDP synchronization exception on ISP1-P1 toward ISP1-RR1.
 
 - [ ] Lab Infrastructure needs from the 36-node release: launcher and workflow, directory layout, host and VM specifications, kernel, sysctl values, Docker and Containerlab versions, and the validation output.
 

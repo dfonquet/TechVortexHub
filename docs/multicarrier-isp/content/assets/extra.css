@@ -141,6 +141,7 @@
 @media screen and (max-width: 59.9375em) { .md-typeset .mc-canvas img { min-width: 42rem; } }
 .mc-canvas:focus-visible { outline: 3px solid var(--md-accent-fg-color); outline-offset: 2px; }
 .mc-atlas { display: block; width: 100%; height: min(72vw, 88vh); min-height: 26rem; background: #fff; border: 0; border-radius: 4px; }
+.mc-atlas--bgp { height: min(78vw, 90vh); min-height: 36rem; }
 .mc-atlas--garnet, .mc-atlas--emerald { height: min(48vw, 80vh); }
 
 /* Terminal captures keep their own size. Any figure opens enlarged in a dialog (zoom.js). */

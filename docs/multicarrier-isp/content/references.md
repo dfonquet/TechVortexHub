@@ -33,6 +33,7 @@ The base protocol is ISO/IEC 10589.
 |---|---|---|
 | [RFC 3031](https://www.rfc-editor.org/rfc/rfc3031) | MPLS architecture | Updated by RFC 6178 and RFC 6790 |
 | [RFC 3032](https://www.rfc-editor.org/rfc/rfc3032) | MPLS label stack encoding | Several updates, including RFC 5462 |
+| [RFC 3443](https://www.rfc-editor.org/rfc/rfc3443) | TTL processing in MPLS networks | Uniform and pipe models |
 | [RFC 5036](https://www.rfc-editor.org/rfc/rfc5036) | LDP specification | Replaces RFC 3036. RFC 7552 updates it for IPv6 |
 | [RFC 5443](https://www.rfc-editor.org/rfc/rfc5443) | LDP IGP synchronization | Informational. Updated by RFC 6138 for broadcast networks, and by RFC 10041 for OSPF |
 
