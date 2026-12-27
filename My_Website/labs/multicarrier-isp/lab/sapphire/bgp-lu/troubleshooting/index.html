@@ -1,0 +1,2895 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Nine problems found while building BGP Labeled Unicast on Cisco IOS XR and Juniper cRPD, with cause, fix and limits.">
+      
+      
+        <meta name="author" content="Daniel Fonque">
+      
+      
+        <link rel="canonical" href="https://danielfonque.com/labs/multicarrier-isp/lab/sapphire/bgp-lu/troubleshooting/">
+      
+      
+        <link rel="prev" href="../verification/">
+      
+      
+        <link rel="next" href="../commands/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../../../assets/logo.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>BGP-LU Troubleshooting - Multicarrier ISP</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap">
+    
+      <link rel="stylesheet" href="../../../../assets/extra.css">
+    
+    <script>__md_scope=new URL("../../../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#bgp-lu-troubleshooting" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../../../.." title="Multicarrier ISP" class="md-header__button md-logo" aria-label="Multicarrier ISP" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Multicarrier ISP
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              BGP-LU Troubleshooting
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://danielfonque.com" title="Daniel Fonque's website" aria-label="Daniel Fonque's website, danielfonque.com" class="md-source mc-site" target="_blank" rel="noopener">
+  <div class="md-source__icon md-icon">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2m-5.15 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56M14.34 14H9.66c-.1-.66-.16-1.32-.16-2s.06-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2M12 19.96c-.83-1.2-1.5-2.53-1.91-3.96h3.82c-.41 1.43-1.08 2.76-1.91 3.96M8 8H5.08A7.92 7.92 0 0 1 9.4 4.44C8.8 5.55 8.35 6.75 8 8m-2.92 8H8c.35 1.25.8 2.45 1.4 3.56A8 8 0 0 1 5.08 16m-.82-2C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2M12 4.03c.83 1.2 1.5 2.54 1.91 3.97h-3.82c.41-1.43 1.08-2.77 1.91-3.97M18.92 8h-2.95a15.7 15.7 0 0 0-1.38-3.56c1.84.63 3.37 1.9 4.33 3.56M12 2C6.47 2 2 6.5 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    danielfonque.com
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../../.." title="Multicarrier ISP" class="md-nav__button md-logo" aria-label="Multicarrier ISP" data-md-component="logo">
+      
+  <img src="../../../../assets/logo.svg" alt="logo">
+
+    </a>
+    Multicarrier ISP
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://danielfonque.com" title="Daniel Fonque's website" aria-label="Daniel Fonque's website, danielfonque.com" class="md-source mc-site" target="_blank" rel="noopener">
+  <div class="md-source__icon md-icon">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2m-5.15 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56M14.34 14H9.66c-.1-.66-.16-1.32-.16-2s.06-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2M12 19.96c-.83-1.2-1.5-2.53-1.91-3.96h3.82c-.41 1.43-1.08 2.76-1.91 3.96M8 8H5.08A7.92 7.92 0 0 1 9.4 4.44C8.8 5.55 8.35 6.75 8 8m-2.92 8H8c.35 1.25.8 2.45 1.4 3.56A8 8 0 0 1 5.08 16m-.82-2C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2M12 4.03c.83 1.2 1.5 2.54 1.91 3.97h-3.82c.41-1.43 1.08-2.77 1.91-3.97M18.92 8h-2.95a15.7 15.7 0 0 0-1.38-3.56c1.84.63 3.37 1.9 4.33 3.56M12 2C6.47 2 2 6.5 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    danielfonque.com
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../purpose/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lab Infrastructure & Deployment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Network Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../design-background/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design Background
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../topology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Topology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../addressing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Addressing & OOB Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../intercarrier/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Intercarrier Connectivity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Service Provider Engineering
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Service Provider Engineering
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5_1" id="__nav_5_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ISP 1 — SAPPHIRE
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_1_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ISP 1 — SAPPHIRE
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../topology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_1_3" id="__nav_5_1_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IS-IS Multi-Topology
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_1_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_1_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    IS-IS Multi-Topology
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../isis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../isis/implementation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Implementation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../isis/multi-topology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-Topology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../isis/verification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../isis/troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5_1_4" id="__nav_5_1_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BGP Labeled Unicast
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_1_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5_1_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    BGP Labeled Unicast
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Design
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../topology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BGP Topology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration-strategy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration Strategy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ios-xr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cisco IOS XR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../crpd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Juniper cRPD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../route-reflection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Route Reflection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../label-distribution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Label Distribution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../forwarding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Routing & Forwarding
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../verification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Verification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#case-1-mpls-was-not-enabled-in-the-crpd-namespaces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Case 1: MPLS was not enabled in the cRPD namespaces
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#case-2-ldp-was-missing-on-isp1-p2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Case 2: LDP was missing on ISP1-P2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#case-3-ldp-synchronization-on-links-without-ldp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Case 3: LDP synchronization on links without LDP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#case-4-bgp-routes-that-junos-did-not-advertise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Case 4: BGP routes that Junos did not advertise
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Case 4: BGP routes that Junos did not advertise">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-remained" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What remained
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#case-5-the-wrong-cluster-id-on-isp1-p2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Case 5: The wrong Cluster ID on ISP1-P2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#case-6-rr2-lost-a-change-that-had-worked" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Case 6: RR2 lost a change that had worked
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#case-7-p3-advertised-fewer-prefixes-than-p1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Case 7: P3 advertised fewer prefixes than P1
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#case-8-p2-had-the-same-gap-toward-asbr1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Case 8: P2 had the same gap toward ASBR1
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Case 8: P2 had the same gap toward ASBR1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#isp1-p4-as-the-ios-xr-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ISP1-P4 as the IOS XR reference
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#case-9-missing-ldp-configuration-and-igp-synchronization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Case 9: Missing LDP configuration and IGP synchronization
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#order-of-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Order of checks
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../references/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    References
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ISP 2 — GARNET
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ISP 2 — GARNET
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../garnet/topology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../garnet/architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ISP 3 — EMERALD
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ISP 3 — EMERALD
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../emerald/topology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Topology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../emerald/architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project Resources
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Project Resources
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Engineering Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../conventions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Engineering Methodology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../references/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technical References
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    About the Author
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#case-1-mpls-was-not-enabled-in-the-crpd-namespaces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Case 1: MPLS was not enabled in the cRPD namespaces
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#case-2-ldp-was-missing-on-isp1-p2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Case 2: LDP was missing on ISP1-P2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#case-3-ldp-synchronization-on-links-without-ldp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Case 3: LDP synchronization on links without LDP
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#case-4-bgp-routes-that-junos-did-not-advertise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Case 4: BGP routes that Junos did not advertise
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Case 4: BGP routes that Junos did not advertise">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#what-remained" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What remained
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#case-5-the-wrong-cluster-id-on-isp1-p2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Case 5: The wrong Cluster ID on ISP1-P2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#case-6-rr2-lost-a-change-that-had-worked" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Case 6: RR2 lost a change that had worked
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#case-7-p3-advertised-fewer-prefixes-than-p1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Case 7: P3 advertised fewer prefixes than P1
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#case-8-p2-had-the-same-gap-toward-asbr1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Case 8: P2 had the same gap toward ASBR1
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Case 8: P2 had the same gap toward ASBR1">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#isp1-p4-as-the-ios-xr-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ISP1-P4 as the IOS XR reference
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#case-9-missing-ldp-configuration-and-igp-synchronization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Case 9: Missing LDP configuration and IGP synchronization
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#order-of-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Order of checks
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 class="mc-heading--sapphire" id="bgp-lu-troubleshooting">BGP-LU Troubleshooting<a class="headerlink" href="#bgp-lu-troubleshooting" title="Permanent link">&para;</a></h1>
+<p class="mc-subtitle">SAPPHIRE · AS65001</p>
+
+<p>The first five problems appeared between the first LDP session and the first ping across the three domains. The last four came later, from reviewing a network that already worked. I did not capture every faulty state while it was happening, and I did not break the network again to get a screenshot. Each case says what comes from a capture and what comes from my notes.</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Layer</th>
+<th>Platform</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#case-1-mpls-was-not-enabled-in-the-crpd-namespaces">1. MPLS was not enabled in the cRPD namespaces</a></td>
+<td>Forwarding</td>
+<td>cRPD</td>
+</tr>
+<tr>
+<td><a href="#case-2-ldp-was-missing-on-isp1-p2">2. LDP was missing on ISP1-P2</a></td>
+<td>Transport labels</td>
+<td>cRPD</td>
+</tr>
+<tr>
+<td><a href="#case-3-ldp-synchronization-on-links-without-ldp">3. LDP synchronization on links without LDP</a></td>
+<td>IGP metric</td>
+<td>Both</td>
+</tr>
+<tr>
+<td><a href="#case-4-bgp-routes-that-junos-did-not-advertise">4. BGP routes that Junos did not advertise</a></td>
+<td>BGP export</td>
+<td>cRPD</td>
+</tr>
+<tr>
+<td><a href="#case-5-the-wrong-cluster-id-on-isp1-p2">5. The wrong Cluster ID on ISP1-P2</a></td>
+<td>Route reflection</td>
+<td>cRPD</td>
+</tr>
+<tr>
+<td><a href="#case-6-rr2-lost-a-change-that-had-worked">6. RR2 lost a change that had worked</a></td>
+<td>Change management</td>
+<td>cRPD</td>
+</tr>
+<tr>
+<td><a href="#case-7-p3-advertised-fewer-prefixes-than-p1">7. P3 advertised fewer prefixes than P1</a></td>
+<td>BGP export</td>
+<td>cRPD</td>
+</tr>
+<tr>
+<td><a href="#case-8-p2-had-the-same-gap-toward-asbr1">8. P2 had the same gap toward ASBR1</a></td>
+<td>BGP export</td>
+<td>cRPD</td>
+</tr>
+<tr>
+<td><a href="#case-9-missing-ldp-configuration-and-igp-synchronization">9. Missing LDP configuration and IGP synchronization</a></td>
+<td>LDP and IS-IS</td>
+<td>cRPD</td>
+</tr>
+</tbody>
+</table>
+<h2 id="case-1-mpls-was-not-enabled-in-the-crpd-namespaces">Case 1: MPLS was not enabled in the cRPD namespaces<a class="headerlink" href="#case-1-mpls-was-not-enabled-in-the-crpd-namespaces" title="Permanent link">&para;</a></h2>
+<p><strong>Observed behavior.</strong> IP forwarding through the cRPD routers worked, and labeled packets did not go through.</p>
+<p><strong>Expected behavior.</strong> A cRPD router with LDP and BGP-LU should receive a labeled packet, look up the label and forward it.</p>
+<p><strong>Investigation.</strong> Working IP forwarding ruled out the links and the IGP, so I looked at what cRPD needs from Linux. In the network namespace of the router, <code>net.mpls.platform_labels</code> was <code>0</code>, and MPLS input was disabled on the interfaces.</p>
+<p><strong>Root cause.</strong> cRPD writes MPLS routes into the Linux kernel, and the kernel has two independent switches. Both are closed by default, according to the <a href="https://docs.kernel.org/networking/mpls-sysctl.html">kernel documentation</a>:</p>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Effect of the default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>net.mpls.platform_labels</code></td>
+<td>0</td>
+<td>The label table has no size, so MPLS forwarding is off</td>
+</tr>
+<tr>
+<td><code>net.mpls.conf.&lt;interface&gt;.input</code></td>
+<td>0</td>
+<td>Labeled packets that arrive on the interface are discarded</td>
+</tr>
+</tbody>
+</table>
+<p><code>rpd</code> does not report an error about this in the routing tables. LDP and BGP are IP protocols and they work normally.</p>
+<p><strong>Corrective action.</strong> I set the size of the label table to its maximum, 1048575, and enabled MPLS input on the transport interfaces of each cRPD router. These are the two settings:</p>
+<div class="highlight"><span class="filename">Settings inside the network namespace of each cRPD router</span><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>net.mpls.platform_labels = 1048575
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>net.mpls.conf.&lt;transport-interface&gt;.input = 1
+</code></pre></div>
+<p>I enabled input one interface at a time. Management interfaces, customer-facing interfaces and the links toward the route reflectors stay out. Accepting labeled packets from a customer or from the management network would let someone outside the core choose a path inside it. An MX router does the same job with <code>family mpls</code> on each interface.</p>
+<p><strong>Operational verification.</strong> The label tables are populated (<a href="../label-distribution/#figure-15">Figure 15</a>), and the pings from both PEs cross cRPD routers with labels (<a href="../verification/#figure-31">Figure 31</a>). I have no capture of the kernel values.</p>
+<p><strong>Remaining limitations.</strong> The settings belong to the namespace, and a new container gets a new namespace. I have not checked what happens when one is recreated, so I treat this as a step to repeat after each deployment.</p>
+<p><strong>Engineering lesson.</strong> On a containerized router, <em>the control plane is up</em> and <em>the router can forward</em> are different statements. I now check the kernel prerequisites before the first LDP session.</p>
+<h2 id="case-2-ldp-was-missing-on-isp1-p2">Case 2: LDP was missing on ISP1-P2<a class="headerlink" href="#case-2-ldp-was-missing-on-isp1-p2" title="Permanent link">&para;</a></h2>
+<p><strong>Observed behavior.</strong> IS-IS was up on ISP1-P2, and LDP was not running on its transport interfaces.</p>
+<p><strong>Expected behavior.</strong> Every link between two MPLS routers should have an LDP session. ISP1-P2 has four: three in BACKBONE and one toward ISP1-ASBR1.</p>
+<p><strong>Investigation.</strong> I compared the interfaces in IS-IS with the interfaces in LDP. The lists have to match on every transport link, and here they did not.</p>
+<p><strong>Root cause.</strong> On IOS XR, the IS-IS group applies <code>mpls ldp auto-config</code>, and LDP follows the IGP. On cRPD there was no equivalent in my configuration. LDP needs its own list of interfaces, and on ISP1-P2 it was not there. I had one mechanism on one vendor and assumed the same result on the other.</p>
+<p><strong>Corrective action.</strong> I enabled LDP on <code>eth1</code>, <code>eth2</code>, <code>eth3</code> and <code>eth5</code>. <code>eth4</code> goes to ISP1-RR2 and stays without LDP on purpose, because a route reflector does not switch labels.</p>
+<p><strong>Operational verification.</strong> ISP1-P2 now has nine LDP routes in <code>inet.3</code>, and one of them is ISP1-ASBR1 through <code>eth5</code> (<a href="#figure-35">Figure 35</a>). ISP1-P3 receives label 20 from ISP1-P5 for ISP1-P2, so the backbone also has labels for it (<a href="../label-distribution/#figure-15">Figure 15</a>).</p>
+<p><strong>Remaining limitations.</strong> Of the four LDP sessions, I only have a capture of the one with ISP1-P4 (<a href="#figure-59">Figure 59</a>). For the others, the labels prove that bindings were exchanged, not the state of each session.</p>
+<p><strong>Engineering lesson.</strong> An IGP hides a missing LDP interface, because IP takes the same path without labels. The IS-IS and LDP interfaces have to be compared on every router. ISP1-ASBR2 had the same omission, and it took longer to find (<a href="#case-9-missing-ldp-configuration-and-igp-synchronization">Case 9</a>).</p>
+<h2 id="case-3-ldp-synchronization-on-links-without-ldp">Case 3: LDP synchronization on links without LDP<a class="headerlink" href="#case-3-ldp-synchronization-on-links-without-ldp" title="Permanent link">&para;</a></h2>
+<p><strong>Observed behavior.</strong> With LDP working in the core, the links toward the route reflectors still had the IPv4 metric 16777214.</p>
+<p><strong>Expected behavior.</strong> Those links should have their configured metric.</p>
+<p><strong>Investigation.</strong> It was the same value that the whole network had <a href="../../isis/multi-topology/#ldp-synchronization-before-ldp">before LDP</a>. This time LDP was running, but not on the links toward RR1 and RR2.</p>
+<p><strong>Root cause.</strong> LDP synchronization raises the metric of a link until LDP is operational on it (<a href="https://www.rfc-editor.org/rfc/rfc5443">RFC 5443</a>). My IS-IS group applies it to all the core interfaces, and the links to the reflectors match the group. They will never have LDP, so they were waiting for something that was not going to happen.</p>
+<p><strong>Corrective action.</strong> I kept the group and added an exception for one interface on ISP1-P2:</p>
+<div class="highlight"><span class="filename">ISP1-P2, Juniper cRPD: exception for the link to ISP1-RR2</span><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>set protocols isis-instance BACKBONE interface eth4 ldp-synchronization disable
+</code></pre></div>
+<p><strong>Operational verification.</strong> I have no capture of the metric after the change. The BGP session between ISP1-P2 and ISP1-RR2 is up (<a href="../verification/#figure-24">Figure 24</a>), although it would also be up with the maximum metric, since that value keeps the link usable.</p>
+<p><strong>Remaining limitations.</strong> The link from ISP1-P1 to ISP1-RR1 needs the same exception on IOS XR, and I have not applied it. It has no effect on transport today: each reflector has one link, so there is no better path to lose. It is still an incorrect metric that can confuse the next person who reads the LSDB.</p>
+<p><strong>Engineering lesson.</strong> A group makes the common case easy and hides the exception. When a feature depends on another protocol, I have to ask which links in the group will never run that protocol.</p>
+<h2 id="case-4-bgp-routes-that-junos-did-not-advertise">Case 4: BGP routes that Junos did not advertise<a class="headerlink" href="#case-4-bgp-routes-that-junos-did-not-advertise" title="Permanent link">&para;</a></h2>
+<p><strong>Observed behavior.</strong> ISP1-P2 had the BGP-LU route to ISP1-ASBR1, accepted and valid, and did not advertise it to the route reflectors. ISP1-P3 did the same with the PE loopbacks. The policy accepted those routes.</p>
+<p><strong>Expected behavior.</strong> An aggregation router should send to the backbone all the loopbacks it learns from its clients.</p>
+<p><strong>Investigation.</strong> The detail of the route on ISP1-P2 has the answer. I took this capture after the fix, and the state of the route is the same:</p>
+<figure class="mc-shot" id="figure-35">
+<figcaption><small>Figure 35</small>ISP1-ASBR1 on ISP1-P2: IS-IS is active and BGP is not</figcaption>
+<div class="mc-canvas" tabindex="0">
+<p><a class="mc-zoom" href="../../../../assets/figures/sapphire-bgp-lu/p2-bgp-lu-route-preference.webp"><img alt="Terminal output of show route 10.140.10.31/32 exact detail on ISP1-P2, with an active IS-IS route and an inactive BGP route." loading="lazy" src="../../../../assets/figures/sapphire-bgp-lu/p2-bgp-lu-route-preference.webp" /></a></p>
+</div>
+</figure>
+<table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Preference</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IS-IS, instance EDGE-2</td>
+<td>18</td>
+<td>Active</td>
+</tr>
+<tr>
+<td>BGP, from <code>10.140.10.31</code>, label 3</td>
+<td>170</td>
+<td>Accepted, <code>Inactive reason: Route Preference</code></td>
+</tr>
+<tr>
+<td>LDP, in <code>inet.3</code></td>
+<td>9</td>
+<td>Active in its own table</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Root cause.</strong> Two correct behaviors meet here. ISP1-ASBR1 is a neighbor of ISP1-P2, so IS-IS knows its loopback and wins with a better preference. By default, Junos only exports active routes to BGP. The route never reached the export policy, so changing the policy would not have helped.</p>
+<p>The same situation exists on ISP1-P1 with the PE loopbacks, and there was no problem. IOS XR advertises the best path of the BGP table, whatever the RIB prefers.</p>
+<p><strong>Corrective action.</strong> I added <a href="https://www.juniper.net/documentation/us/en/software/junos/cli-reference/topics/ref/statement/advertise-inactive-edit-protocols-bgp.html"><code>advertise-inactive</code></a> to group <code>RR</code> on ISP1-P2 and ISP1-P3. It makes Junos advertise the best BGP route even if another protocol is active for that prefix.</p>
+<p>I did not consider changing the preference of BGP. It would have made the route active, but it would also have replaced the IGP path inside the domain.</p>
+<p><strong>Operational verification.</strong> ISP1-P2 advertises <code>10.140.10.31/32</code> to RR1 with label 45 (<a href="../route-reflection/#figure-10">Figure 10</a>). The line has no <code>*</code>, so the route is still inactive and is advertised anyway. RR1 receives three prefixes from ISP1-P3 (<a href="../verification/#figure-23">Figure 23</a>).</p>
+<h3 id="what-remained">What remained<a class="headerlink" href="#what-remained" title="Permanent link">&para;</a></h3>
+<p>I added the statement only to the groups that had the problem in front of me. The same rule was still affecting three others: <code>RR-CLIENT</code> on RR2, <code>CUST</code> on ISP1-P3 and <code>CUST</code> on ISP1-P2. Cases <a href="#case-6-rr2-lost-a-change-that-had-worked">6</a>, <a href="#case-7-p3-advertised-fewer-prefixes-than-p1">7</a> and <a href="#case-8-p2-had-the-same-gap-toward-asbr1">8</a> close them.</p>
+<p><strong>Remaining limitations.</strong> <code>advertise-inactive</code> is not a requirement of BGP-LU. It is necessary where the prefix also comes from a protocol with better preference, which is normal on the border between two IGP domains.</p>
+<p><strong>Engineering lesson.</strong> On Junos, <em>BGP has the route</em> and <em>BGP can advertise the route</em> are separate questions. Now I read <code>Inactive reason</code> before I look at the policy, and I check every group that depends on the same behavior.</p>
+<h2 id="case-5-the-wrong-cluster-id-on-isp1-p2">Case 5: The wrong Cluster ID on ISP1-P2<a class="headerlink" href="#case-5-the-wrong-cluster-id-on-isp1-p2" title="Permanent link">&para;</a></h2>
+<p><strong>Observed behavior.</strong> Group <code>CUST</code> on ISP1-P2 had <code>cluster 10.140.10.23</code>, the ID of ISP1-P3.</p>
+<p><strong>Expected behavior.</strong> ISP1-P2 and ISP1-P3 have different clients in different domains, so each needs its own Cluster ID.</p>
+<p><strong>Investigation.</strong> I compared the configuration with the design, where the Cluster ID of each aggregation router is its own loopback.</p>
+<p><strong>Root cause.</strong> A wrong value, most likely from reusing the block of ISP1-P3. The configuration was valid, so <code>commit</code> had no reason to complain, and the BGP sessions did not depend on it.</p>
+<p>The effect would have appeared somewhere else. A reflector ignores a route that has its own Cluster ID in the Cluster List (<a href="https://www.rfc-editor.org/rfc/rfc4456#section-8">RFC 4456, section 8</a>). The routes from ISP1-ASBR1 would have carried <code>10.140.10.23</code>, and ISP1-P3 would have discarded them as a loop. The PEs would have had one path to ISP1-ASBR1 instead of two. This is what the standard says should happen. I did not capture it.</p>
+<p><strong>Corrective action.</strong> I changed the Cluster ID of the group to <code>10.140.10.22</code>.</p>
+<p><strong>Operational verification.</strong> The new value is in the configuration (<a href="../crpd/#figure-08">Figure 08</a>), in the advertisement to RR1 (<a href="../route-reflection/#figure-10">Figure 10</a>) and at the end of the Cluster List on both PEs. ISP1-P3 has the route and gives it label 41, and the PEs have two paths (<a href="../verification/#figure-27">Figure 27</a>).</p>
+<p><strong>Remaining limitations.</strong> I compared the Cluster IDs by hand. Nothing in the lab checks yet that they are unique.</p>
+<p><strong>Engineering lesson.</strong> A repeated Cluster ID removes redundancy without bringing any session down. It is a good reason to check the number of paths and not only that one exists. Sharing the ID is correct on RR1 and RR2, because they serve the same clients.</p>
+<h2 id="case-6-rr2-lost-a-change-that-had-worked">Case 6: RR2 lost a change that had worked<a class="headerlink" href="#case-6-rr2-lost-a-change-that-had-worked" title="Permanent link">&para;</a></h2>
+<p><strong>Initial condition.</strong> I had added <code>advertise-inactive</code> to group <code>RR-CLIENT</code> on ISP1-RR2 with <code>commit confirmed</code>. Hours later, the statement was not in the configuration:</p>
+<figure class="mc-shot" id="figure-36">
+<figcaption><small>Figure 36</small>Before: BGP on ISP1-RR2 without advertise-inactive</figcaption>
+<div class="mc-canvas" tabindex="0">
+<p><a class="mc-zoom" href="../../../../assets/figures/sapphire-bgp-lu/rr2-route-reflector-config.webp"><img alt="Terminal output of show configuration protocols bgp on ISP1-RR2 before the correction." loading="lazy" src="../../../../assets/figures/sapphire-bgp-lu/rr2-route-reflector-config.webp" /></a></p>
+</div>
+</figure>
+<p><strong>Expected behavior.</strong> Both reflectors should give ISP1-P5 the same set of loopbacks. SAPPHIRE has nine in BGP-LU. ISP1-P5 originates one of them, so the correct number is eight.</p>
+<p><strong>Observed behavior.</strong> RR2 reflected four, the loopbacks of the PEs and the ASBRs:</p>
+<figure class="mc-shot" id="figure-37">
+<figcaption><small>Figure 37</small>Before: ISP1-RR2 reflects four prefixes to ISP1-P5</figcaption>
+<div class="mc-canvas" tabindex="0">
+<p><a class="mc-zoom" href="../../../../assets/figures/sapphire-bgp-lu/rr2-bgp-lu-reflection.webp"><img alt="Terminal output of show route advertising-protocol bgp 10.140.10.25 detail on ISP1-RR2 before the correction, with four prefixes." loading="lazy" src="../../../../assets/figures/sapphire-bgp-lu/rr2-bgp-lu-reflection.webp" /></a></p>
+</div>
+</figure>
+<p><strong>Diagnostic commands.</strong> I had two questions, and each needed its own command.</p>
+<p><em>Why these four?</em> <code>show route advertising-protocol bgp 10.140.10.25 detail</code> shows what leaves the router after every selection step. The four prefixes have a <code>*</code>, so they are active in <code>inet.0</code>. The missing ones, ISP1-P1 to ISP1-P4, are inside BACKBONE and RR2 also knows them through IS-IS. That is the pattern of <a href="#case-4-bgp-routes-that-junos-did-not-advertise">Case 4</a>, and it told me which statement was missing.</p>
+<p><code>show route 10.140.10.21/32 exact detail</code> confirms it for one of the missing prefixes. I took this capture after the correction:</p>
+<details class="abstract">
+<summary><code>show route 10.140.10.21/32 exact detail</code> on ISP1-RR2</summary>
+<p><figure id="figure-38" class="mc-shot" markdown="1">
+<figcaption><small>Figure 38</small>The route to ISP1-P1 on ISP1-RR2</figcaption>
+<div class="mc-canvas" tabindex="0" markdown="1">
+<a class="mc-zoom" href="../../../../assets/figures/sapphire-bgp-lu/rr2-isis-bgp-route.webp"><img alt="Terminal output of show route 10.140.10.21/32 exact detail on ISP1-RR2, with an active IS-IS route and an inactive BGP path." loading="lazy" src="../../../../assets/figures/sapphire-bgp-lu/rr2-isis-bgp-route.webp" /></a>
+</div>
+</figure></p>
+</details>
+<p>IS-IS is active with preference 18, and the BGP path is <code>Accepted</code> and inactive because of <code>Route Preference</code>. It is still inactive with the statement in place. The header says <code>2 announced</code>, so both routes are being passed on, and the one for BGP is the inactive one. <code>Metric2: 560</code> is also interesting: it is the IS-IS metric, because RR2 has no LDP and resolves the next hop in <code>inet.0</code>. A reflector can do that. It never forwards the traffic.</p>
+<p><em>Why is the statement missing, if I had applied it?</em> <code>show system commit</code> lists every commit with its time, user and method:</p>
+<figure class="mc-shot" id="figure-39">
+<figcaption><small>Figure 39</small>Commit history of ISP1-RR2</figcaption>
+<div class="mc-canvas" tabindex="0">
+<p><a class="mc-zoom" href="../../../../assets/figures/sapphire-bgp-lu/rr2-commit-history.webp"><img alt="Terminal output of show system commit on ISP1-RR2, with two confirmed commits, a commit by root and the final commit by daniel." loading="lazy" src="../../../../assets/figures/sapphire-bgp-lu/rr2-commit-history.webp" /></a></p>
+</div>
+</figure>
+<table>
+<thead>
+<tr>
+<th>Entry</th>
+<th>Time, UTC</th>
+<th>Event</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3</td>
+<td>20:02:40</td>
+<td>My original change, <code>commit confirmed, rollback in 5mins</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>20:07:43</td>
+<td>A commit by <code>root via other</code>, five minutes and three seconds later</td>
+</tr>
+<tr>
+<td>1</td>
+<td>23:08:20</td>
+<td>Corrective change, again with <code>commit confirmed</code></td>
+</tr>
+<tr>
+<td>0</td>
+<td>23:08:53</td>
+<td>Permanent commit by <code>daniel</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Root cause.</strong> I never confirmed the first change. Entry 2 has no comment that says <em>rollback</em>, but the user, the time and the missing statement all agree with an automatic rollback when the five minutes ended. Junos did what I had asked. The mistake was mine.</p>
+<p>Four commands take part in this, and they are easy to mix up:</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>commit check</code></td>
+<td>Validates the candidate configuration. It activates nothing</td>
+</tr>
+<tr>
+<td><code>commit confirmed 5</code></td>
+<td>Activates the change now, and goes back in five minutes if nobody confirms it</td>
+</tr>
+<tr>
+<td><code>commit</code></td>
+<td>Activates the change permanently. After a <code>commit confirmed</code>, it is also the confirmation</td>
+</tr>
+<tr>
+<td><code>show system commit</code></td>
+<td>Shows the history, and whether a rollback is pending</td>
+</tr>
+</tbody>
+</table>
+<p>Leaving configuration mode does not confirm anything. The timer keeps running after <code>exit</code>, and the operational checks done in those minutes look perfect. Juniper also documents that a <code>commit check</code> inside the window <a href="https://www.juniper.net/documentation/us/en/software/junos/cli-reference/topics/ref/command/commit.html">confirms the pending commit</a>. I prefer an explicit <code>commit</code>, because it leaves its own entry in the history.</p>
+<p><strong>Corrective configuration.</strong></p>
+<div class="highlight"><span class="filename">ISP1-RR2, Juniper cRPD: configuration mode</span><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>configure
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>set protocols bgp group RR-CLIENT advertise-inactive
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>show | compare
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>commit check
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>commit confirmed 5
+</code></pre></div>
+<p>I checked the advertisement and the sessions, and then made it permanent:</p>
+<div class="highlight"><span class="filename">ISP1-RR2, Juniper cRPD: confirmation</span><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>commit
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>exit
+</code></pre></div>
+<p><strong>Post-change verification.</strong> The statement is in the <a href="../crpd/#figure-09">final configuration</a>, and RR2 now advertises eight prefixes to ISP1-P5 (<a href="../route-reflection/#figure-11">Figure 11</a>). ISP1-P5 has the eight, all <code>Accepted</code> (<a href="../route-reflection/#figure-12">Figure 12</a>).</p>
+<figure class="mc-shot" id="figure-40">
+<figcaption><small>Figure 40</small>After: BGP sessions on ISP1-RR2</figcaption>
+<div class="mc-canvas" tabindex="0">
+<p><a class="mc-zoom" href="../../../../assets/figures/sapphire-bgp-lu/rr2-after-bgp-summary.webp"><img alt="Terminal output of show bgp summary on ISP1-RR2 after the correction, with five established peers, 11 paths and 4 active." loading="lazy" src="../../../../assets/figures/sapphire-bgp-lu/rr2-after-bgp-summary.webp" /></a></p>
+</div>
+</figure>
+<p>The counters explain the change better than the list of prefixes:</p>
+<table>
+<thead>
+<tr>
+<th>On ISP1-RR2</th>
+<th style="text-align: right;">Before</th>
+<th style="text-align: right;">After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prefixes advertised to ISP1-P5</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>BGP paths, total</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">11</td>
+</tr>
+<tr>
+<td>BGP paths, active</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td><code>inet.0</code> destinations and routes</td>
+<td style="text-align: right;">24 and 31</td>
+<td style="text-align: right;">24 and 31</td>
+</tr>
+<tr>
+<td>Session uptime</td>
+<td style="text-align: right;">About 2:19</td>
+<td style="text-align: right;">About 3:11</td>
+</tr>
+</tbody>
+</table>
+<p>RR2 learned nothing new. The four extra routes were already there, accepted and inactive, because IS-IS wins those prefixes. The statement changed what BGP may export and left the routing table alone. In <a href="../route-reflection/#figure-11">Figure 11</a> the four new prefixes have no <code>*</code>, which confirms it. The uptime also kept growing, with zero flaps and empty output queues, so no session was reset.</p>
+<p><strong>Remaining limitations and lesson.</strong> The change makes both reflectors equivalent in what they advertise. I have not turned one off to see the other work alone.</p>
+<p><code>commit confirmed</code> is still the right tool for a change like this one. The lesson is in the last step: <code>show system commit</code> before leaving the router. Entry 0 has to be a plain commit, with my name.</p>
+<h2 id="case-7-p3-advertised-fewer-prefixes-than-p1">Case 7: P3 advertised fewer prefixes than P1<a class="headerlink" href="#case-7-p3-advertised-fewer-prefixes-than-p1" title="Permanent link">&para;</a></h2>
+<p><strong>Initial condition.</strong> ISP1-P1 and ISP1-P3 have the same role for the PEs. ISP1-P3 had <code>advertise-inactive</code> in group <code>RR</code>, from Case 4, and not in group <code>CUST</code>:</p>
+<figure class="mc-shot" id="figure-41">
+<figcaption><small>Figure 41</small>Before: BGP groups on ISP1-P3</figcaption>
+<div class="mc-canvas" tabindex="0">
+<p><a class="mc-zoom" href="../../../../assets/figures/sapphire-bgp-lu/p3-hierarchical-bgp-config.webp"><img alt="Terminal output of show configuration protocols bgp on ISP1-P3 before the correction. Only group RR has advertise-inactive." loading="lazy" src="../../../../assets/figures/sapphire-bgp-lu/p3-hierarchical-bgp-config.webp" /></a></p>
+</div>
+</figure>
+<p><strong>Expected behavior.</strong> Each PE should learn from ISP1-P3 every SAPPHIRE loopback except its own.</p>
+<p><strong>Observed behavior.</strong> ISP1-P3 sent three prefixes to each PE: its own loopback and the two ASBRs. The PEs counted them in <a href="../verification/#figure-25">Figure 25</a> and <a href="../verification/#figure-26">Figure 26</a>. From ISP1-P1 they accepted eight.</p>
+<p>The command output on ISP1-P1 listed nine prefixes toward ISP1-PE1, one more than ISP1-PE1 accepted. Nine is the complete set, so it includes the loopback of ISP1-PE1 itself. A route that comes back to its originator is discarded because of the Originator ID, and it adds no reachability. That is why I compare what the receiver can use, and not the raw counters of two vendors.</p>
+<p><strong>Diagnostic commands.</strong> I looked at one missing prefix at a time on ISP1-P3:</p>
+<div class="highlight"><span class="filename">ISP1-P3, Juniper cRPD</span><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>show route 10.140.10.22/32 exact detail
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>show route 10.140.10.24/32 exact detail
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>show route 10.140.10.25/32 exact detail
+</code></pre></div>
+<p><code>exact</code> keeps the output to one prefix, and <code>detail</code> adds the inactive reason. The first one is captured, and I took it after the correction. The table adds my notes for the other two:</p>
+<details class="abstract">
+<summary><code>show route 10.140.10.22/32 exact detail</code> on ISP1-P3</summary>
+<p><figure id="figure-42" class="mc-shot" markdown="1">
+<figcaption><small>Figure 42</small>The route to ISP1-P2 on ISP1-P3</figcaption>
+<div class="mc-canvas" tabindex="0" markdown="1">
+<a class="mc-zoom" href="../../../../assets/figures/sapphire-bgp-lu/p3-isis-bgp-route.webp"><img alt="Terminal output of show route 10.140.10.22/32 exact detail on ISP1-P3, with an active IS-IS route and two inactive BGP paths." loading="lazy" src="../../../../assets/figures/sapphire-bgp-lu/p3-isis-bgp-route.webp" /></a>
+</div>
+</figure></p>
+</details>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th style="text-align: right;">ISP1-P2</th>
+<th style="text-align: right;">ISP1-P4</th>
+<th style="text-align: right;">ISP1-P5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IS-IS preference</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">18</td>
+</tr>
+<tr>
+<td>IS-IS metric</td>
+<td style="text-align: right;">540</td>
+<td style="text-align: right;">360</td>
+<td style="text-align: right;">360</td>
+</tr>
+<tr>
+<td>BGP preference</td>
+<td style="text-align: right;">170/-101</td>
+<td style="text-align: right;">170/-101</td>
+<td style="text-align: right;">170/-101</td>
+</tr>
+<tr>
+<td>BGP paths</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Received BGP label</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>LDP preference, in <code>inet.3</code></td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">9</td>
+</tr>
+</tbody>
+</table>
+<p>The two BGP paths were accepted, and each one lost for a different reason:</p>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Inactive reason</th>
+<th>Lost against</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>From RR1</td>
+<td><code>Route Preference</code></td>
+<td>IS-IS. It is the best BGP path</td>
+</tr>
+<tr>
+<td>From RR2</td>
+<td><code>Not Best in its group - Update source</code></td>
+<td>The BGP path from RR1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Root cause.</strong> The output contains four separate decisions:</p>
+<ol>
+<li><strong>BGP best path.</strong> Between RR1 and RR2, BGP prefers RR1 because of its lower address.</li>
+<li><strong>Route preference.</strong> In <code>inet.0</code>, that best BGP path competes with IS-IS, and 18 beats 170. IS-IS becomes active.</li>
+<li><strong>Next-hop resolution.</strong> The BGP next hops resolve through LDP in <code>inet.3</code>. For ISP1-P2, <code>Push 20</code> and <code>Metric2: 1</code> show it. The 9 of LDP does not compete with the 18 of IS-IS here, because they are in different tables. Transport was not the problem.</li>
+<li><strong>Eligibility to be advertised.</strong> Junos exports active routes to BGP. The best BGP path was not active, so it was not a candidate, and the export policy never saw it.</li>
+</ol>
+<p>Only the fourth one needed a change. The IGP route is the right one for forwarding inside the backbone, and I wanted to keep it.</p>
+<p><strong>Corrective configuration.</strong></p>
+<div class="highlight"><span class="filename">ISP1-P3, Juniper cRPD: configuration mode</span><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>configure
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>set protocols bgp group CUST advertise-inactive
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>show | compare
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>commit check
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>commit confirmed 5
+</code></pre></div>
+<p><code>advertise-inactive</code> does not open the door to every inactive path. It makes the <em>best BGP path</em> eligible when another protocol has the active route. The path from RR2 is still not advertised, and <code>BGP-LU-EXPORT</code> still filters and sets the next hop. I did not touch preferences, metrics, timers, the Cluster ID or the policy.</p>
+<p>The confirmed commit was at 23:15:21 UTC and the permanent one at 23:17:07 UTC, on December 26, 2026. The history shows both:</p>
+<figure class="mc-shot" id="figure-43">
+<figcaption><small>Figure 43</small>Commit history of ISP1-P3</figcaption>
+<div class="mc-canvas" tabindex="0">
+<p><a class="mc-zoom" href="../../../../assets/figures/sapphire-bgp-lu/p3-commit-history.webp"><img alt="Terminal output of show system commit on ISP1-P3. Entry 1 is a confirmed commit at 23:15:21 UTC and entry 0 is the permanent commit at 23:17:07 UTC." loading="lazy" src="../../../../assets/figures/sapphire-bgp-lu/p3-commit-history.webp" /></a></p>
+</div>
+</figure>
+<p>Entry 0 is a plain commit, so nothing is pending. Entries 2 and 3 are an earlier confirmed commit that was also made permanent.</p>
+<p><strong>Post-change verification.</strong> I checked the sender first and then both receivers.</p>
+<figure class="mc-shot" id="figure-44">
+<figcaption><small>Figure 44</small>After: ISP1-P3 advertises eight prefixes to ISP1-PE1</figcaption>
+<div class="mc-canvas" tabindex="0">
+<p><a class="mc-zoom" href="../../../../assets/figures/sapphire-bgp-lu/p3-after-advertisement-pe1.webp"><img alt="Terminal output of show route advertising-protocol bgp 10.140.10.11 on ISP1-P3 after the correction, with eight prefixes and next hop Self." loading="lazy" src="../../../../assets/figures/sapphire-bgp-lu/p3-after-advertisement-pe1.webp" /></a></p>
+</div>
+</figure>
+<p>I took this capture inside the confirmation window, and Junos says so above the prompt: <code>commit confirmed will be rolled back in 4 minutes</code>. The <code>*</code> marks the three prefixes that were already advertised. The other five are inactive on ISP1-P3 and are here because of the new statement. ISP1-P2, P4 and P5 were the ones I was looking for. ISP1-PE2 and ISP1-P1 came with them, for the same reason.</p>
+<p>The advertisement to ISP1-PE2 is from after the permanent commit, and the banner is gone:</p>
+<figure class="mc-shot" id="figure-45">
+<figcaption><small>Figure 45</small>After: ISP1-P3 advertises eight prefixes to ISP1-PE2</figcaption>
+<div class="mc-canvas" tabindex="0">
+<p><a class="mc-zoom" href="../../../../assets/figures/sapphire-bgp-lu/p3-after-advertisement-pe2.webp"><img alt="Terminal output of show route advertising-protocol bgp 10.140.10.12 on ISP1-P3 after the correction, with eight prefixes and next hop Self." loading="lazy" src="../../../../assets/figures/sapphire-bgp-lu/p3-after-advertisement-pe2.webp" /></a></p>
+</div>
+</figure>
+<figure class="mc-shot" id="figure-46">
+<figcaption><small>Figure 46</small>After: ISP1-PE1 receives eight prefixes from ISP1-P3</figcaption>
+<div class="mc-canvas" tabindex="0">
+<p><a class="mc-zoom" href="../../../../assets/figures/sapphire-bgp-lu/pe1-received-from-p3.webp"><img alt="Terminal output of show route receive-protocol bgp 10.140.10.23 on ISP1-PE1, with eight prefixes." loading="lazy" src="../../../../assets/figures/sapphire-bgp-lu/pe1-received-from-p3.webp" /></a></p>
+</div>
+</figure>
+<figure class="mc-shot" id="figure-47">
+<figcaption><small>Figure 47</small>After: ISP1-PE2 receives eight prefixes from ISP1-P3</figcaption>
+<div class="mc-canvas" tabindex="0">
+<p><a class="mc-zoom" href="../../../../assets/figures/sapphire-bgp-lu/pe2-received-from-p3.webp"><img alt="Terminal output of show bgp ipv4 labeled-unicast neighbors 10.140.10.23 routes on ISP1-PE2, with eight prefixes and one best path." loading="lazy" src="../../../../assets/figures/sapphire-bgp-lu/pe2-received-from-p3.webp" /></a></p>
+</div>
+</figure>
+<p>Receiving a route is not the same as using it, and the receivers show the difference:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>ISP1-PE1, Junos</th>
+<th>ISP1-PE2, IOS XR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prefixes from ISP1-P3</td>
+<td>8</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Selected</td>
+<td>None is active</td>
+<td>One is best, <code>10.140.10.23/32</code></td>
+</tr>
+<tr>
+<td>Compared with the earlier captures</td>
+<td>28 to 33 routes, still 22 destinations</td>
+<td>BGP table version still 15</td>
+</tr>
+</tbody>
+</table>
+<p>None of the five new paths was selected on either PE. On ISP1-PE2, the only <code>&gt;</code> is on the loopback of ISP1-P3 itself, and a path without <code>&gt;</code> does not go to the RIB. For the other seven prefixes the best path is still the one from ISP1-P1.</p>
+<p>The sessions stayed up through the change:</p>
+<figure class="mc-shot" id="figure-48">
+<figcaption><small>Figure 48</small>After: BGP sessions on ISP1-P3</figcaption>
+<div class="mc-canvas" tabindex="0">
+<p><a class="mc-zoom" href="../../../../assets/figures/sapphire-bgp-lu/p3-after-bgp-summary.webp"><img alt="Terminal output of show bgp summary on ISP1-P3 after the correction, with four established peers, 18 paths and 2 active." loading="lazy" src="../../../../assets/figures/sapphire-bgp-lu/p3-after-bgp-summary.webp" /></a></p>
+</div>
+</figure>
+<p>ISP1-P3 accepts eight prefixes from each reflector. Only two of the 18 paths are active, the ones to the ASBRs, because IS-IS wins the rest. The sessions with the PEs are more than five hours old, with no flaps and empty queues.</p>
+<p><strong>Remaining limitations and lesson.</strong> The control plane now offers a second path for every loopback that the PEs need from outside. It is a condition for redundancy, not proof of it. I have not failed ISP1-P1, so I do not know if forwarding moves to ISP1-P3 or how long it takes.</p>
+<p>What I take from this one is to validate from the receiver. The configuration of ISP1-P3 looked complete, all sessions were up, and the end-to-end pings worked. Only the count on the PEs showed that something was missing.</p>
+<h2 id="case-8-p2-had-the-same-gap-toward-asbr1">Case 8: P2 had the same gap toward ASBR1<a class="headerlink" href="#case-8-p2-had-the-same-gap-toward-asbr1" title="Permanent link">&para;</a></h2>
+<p><strong>Initial condition.</strong> A later review of the captures showed the same difference on ISP1-P2. It also had <code>advertise-inactive</code> in <code>RR</code> and not in <code>CUST</code>:</p>
+<figure class="mc-shot" id="figure-49">
+<figcaption><small>Figure 49</small>Before: BGP groups on ISP1-P2</figcaption>
+<div class="mc-canvas" tabindex="0">
+<p><a class="mc-zoom" href="../../../../assets/figures/sapphire-bgp-lu/p2-before-bgp-config.webp"><img alt="Terminal output of show configuration protocols bgp on ISP1-P2 before the correction. Only group RR has advertise-inactive." loading="lazy" src="../../../../assets/figures/sapphire-bgp-lu/p2-before-bgp-config.webp" /></a></p>
+</div>
+</figure>
+<p><strong>Expected behavior.</strong> ISP1-ASBR1 should receive the eight loopbacks that are not its own. This one matters more than it does for a PE, because ISP1-ASBR1 has a single BGP-LU neighbor. What ISP1-P2 does not send, it does not have.</p>
+<p><strong>Observed behavior.</strong> ISP1-P2 sent four:</p>
+<figure class="mc-shot" id="figure-50">
+<figcaption><small>Figure 50</small>Before: ISP1-P2 advertises four prefixes to ISP1-ASBR1</figcaption>
+<div class="mc-canvas" tabindex="0">
+<p><a class="mc-zoom" href="../../../../assets/figures/sapphire-bgp-lu/p2-before-advertisement-asbr1.webp"><img alt="Terminal output of show route advertising-protocol bgp 10.140.10.31 on ISP1-P2 before the correction, with four active prefixes." loading="lazy" src="../../../../assets/figures/sapphire-bgp-lu/p2-before-advertisement-asbr1.webp" /></a></p>
+</div>
+</figure>
+<p>The missing ones were the loopbacks of ISP1-P1, P3, P4 and P5. The pings between PEs and ASBRs never showed it, because they only need the edge loopbacks.</p>
+<p><strong>Diagnostic commands.</strong> I took one of the missing prefixes and looked at the route:</p>
+<details class="abstract">
+<summary><code>show route 10.140.10.21/32 exact detail</code> on ISP1-P2</summary>
+<p><figure id="figure-51" class="mc-shot" markdown="1">
+<figcaption><small>Figure 51</small>Before: the route to ISP1-P1 on ISP1-P2</figcaption>
+<div class="mc-canvas" tabindex="0" markdown="1">
+<a class="mc-zoom" href="../../../../assets/figures/sapphire-bgp-lu/p2-isis-bgp-route.webp"><img alt="Terminal output of show route 10.140.10.21/32 exact detail on ISP1-P2, with an active IS-IS route, two inactive BGP paths and the start of the LDP route in inet.3." loading="lazy" src="../../../../assets/figures/sapphire-bgp-lu/p2-isis-bgp-route.webp" /></a>
+</div>
+</figure></p>
+</details>
+<p>The header says <code>3 entries, 1 announced</code>. IS-IS is active with preference 18 and metric 360. The BGP path from RR1 is inactive because of <code>Route Preference</code>, and the one from RR2 because of <code>Not Best in its group - Update source</code>.</p>
+<p>The ages tell a second story. The path from RR1 is almost four hours old, and the one from RR2 only 26 minutes. That takes it back to the correction of <a href="#case-6-rr2-lost-a-change-that-had-worked">Case 6</a>. Until then, ISP1-P2 had this prefix from one reflector only.</p>
+<p><strong>Root cause.</strong> The same as in <a href="#case-7-p3-advertised-fewer-prefixes-than-p1">Case 7</a>: the best BGP path exists, IS-IS is active for that prefix, and <code>CUST</code> could only export active routes.</p>
+<p><strong>Corrective configuration.</strong></p>
+<div class="highlight"><span class="filename">ISP1-P2, Juniper cRPD: configuration mode</span><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>configure
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>set protocols bgp group CUST advertise-inactive
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>show | compare
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>commit check
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>commit confirmed 5
+</code></pre></div>
+<p>The export policy, the Cluster ID, the metrics and the preferences stayed as they were. The <a href="../crpd/#figure-08">final configuration</a> has the statement in both groups.</p>
+<p><strong>Post-change verification.</strong> First the sender:</p>
+<figure class="mc-shot" id="figure-52">
+<figcaption><small>Figure 52</small>After: ISP1-P2 advertises eight prefixes to ISP1-ASBR1</figcaption>
+<div class="mc-canvas" tabindex="0">
+<p><a class="mc-zoom" href="../../../../assets/figures/sapphire-bgp-lu/p2-after-advertisement-asbr1.webp"><img alt="Terminal output of show route advertising-protocol bgp 10.140.10.31 detail on ISP1-P2 after the correction, with eight prefixes, their labels and next hop Self." loading="lazy" src="../../../../assets/figures/sapphire-bgp-lu/p2-after-advertisement-asbr1.webp" /></a></p>
+</div>
+</figure>
+<p>The four new prefixes have no <code>*</code> and now say <code>3 entries, 2 announced</code>. ISP1-P2 assigned them labels 46 to 49, because it is the next hop for all of them. Its own loopback goes with label 3.</p>
+<p>The sessions did not notice the change, and the commit is permanent:</p>
+<figure class="mc-shot" id="figure-53">
+<figcaption><small>Figure 53</small>After: BGP sessions on ISP1-P2</figcaption>
+<div class="mc-canvas" tabindex="0">
+<p><a class="mc-zoom" href="../../../../assets/figures/sapphire-bgp-lu/p2-after-bgp-summary.webp"><img alt="Terminal output of show bgp summary on ISP1-P2 after the correction, with three established peers, 15 paths and 3 active." loading="lazy" src="../../../../assets/figures/sapphire-bgp-lu/p2-after-bgp-summary.webp" /></a></p>
+</div>
+</figure>
+<figure class="mc-shot" id="figure-54">
+<figcaption><small>Figure 54</small>Commit history of ISP1-P2</figcaption>
+<div class="mc-canvas" tabindex="0">
+<p><a class="mc-zoom" href="../../../../assets/figures/sapphire-bgp-lu/p2-commit-history.webp"><img alt="Terminal output of show system commit on ISP1-P2. Entry 1 is a confirmed commit at 23:36:47 UTC and entry 0 is the permanent commit at 23:37:17 UTC." loading="lazy" src="../../../../assets/figures/sapphire-bgp-lu/p2-commit-history.webp" /></a></p>
+</div>
+</figure>
+<p>Every session has been up for more than three and a half hours, much longer than the change. There are 15 paths and three active, the same as before. The commit was confirmed after 30 seconds, and entry 0 is a plain commit.</p>
+<p>Then the receiver:</p>
+<figure class="mc-shot" id="figure-55">
+<figcaption><small>Figure 55</small>After: ISP1-ASBR1 receives eight prefixes from ISP1-P2</figcaption>
+<div class="mc-canvas" tabindex="0">
+<p><a class="mc-zoom" href="../../../../assets/figures/sapphire-bgp-lu/asbr1-received-from-p2.webp"><img alt="Terminal output of show bgp ipv4 labeled-unicast neighbors 10.140.10.22 routes on ISP1-ASBR1, with eight valid and best paths." loading="lazy" src="../../../../assets/figures/sapphire-bgp-lu/asbr1-received-from-p2.webp" /></a></p>
+</div>
+</figure>
+<p>ISP1-ASBR1 accepted the eight, and all of them have <code>&gt;</code>. That is normal with only one BGP neighbor, since there is nothing to compare. <em>Best</em> is a BGP decision, and it does not say what the RIB did. For <code>10.140.10.22/32</code> I expect the RIB to keep the IS-IS route, because ISP1-P2 is in the same domain and IS-IS has a better administrative distance. I have no capture of the RIB or CEF on this router.</p>
+<h3 id="isp1-p4-as-the-ios-xr-reference">ISP1-P4 as the IOS XR reference<a class="headerlink" href="#isp1-p4-as-the-ios-xr-reference" title="Permanent link">&para;</a></h3>
+<p>EDGE-2 has the same role on two vendors, ISP1-P2 on Junos and ISP1-P4 on IOS XR. I checked ISP1-P4 before closing the case, and it needed no change:</p>
+<figure class="mc-shot" id="figure-56">
+<figcaption><small>Figure 56</small>ISP1-P4 advertises eight prefixes to ISP1-ASBR2</figcaption>
+<div class="mc-canvas" tabindex="0">
+<p><a class="mc-zoom" href="../../../../assets/figures/sapphire-bgp-lu/p4-advertisement-asbr2.webp"><img alt="Terminal output of show bgp ipv4 labeled-unicast neighbors 10.140.10.32 advertised-routes on ISP1-P4, with eight prefixes and next hop 10.140.10.24." loading="lazy" src="../../../../assets/figures/sapphire-bgp-lu/p4-advertisement-asbr2.webp" /></a></p>
+</div>
+</figure>
+<figure class="mc-shot" id="figure-57">
+<figcaption><small>Figure 57</small>ISP1-ASBR2 receives eight prefixes from ISP1-P4</figcaption>
+<div class="mc-canvas" tabindex="0">
+<p><a class="mc-zoom" href="../../../../assets/figures/sapphire-bgp-lu/asbr2-received-from-p4.webp"><img alt="Terminal output of show route receive-protocol bgp 10.140.10.24 on ISP1-ASBR2, with eight prefixes, seven of them active." loading="lazy" src="../../../../assets/figures/sapphire-bgp-lu/asbr2-received-from-p4.webp" /></a></p>
+</div>
+</figure>
+<p>The <code>From</code> column shows that ISP1-P4 took seven prefixes from RR1 and originated the other one. Its <a href="../ios-xr/#isp1-p4-the-same-role-in-edge-2">configuration</a> has nothing equivalent to <code>advertise-inactive</code>, and in this network it did not need it.</p>
+<p>ISP1-ASBR2 runs Junos, so its output adds one detail. Seven routes have <code>*</code> and are active in <code>inet.0</code>. The exception is <code>10.140.10.24/32</code>, the loopback of ISP1-P4, which is in the same IS-IS domain. That is the expected result.</p>
+<p>The same output lists <code>inet.0</code>, <code>mpls.0</code> and <code>inet6.0</code>, and not <code>inet.3</code>. On ISP1-PE1 and ISP1-P5 the same command does list it. So ISP1-ASBR2 had no LDP routes, and that is <a href="#case-9-missing-ldp-configuration-and-igp-synchronization">Case 9</a>.</p>
+<p><strong>Remaining limitations and lesson.</strong> These captures show what each ASBR received and selected. They do not show the forwarding entries, or the path of a packet from an ASBR back to a PE.</p>
+<p>The three corrections were one missing statement in three places. When a group needs a correction, the same line deserves a check on every router with the same role.</p>
+<p>The results of the three cases are together in <a href="../verification/#after-the-corrections">Verification</a>.</p>
+<h2 id="case-9-missing-ldp-configuration-and-igp-synchronization">Case 9: Missing LDP configuration and IGP synchronization<a class="headerlink" href="#case-9-missing-ldp-configuration-and-igp-synchronization" title="Permanent link">&para;</a></h2>
+<p><strong>Initial condition.</strong> The output of ISP1-ASBR2 in <a href="#isp1-p4-as-the-ios-xr-reference">Case 8</a> had no <code>inet.3</code>. ISP1-ASBR2 connects to the rest of SAPPHIRE through one link, to ISP1-P4. BGP-LU was up on it, and the pings from both PEs reached its loopback.</p>
+<p><strong>Expected behavior.</strong> That link joins two MPLS routers, so it should have an LDP session, like the other three core links of ISP1-P4. With LDP up, both sides use their configured IS-IS metric.</p>
+<p><strong>Observed behavior.</strong> ISP1-P4 had three LDP neighbors, and ISP1-ASBR2 was not one of them. LDP synchronization on that interface was <code>Not Achieved</code>. On ISP1-ASBR2, the IS-IS route to ISP1-P4 had metric 16777394.</p>
+<p><strong>Diagnostic commands.</strong> Two routers and two protocols take part, so I needed both ends:</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Router</th>
+<th>What it answers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>show mpls ldp neighbor</code></td>
+<td>ISP1-P4</td>
+<td>Which neighbors have a session, and over which interface</td>
+</tr>
+<tr>
+<td><code>show isis interface GigabitEthernet0/0/0/3</code></td>
+<td>ISP1-P4</td>
+<td><code>LDPv4 Sync Status</code>: is IS-IS still waiting for LDP?</td>
+</tr>
+<tr>
+<td><code>show route 10.140.10.24/32 exact detail</code></td>
+<td>ISP1-ASBR2</td>
+<td>The IS-IS metric, the LDP route in <code>inet.3</code>, and <code>Metric2</code> in BGP</td>
+</tr>
+<tr>
+<td><code>show route table mpls.0</code></td>
+<td>ISP1-ASBR2</td>
+<td>Are there LDP labels, or only the reserved ones?</td>
+</tr>
+</tbody>
+</table>
+<p>The metric gives the answer before looking at LDP. 16777394 is 16777214 plus 180. The first number is what a link gets while it waits for LDP, as in the <a href="../../isis/multi-topology/#ldp-synchronization-before-ldp">IS-IS chapter</a>, and 180 is the loopback of ISP1-P4.</p>
+<p><strong>Root cause.</strong> ISP1-ASBR2 had no LDP on <code>eth1</code>. It is the same omission as in <a href="#case-2-ldp-was-missing-on-isp1-p2">Case 2</a>. On IOS XR, <code>mpls ldp auto-config</code> follows IS-IS, so ISP1-P4 was ready on its side. On cRPD, LDP needs its own interface list, and it was missing on this router.</p>
+<p>The rest is a consequence. Without a session there was no LDP route in <code>inet.3</code>, and BGP resolved its next hop through IS-IS in <code>inet.0</code>. That is why <code>Metric2</code> had the same 16777394.</p>
+<p>It stayed hidden because nothing failed. The BGP next hop is a direct neighbor, and with LDP the label for it would be Implicit Null. The packet leaves with the BGP-LU label alone in both cases. The high metric had no better path to lose against, because there is only one link.</p>
+<p><strong>Corrective configuration.</strong></p>
+<div class="highlight"><span class="filename">ISP1-ASBR2, Juniper cRPD: configuration mode</span><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>set protocols ldp interface eth1
+</code></pre></div>
+<figure class="mc-shot" id="figure-58">
+<figcaption><small>Figure 58</small>LDP on ISP1-ASBR2, Juniper cRPD</figcaption>
+<div class="mc-canvas" tabindex="0">
+<p><a class="mc-zoom" href="../../../../assets/figures/sapphire-bgp-lu/asbr2-ldp-config.webp"><img alt="Terminal output of show configuration protocols ldp on ISP1-ASBR2, with interface eth1." loading="lazy" src="../../../../assets/figures/sapphire-bgp-lu/asbr2-ldp-config.webp" /></a></p>
+</div>
+</figure>
+<p><a download href="../configs/isp1-asbr2-crpd-ldp.txt">Download this excerpt, <code>protocols ldp</code> only</a></p>
+<p>I finished it with a permanent commit. Nothing changed in BGP or IS-IS, or on ISP1-P4.</p>
+<p><strong>Post-change verification.</strong> First the session, from ISP1-P4:</p>
+<figure class="mc-shot" id="figure-59">
+<figcaption><small>Figure 59</small>After: four LDP neighbors on ISP1-P4</figcaption>
+<div class="mc-canvas" tabindex="0">
+<p><a class="mc-zoom" href="../../../../assets/figures/sapphire-bgp-lu/p4-ldp-neighbors.webp"><img alt="Terminal output of show mpls ldp neighbor on ISP1-P4, with ISP1-P5, P3, P2 and ASBR2 in state Oper." loading="lazy" src="../../../../assets/figures/sapphire-bgp-lu/p4-ldp-neighbors.webp" /></a></p>
+</div>
+</figure>
+<p>ISP1-ASBR2 is the fourth neighbor, <code>Oper</code> over <code>GigabitEthernet0/0/0/3</code>. Its session is two and a half minutes old, and the other three have been up for more than four hours. This is also the first direct capture of the sessions with ISP1-P2, P3 and P5.</p>
+<p>Then IS-IS, on the same interface:</p>
+<details class="abstract">
+<summary><code>show isis interface GigabitEthernet0/0/0/3</code> on ISP1-P4</summary>
+<p><figure id="figure-60" class="mc-shot" markdown="1">
+<figcaption><small>Figure 60</small>After: LDP synchronization achieved on ISP1-P4</figcaption>
+<div class="mc-canvas" tabindex="0" markdown="1">
+<a class="mc-zoom" href="../../../../assets/figures/sapphire-bgp-lu/p4-isis-ldp-sync.webp"><img alt="Terminal output of show isis interface GigabitEthernet0/0/0/3 on ISP1-P4, with LDPv4 Sync Status Achieved." loading="lazy" src="../../../../assets/figures/sapphire-bgp-lu/p4-isis-ldp-sync.webp" /></a>
+</div>
+</figure></p>
+</details>
+<p><code>LDPv4 Sync Status</code> is <code>Achieved</code>. The IPv6 topology says <code>Disabled</code> for LDP sync, which is correct: synchronization is configured only for IPv4.</p>
+<p>And the result on ISP1-ASBR2:</p>
+<figure class="mc-shot" id="figure-61">
+<figcaption><small>Figure 61</small>After: the route to ISP1-P4 on ISP1-ASBR2</figcaption>
+<div class="mc-canvas" tabindex="0">
+<p><a class="mc-zoom" href="../../../../assets/figures/sapphire-bgp-lu/asbr2-isis-ldp-route.webp"><img alt="Terminal output of show route 10.140.10.24/32 exact detail on ISP1-ASBR2, with an IS-IS route of metric 360, an inactive BGP path with Metric2 1 and an LDP route in inet.3." loading="lazy" src="../../../../assets/figures/sapphire-bgp-lu/asbr2-isis-ldp-route.webp" /></a></p>
+</div>
+</figure>
+<figure class="mc-shot" id="figure-62">
+<figcaption><small>Figure 62</small>After: label table of ISP1-ASBR2</figcaption>
+<div class="mc-canvas" tabindex="0">
+<p><a class="mc-zoom" href="../../../../assets/figures/sapphire-bgp-lu/asbr2-mpls0.webp"><img alt="Terminal output of show route table mpls.0 on ISP1-ASBR2, with four reserved labels and LDP label 16." loading="lazy" src="../../../../assets/figures/sapphire-bgp-lu/asbr2-mpls0.webp" /></a></p>
+</div>
+</figure>
+<table>
+<thead>
+<tr>
+<th>On ISP1-P4 and ISP1-ASBR2</th>
+<th style="text-align: right;">Before</th>
+<th style="text-align: right;">After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LDP neighbors of ISP1-P4</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>LDP synchronization on ISP1-P4</td>
+<td style="text-align: right;">Not Achieved</td>
+<td style="text-align: right;">Achieved</td>
+</tr>
+<tr>
+<td>Routes in <code>inet.3</code> on ISP1-ASBR2</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>Entries in <code>mpls.0</code> on ISP1-ASBR2</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td>IS-IS metric from ISP1-ASBR2 to ISP1-P4</td>
+<td style="text-align: right;">16777394</td>
+<td style="text-align: right;">360</td>
+</tr>
+<tr>
+<td>BGP <code>Metric2</code> on ISP1-ASBR2</td>
+<td style="text-align: right;">16777394</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+<p>The <em>before</em> values come from my notes, except the <code>mpls.0</code> count, which is in <a href="#figure-57">Figure 57</a>. The new metric is 180 for the link plus 180 for the loopback. <code>Metric2</code> is now 1, the metric of the LDP route, so BGP resolves its next hop in <code>inet.3</code>. The two new entries in <code>mpls.0</code> are label 16 and <code>16(S=0)</code>: ISP1-ASBR2 assigned that label to ISP1-P4, and it pops it toward <code>eth1</code>.</p>
+<p>IS-IS is still the active route for <code>10.140.10.24/32</code> in <code>inet.0</code>. LDP changed how BGP resolves the next hop, and not which protocol wins the prefix.</p>
+<p><strong>Remaining limitations and lesson.</strong> These captures verify the control plane: the session, the synchronization, the metric and the resolution. I did not repeat the traffic tests after the change, and ISP1-ASBR2 still has one link and one BGP-LU neighbor. Nothing here says how the network behaves when something fails.</p>
+<p>A ping between loopbacks could not find this problem. The metric could, and so could a comparison of the IS-IS and LDP interfaces on each cRPD router. That comparison has to include the routers with a single link, where a mistake has no visible effect.</p>
+<h2 id="order-of-checks">Order of checks<a class="headerlink" href="#order-of-checks" title="Permanent link">&para;</a></h2>
+<p>After these nine cases, this is the order I follow when a loopback in another domain does not answer:</p>
+<ol>
+<li><strong>Is the BGP route there, and is it active?</strong> If it is missing, go one router back along the Cluster List and ask the same question.</li>
+<li><strong>Does the previous router advertise it?</strong> On Junos, check <code>Inactive reason</code> before the policy.</li>
+<li><strong>Does the BGP next hop have a label?</strong> <code>inet.3</code> on Junos, <code>show cef</code> on IOS XR.</li>
+<li><strong>Is LDP on every transport link?</strong> Compare its interfaces with those of IS-IS.</li>
+<li><strong>Can the platform forward labels?</strong> On cRPD, check the kernel settings on each transit router.</li>
+<li><strong>Does the return path exist?</strong> Repeat the same checks from the other end.</li>
+<li><strong>Is the change permanent?</strong> <code>show system commit</code> before leaving the router.</li>
+</ol>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../verification/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Verification">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Verification
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../commands/" class="md-footer__link md-footer__link--next" aria-label="Next: Command Reference">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Command Reference
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      &copy; 2026 Daniel Fonque <span class="mc-brand">/ Daftiel</span> &middot; <a href="https://danielfonque.com" target="_blank" rel="noopener">danielfonque.com</a> &middot; <a href="https://danielfonque.com/projects/" target="_blank" rel="noopener">Engineering Projects</a>
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../../..", "features": ["navigation.sections", "navigation.top", "navigation.footer", "navigation.tracking", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate", "content.tabs.link"], "search": "../../../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../../../assets/zoom.js"></script>
+      
+        <script src="../../../../assets/a11y.js"></script>
+      
+    
+  </body>
+</html>

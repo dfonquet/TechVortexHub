@@ -74,7 +74,7 @@ The same statements appear twice. `protocols isis` is the default instance and `
 - **Point-to-point.** The links are Ethernet, but each has two routers. This removes the DIS election and the pseudonode LSP that a broadcast link would add to the database.
 - **Hello padding.** Padded hellos fill the MTU and expose an MTU mismatch, because the adjacency does not form. Without padding I lose that check, so I have to verify the MTU another way once labels are on the links. The [initial validation](../../../setup.md#initial-validation) already found one mismatch in a pilot.
 - **Overload.** For 180 seconds after startup the router asks the others not to use it for transit, while its own prefixes stay reachable. This gives LDP and BGP time to come up once they exist. All the LSPs in the IOS XR captures show the overload bit at 0, so none was in that window.
-- **LDP synchronization.** If a link has an IGP adjacency but no LDP session, it is advertised with the highest usable metric. This keeps labeled traffic away from a link that cannot switch it. It is already active, and LDP is not, which has a visible effect today.
+- **LDP synchronization.** If a link has an IGP adjacency but no LDP session, it is advertised with the highest usable metric. This keeps labeled traffic away from a link that cannot switch it. It was already active when LDP was not, which had a visible effect in this chapter.
 
 ## Instances on a boundary router
 

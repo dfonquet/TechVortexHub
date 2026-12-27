@@ -106,6 +106,19 @@ nav:
               - Multi-Topology: lab/sapphire/isis/multi-topology.md
               - Verification: lab/sapphire/isis/verification.md
               - Troubleshooting: lab/sapphire/isis/troubleshooting.md
+          - BGP Labeled Unicast:
+              - Design: lab/sapphire/bgp-lu/index.md
+              - BGP Topology: lab/sapphire/bgp-lu/topology.md
+              - Configuration Strategy: lab/sapphire/bgp-lu/configuration-strategy.md
+              - Cisco IOS XR: lab/sapphire/bgp-lu/ios-xr.md
+              - Juniper cRPD: lab/sapphire/bgp-lu/crpd.md
+              - Route Reflection: lab/sapphire/bgp-lu/route-reflection.md
+              - Label Distribution: lab/sapphire/bgp-lu/label-distribution.md
+              - Routing & Forwarding: lab/sapphire/bgp-lu/forwarding.md
+              - Verification: lab/sapphire/bgp-lu/verification.md
+              - Troubleshooting: lab/sapphire/bgp-lu/troubleshooting.md
+              - Command Reference: lab/sapphire/bgp-lu/commands.md
+              - References: lab/sapphire/bgp-lu/references.md
       - ISP 2 — GARNET:
           - Topology: lab/garnet/topology.md
           - Architecture: lab/garnet/architecture.md

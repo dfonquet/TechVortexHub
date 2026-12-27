@@ -1,0 +1,2 @@
+# show configuration protocols ldp
+interface eth1;

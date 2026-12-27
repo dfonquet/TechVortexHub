@@ -11,7 +11,7 @@ SAPPHIRE is the transit operator. Any service between GARNET and EMERALD has to 
 
 ## Transport
 
-The architecture is Unified MPLS. The network is split into access, core and edge domains, and the idea is to keep each domain's routing small while still providing labeled paths from end to end. The domains are marked in the [topology](topology.md). The first layer is running: see [IS-IS Multi-Topology](isis/index.md).
+The architecture is Unified MPLS. The network is split into access, core and edge domains, and the idea is to keep each domain's routing small while still providing labeled paths from end to end. The domains are marked in the [topology](topology.md). Two layers are running: [IS-IS Multi-Topology](isis/index.md) inside each domain, and [BGP Labeled Unicast](bgp-lu/index.md) between them.
 
 ## Core
 

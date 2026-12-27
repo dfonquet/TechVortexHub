@@ -151,6 +151,8 @@ This is a prediction, to be checked when LDP is running. The difference above de
 
 IPv4 would lose its equal-cost paths because ISP1-P1 uses 280 on its links and ISP1-P3 uses 180. With 180 everywhere, as planned, IPv4 would have two equal paths again. This is the practical reason for the pending metric review.
 
+**Result.** With LDP running, ISP1-PE1 has the IPv4 route to ISP1-PE2 through ISP1-P3 with metric 540, as predicted. The capture is in [Routing & Forwarding](../bgp-lu/forwarding.md#figure-20). I have not repeated the IPv6 check.
+
 ## IPv6 next hops
 
 IS-IS uses link-local addresses (`fe80::/10`) as IPv6 next hops. The routes in [Figure 21](verification.md#figure-21) and [Figure 22](verification.md#figure-22) point to `fe80::` addresses, while IPv4 points to the interface address. The links also have a /127 from the lab's unique local address (ULA) space, `fd42::/16`. IS-IS advertises it as a prefix, and it is the address that answers a traceroute, but it is not the next hop. cRPD displays it as `IPv6 Global Interface Address`. The label refers to the scope: a ULA has global scope in the addressing architecture, although it is not routed on the Internet.

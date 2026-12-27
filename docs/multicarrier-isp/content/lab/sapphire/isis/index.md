@@ -9,7 +9,7 @@ description: Design of the dual-stack, multi-instance IS-IS underlay in SAPPHIRE
 
 This chapter covers the first protocol I brought up in SAPPHIRE: a dual-stack IS-IS underlay on Cisco IOS XR and Juniper cRPD. I did the work on December 25, 2026. The router clocks run in UTC, so the captures show December 26.
 
-The initial control plane is operational. LDP, BGP Labeled Unicast and services are not deployed yet, and this IGP does not provide reachability from one edge of SAPPHIRE to the other. That is part of the design.
+The captures show the network before LDP and BGP Labeled Unicast. This IGP does not provide reachability from one edge of SAPPHIRE to the other, and that is part of the design. The [BGP Labeled Unicast chapter](../bgp-lu/index.md) adds it on top.
 
 | Page | What it covers |
 |---|---|
@@ -152,9 +152,9 @@ The IPv4 transport metric does not match the plan on IOS XR. The value comes fro
 
 ## Where Unified MPLS comes in
 
-Separate domains need something to join them. My plan is BGP Labeled Unicast ([RFC 8277](https://www.rfc-editor.org/rfc/rfc8277)), which binds an MPLS label to a loopback prefix and carries both in BGP. The boundary P routers would set themselves as next hop, and the IGP and LDP in each domain would only have to reach the next boundary. A PE could then build a labeled path to a remote ASBR without that ASBR ever appearing in EDGE-1.
+Separate domains need something to join them. I use BGP Labeled Unicast ([RFC 8277](https://www.rfc-editor.org/rfc/rfc8277)), which binds an MPLS label to a loopback prefix and carries both in BGP. The boundary P routers set themselves as next hop, and the IGP and LDP in each domain only have to reach the next boundary. A PE can then build a labeled path to a remote ASBR without that ASBR ever appearing in EDGE-1.
 
-None of that is deployed. What this chapter shows is the layer below it.
+This chapter shows the layer below it. The design and the results are in [BGP Labeled Unicast](../bgp-lu/index.md).
 
 ## Results and Pending Work
 
@@ -167,8 +167,7 @@ The IS-IS control plane is up for IPv4 and IPv6. I verified forwarding in both f
 This work is still pending:
 
 - Metric consistency review, starting with IPv4 on the IOS XR transport links.
-- MPLS LDP, and the return to normal metrics once it synchronizes.
-- BGP Labeled Unicast and reachability between domains.
+- LDP synchronization on the ISP1-P1 link to ISP1-RR1, which will never have LDP. See [Case 3](../bgp-lu/troubleshooting.md#case-3-ldp-synchronization-on-links-without-ldp).
 - Prefix suppression.
 - BFD and resiliency.
 - Controlled failure tests, with IPv4 and IPv6 convergence measured separately.

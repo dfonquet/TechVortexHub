@@ -47,9 +47,9 @@ Number figures in order within each page, or across the whole chapter when it ha
 </figure>
 ```
 
-Terminal captures use `class="mc-shot"` and a `.mc-zoom` link to the image, which `assets/zoom.js` opens enlarged. Crop copies to the terminal and mask the username in cRPD prompts. Never edit the owner's originals or other CLI content.
+Terminal captures use `class="mc-shot"` and a `.mc-zoom` link to the image, which `assets/zoom.js` opens enlarged. Crop copies to the terminal and keep hostnames, prompts and the username `daniel`, as the owner decided on 2026-12-26. The IS-IS captures were masked before that and stay as they are. Never edit the owner's originals or other CLI content.
 
-Before adding a screenshot, check it for usernames, host names, paths, addresses, serials and license data.
+Before adding a screenshot, check it for passwords, tokens, management addresses, paths, addresses, serials and license data.
 
 ### Commands and output
 
@@ -84,6 +84,8 @@ RP/0/RP0/CPU0:ISP1-P1# show ...
 
 - Views: `all`, `sapphire`, `garnet`, `emerald`. Operator views add only the neighboring ASBRs at the far end of their NNIs.
 - `tools/viewer.template.html` is the original engine adapted to read-only use. Dragging pans, and there is no layout editing, storage or import.
+- `tools/viewer.bgp.js` adds the BGP-LU view, `?view=bgp`. Routers can be dragged there, and the position is not stored.
+- `tools/bgp_lu.json` is the only source of BGP-LU facts: sessions, labels, attributes, evidence level and the figure that supports each one. The generator checks it against the inventory and builds the view and `bgp-lu-*.svg`. Update its figure numbers when the chapter is renumbered.
 - The generator copies an explicit list of fields. It takes the forbidden management values from the original, so none is written in the repository, and it writes nothing if one of them, a forbidden pattern, or a count other than 36 nodes, 50 links and the four known NNIs is found.
 - Icon geometry is the original. Gradients, gloss and shadows are flattened.
 - Compared with the original layout, operator views bring the neighboring ASBRs closer, and ISP2-RR1 moves 65 units left to make room for labels.

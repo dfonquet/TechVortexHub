@@ -1,0 +1,32 @@
+router bgp 65001
+ bgp router-id 10.140.10.24
+ ibgp policy out enforce-modifications
+ address-family ipv4 unicast
+  network 10.140.10.24/32
+  allocate-label all
+ !
+ neighbor-group RR
+  remote-as 65001
+  update-source Loopback0
+  address-family ipv4 labeled-unicast
+   next-hop-self
+  !
+ !
+ neighbor-group CUST
+  remote-as 65001
+  update-source Loopback0
+  address-family ipv4 labeled-unicast
+   next-hop-self
+   route-reflector-client
+  !
+ !
+ neighbor 10.140.10.32
+  use neighbor-group CUST
+ !
+ neighbor 10.140.10.91
+  use neighbor-group RR
+ !
+ neighbor 10.140.10.92
+  use neighbor-group RR
+ !
+!
