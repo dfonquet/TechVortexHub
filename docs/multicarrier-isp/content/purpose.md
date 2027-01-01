@@ -7,7 +7,7 @@ description: Background, engineering objectives and architectural approach of th
 
 ## Project Background
 
-This project comes from my daily work as a Network Consulting Engineer. After 14 years in networking, the questions that interest me most are rarely about one protocol. They are about how to choose between designs, how two vendors behave together, where a fault belongs, and how to change a network that is already carrying services.
+This project comes from my daily work as a Network Consulting Engineer. After 15 years in networking, the questions that interest me most are rarely about one protocol. They are about how to choose between designs, how two vendors behave together, where a fault belongs, and how to change a network that is already carrying services.
 
 Multicarrier ISP gives me a controlled environment to work on those questions. It is not a production network and contains no customer data. The requirements are inspired by real operations, and the design is my own.
 
