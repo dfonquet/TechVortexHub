@@ -2,5 +2,5 @@
 -r requirements-validate.txt
 # 2.21 supports Python 3.12 to 3.14 and is maintained until November 2027.
 ansible-core>=2.21.7,<2.22
-ansible-lint>=26.11
+ansible-lint>=26.11.1
 yamllint>=1.38
