@@ -7,7 +7,7 @@ repo_url: https://danielfonque.com
 repo_name: danielfonque.com
 edit_uri: ""
 site_url: https://danielfonque.com/labs/multicarrier-isp/
-copyright: '&copy; 2026 Daniel Fonque <span class="mc-brand">/ Daftiel</span> &middot; <a href="https://danielfonque.com" target="_blank" rel="noopener">danielfonque.com</a> &middot; <a href="https://danielfonque.com/projects/" target="_blank" rel="noopener">Engineering Projects</a>'
+copyright: '&copy; 2027 Daniel Fonque <span class="mc-brand">/ Daftiel</span> &middot; <a href="https://danielfonque.com" target="_blank" rel="noopener">danielfonque.com</a> &middot; <a href="https://danielfonque.com/projects/" target="_blank" rel="noopener">Engineering Projects</a>'
 
 # Paths are relative to this file. project/ is outside docs_dir on purpose.
 docs_dir: content
