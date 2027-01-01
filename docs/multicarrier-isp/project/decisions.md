@@ -26,6 +26,7 @@
 | 2026-12-25 | The theme's `repo_url` slot carries the website link, with one small override, `overrides/partials/source.html` | No copy of the header template to maintain |
 | 2026-12-25 | Purpose, Setup, Roadmap and Conventions became Project Overview, Lab Infrastructure & Deployment, Engineering Roadmap and Engineering Methodology. File names and URLs are unchanged | Owner request |
 | 2026-12-25 | Author facts: Daniel Fonque, 14 years, already holds CCNP SP and JNCIP-SP. CCIE SP is one use of the project, not its purpose | Owner correction |
+| 2027-01-01 | Author facts: 15 years of experience, since 2012. Replaces the figure of 14 | Owner correction |
 | 2026-12-25 | Status terms: Designed, Implemented, Lab-validated, In progress, Planned | Defined in Engineering Methodology |
 | 2026-12-25 | Deployment tooling is documented from the 22-node release (MC-V3) and labelled as such, without paths or launcher internals | The project files have no launcher for the 36-node release |
 | 2026-12-25 | No status badges or colored labels anywhere. Replaces the earlier badge rule | Owner request: engineering reference, not a dashboard |

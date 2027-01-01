@@ -58,7 +58,7 @@ Before Multicarrier ISP work, read `docs/multicarrier-isp/project/architecture.m
 - Each operator chapter has Topology and Architecture pages, and the topology comes before any table. Add protocol, service or troubleshooting pages only with real content.
 - Lab loopbacks, link addresses and interfaces may be published. Management addressing may not.
 - Keep the tricolor project mark (`assets/logo.svg`, logo and favicon), the website link in header and footer, Inter and Space Grotesk, the danielfonque.com palette, and light and dark modes. No AI-generated images, decorative icons or landing-page layouts.
-- Author name on the site: Daniel Fonque, Network Consulting Engineer, 14 years of experience. Present the site as an independent engineering project.
+- Author name on the site: Daniel Fonque, Network Consulting Engineer, 15 years of experience. Present the site as an independent engineering project.
 - Screenshots use the numbered figure format in `project/architecture.md` and are reviewed for sensitive data first.
 
 ## Workflow

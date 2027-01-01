@@ -7,7 +7,7 @@ description: Daniel Fonque, Network Consulting Engineer and author of the Multic
 
 <p class="mc-subtitle">Daniel Fonque — Network Consulting Engineer</p>
 
-I'm Daniel Fonque, a Network Consulting Engineer with 14 years of experience in networking and telecommunications. My professional focus includes Service Provider architectures, IP/MPLS networks, routing, network infrastructure, and multivendor environments.
+I'm Daniel Fonque, a Network Consulting Engineer with 15 years of experience in networking and telecommunications. My professional focus includes Service Provider architectures, IP/MPLS networks, routing, network infrastructure, and multivendor environments.
 
 I hold Cisco CCNP Service Provider and Juniper JNCIP-SP certifications and have been recognized as a Cisco Champion and Juniper Champion at the Legendary level.
 
